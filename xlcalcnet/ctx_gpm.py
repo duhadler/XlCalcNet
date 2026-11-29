@@ -6360,6 +6360,19 @@ class gpm():
 # 13.1-13.2 is just text
 
 
+# Helper functions
+
+    def stirling1(self, r, j):
+        r = int(r)
+        j = int(j)
+        return self.t(mpm.stirling1(r, j))
+
+    def stirling2(self, r, j):
+        r = int(r)
+        j = int(j)
+        return self.t(mpm.stirling2(r, j))
+
+
 # %%% 13.3 Probability density function (pdf)
 
 # 13.3.1 Calculating the pdf from the cdf

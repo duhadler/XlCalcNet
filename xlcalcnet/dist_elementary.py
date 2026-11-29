@@ -74,95 +74,90 @@ class ctx_arcsine(ctx_rv_cont):
     def mode(self):
         ctx = self.ctx
         return ctx.nan
+##
+##
+##    def median(self):
+##        ctx = self.ctx
+##        return (self.a + self.b) / 2
+##
+##
+##    def mean(self):
+##        ctx = self.ctx
+##        return (self.a + self.b) / 2
+##
+##
+##    def variance(self):
+##        ctx = self.ctx
+##        return (self.b - self.a) * (self.b - self.a) / 8
+##
+##
+##    def stdev(self):
+##        ctx = self.ctx
+##        return ctx.sqrt(self.variance())
+##
+##
+##    def skewness(self):
+##        ctx = self.ctx
+##        return ctx.t(0)
+##
+##
+##    def kurtosis(self):
+##        ctx = self.ctx
+##        return ctx.t(1.5)
+##
+##
+##    def kurtosis_excess(self):
+##        ctx = self.ctx
+##        return self.kurtosis() - ctx.t(3)
 
 
-    def median(self):
+
+
+    def c_x(self, t):  # new version, new
         ctx = self.ctx
-        return (self.a + self.b) / 2
-
-
-    def mean(self):
-        ctx = self.ctx
-        return (self.a + self.b) / 2
-
-
-    def variance(self):
-        ctx = self.ctx
-        return (self.b - self.a) * (self.b - self.a) / 8
-
-
-    def stdev(self):
-        ctx = self.ctx
-        return ctx.sqrt(self.variance())
-
-
-    def skewness(self):
-        ctx = self.ctx
-        return ctx.t(0)
-
-
-    def kurtosis(self):
-        ctx = self.ctx
-        return ctx.t(1.5)
-
-
-    def kurtosis_excess(self):
-        ctx = self.ctx
-        return self.kurtosis() - ctx.t(3)
-
-
-
-    def c_x(self, t):
-        ctx = self.ctx
-        L = (self.a + self.b) / 2
-        S = (self.b - self.a)
-        t = ctx.t(t)
-        #return ctx.hyperg_1f1(0.5, 1.0, t * ctx.j)
-        return ctx.exp(t * L * ctx.j) * ctx.hyperg_1f1(0.5, 1.0, t * S * ctx.j)
-
-
-    def m_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        L = (self.a + self.b) / 2
-        S = (self.b - self.a)
-        res = ctx.exp(t * L) * ctx.hyperg_1f1(0.5, 1.0, t * S)
+        #t = ctx.t(t)
+        t = ctx.t(t) * ctx.j
+        if (ctx.imag(t) == ctx.t(0)):
+            t = ctx.real(t)
+        res = ctx.exp(t * (self.b + self.a)/2) \
+           * ctx.bessel_jv(0, t/ctx.j * (self.b - self.a)/2)
         return res
 
+##
+##    def m_x(self, t):
+##        r"""
+##        Returns the moment generating function.
+##        """
+##        ctx = self.ctx
+##        t = ctx.t(t)
+##        res = self.c_x(-t * ctx.j)
+##        if (ctx.imag(res) == ctx.t(0)):
+##            res = ctx.real(res)
+##        return res
 
-    def k_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        m = self.m_x(t)
-        res = ctx.log(m)
-        return res
 
+##    def k_x(self, t):
+##        ctx = self.ctx
+##        t = ctx.t(t)
+##        m = self.m_x(t)
+##        res = ctx.log(m)
+##        return res
 
 
     def moments(self, k):
         ctx = self.ctx
-        mu = []
-        #mu[0] = ctx.t(1)
-        prod = ctx.t(1)
-        #print("mu2:", mu)
-        for i in range(1, k+2):
-            #prod = ctx.t(1)
-            for j1 in range(i-1):
-                #print("i:", i, "j1:", j1, "prod", prod)
-                prod = prod * ctx.t(2*j1+1)/ctx.t(2*j1+2)
-                #print("i:", i, "j1:", j1, "prod", prod)
-            mu.append(prod)
-            #print("mu3:", mu)
-        #print("mu3:", mu)
+        mu = [ctx.t(0)] * (k+1)
+        mu[0] = ctx.t(1)
+        mu[1] = (self.a + self.b) / 2
+        for n in range(2, k+1):
+            mu[n] = ( (n-ctx.t(0.5)) * (self.a+self.b) * mu[n-1] - (n-1) * self.a*self.b*mu[n-2] ) / n
         return mu
 
 
-    def cumulants(self, k):
-        ctx = self.ctx
-        mu = self.moments(k)
-        cum = ctx.cumulants_from_rawmoments_list(mu)
-        #print("cum:", cum)
-        return cum
+##    def cumulants(self, k):
+##        ctx = self.ctx
+##        mu = self.moments(k)
+##        return ctx.cumulants_from_rawmoments_list(mu)
 
 
 

@@ -628,6 +628,8 @@ class dpm():
 
     def fmt(self, z):
         z = self.t(z)
+        if (z==self.t(0)):
+            z=self.t(0)
         s1 = str(z.real)
         if self.ismpf(z):
             return ' ' + s1
@@ -6717,6 +6719,19 @@ class dpm():
 # %% 12 Algebra with random variables
 
 # 12.1-12.2 is just text
+
+
+# Helper functions
+
+    def stirling1(self, r, j):
+        r = int(r)
+        j = int(j)
+        return self.t(mpm.stirling1(r, j))
+
+    def stirling2(self, r, j):
+        r = int(r)
+        j = int(j)
+        return self.t(mpm.stirling2(r, j))
 
 
 # %%% 12.3 Probability density function (pdf)

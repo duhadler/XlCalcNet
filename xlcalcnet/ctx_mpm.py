@@ -972,6 +972,9 @@ class mpm():
         #return mathmp.convert(x, y)
         return mathstr.t_mpm(x, y)
 
+    def matrix(self, n, m):
+        return mp.matrix(n,m)
+
 
 # 2.11.1 Convertion of scalars
 
@@ -6219,6 +6222,15 @@ class mpm():
 
 # 12.1-12.2 is just text
 
+# Helper functions
+
+    def stirling1(self, r, j):
+        return mp.stirling1(r, j)
+
+    def stirling2(self, r, j):
+        return mp.stirling2(r, j)
+
+
 
 # %%% 12.3 Probability density function (pdf)
 
@@ -6509,6 +6521,10 @@ class mpm():
     def rawmoments_from_cumulants(self, kappa):
         '''Calculates the raw moments from the cumulants'''
         return ctxm.rawmoments_from_cumulants(self, kappa)
+
+    def rawmoments_from_cumulants_list(self, kappa):
+        '''Calculates the raw moments from the cumulants'''
+        return ctxm.rawmoments_from_cumulants_list(self, kappa)
 
 # 12.12.6 Calculating the raw moments from the moment-generating function
 

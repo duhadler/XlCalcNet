@@ -178,7 +178,7 @@ class ctx_chi2(ctx_rv_cont):
         self.set_rangeright(ctx.inf)
 
         self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
+        self.set_supportright(ctx.maxvalue())
 
     def pdf(self, x):
         ctx = self.ctx
@@ -217,42 +217,43 @@ class ctx_chi2(ctx_rv_cont):
 
     def mode(self):
         ctx = self.ctx
-        return ctx.nan
+        if self.nu > 2: return self.nu-2
+        else: return 0
 
 
     def median(self):
         ctx = self.ctx
-        return ctx.nan
+        return self.qtf(0.5)
 
 
     def mean(self):
         ctx = self.ctx
-        return ctx.nan
+        return self.nu
 
 
     def variance(self):
         ctx = self.ctx
-        return ctx.nan
+        return 2 * self.nu
 
 
     def stdev(self):
         ctx = self.ctx
-        return ctx.nan
+        return ctx.sqrt(self.variance())
 
 
     def skewness(self):
         ctx = self.ctx
-        return ctx.nan
+        return ctx.sqrt(8 / self.nu)
 
 
     def kurtosis(self):
         ctx = self.ctx
-        return ctx.nan
+        return self.kurtosis_excess() + 3
 
 
     def kurtosis_excess(self):
         ctx = self.ctx
-        return ctx.nan
+        return 12 / self.nu
 
 
     def c_x(self, t):
@@ -260,23 +261,43 @@ class ctx_chi2(ctx_rv_cont):
         t = ctx.t(t)
         return (1 - 2*ctx.j*t)**(-self.nu/2)
 
+
     def m_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
         return (1 - 2*t)**(-self.nu/2)
+
 
     def k_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
         return -self.nu/2 * ctx.log(1-2*t)
 
+
     def moments(self, k):
         ctx = self.ctx
-        return [ctx.t(1), ctx.t(1), ctx.t(1), ctx.t(1), ctx.t(1)]
+        nu = ctx.t(self.nu)
+        k = int(k)
+        raw = [0] * (k+1)
+        raw[0] = ctx.t(1)
+        for i in range(1, k+1):
+            m = ctx.t(i)
+            raw[i] = (2**m) * ctx.gamma(m+nu/2) / ctx.gamma(nu/2)
+        return raw
+
 
     def cumulants(self, k):
         ctx = self.ctx
-        return [ctx.t(1), ctx.t(1), ctx.t(1), ctx.t(1), ctx.t(1)]
+        nu = ctx.t(self.nu)
+        k = int(k)
+        kappa = [0] * (k+1)
+        kappa[0] = ctx.t(0)
+        kappa[1] = nu
+        for r in range(2, k+1):
+            #kappa[r] = kappa[r - 1] * 2 * (r - 1)
+            kappa[r] = 2**(r-1) * ctx.factorial(r-1) * nu
+        return kappa
+
 
     def saddleppoint(self, x):
         ctx = self.ctx
@@ -578,7 +599,7 @@ class ctx_invchi2(ctx_rv_cont):
 
     def __init__(self, ctx, df_):
         self.set_ctx(ctx)
-        self.df = ctx.t(df_)
+        self.nu = ctx.t(df_)
 
         self.set_rangeleft(0)
         self.set_rangeright(ctx.inf)

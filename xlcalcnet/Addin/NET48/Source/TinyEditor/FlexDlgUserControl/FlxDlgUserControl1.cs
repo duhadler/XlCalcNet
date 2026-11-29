@@ -1,5 +1,4 @@
-﻿using Microsoft.VisualBasic.ApplicationServices;
-using ScintillaNET;
+﻿using ScintillaNET;
 using ScintillaNET_FindReplaceDialog;
 using System;
 using System.Data;
@@ -7,7 +6,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
-using System.Xml.Linq;
 
 namespace FlexDlgUserCtrl
 {
@@ -880,18 +878,22 @@ namespace FlexDlgUserCtrl
 
         private void xlCalcNetSectionHelponlineToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            string filetarget = comboBoxFiles.Text;
-            if (filetarget.Contains("&"))
+            string targetdir1 = comboBoxDirectories.Text;
+            string targetdir2 = comboBoxFiles.Text;
+            string target = targetdir1 + "/" + targetdir2;
+
+            if ((targetdir1.Contains("StatisticalDistributions")) && (targetdir2 != "C02_BaseClass") && (targetdir2 != "C03_BaseClassContinuous") && (targetdir2 != "C04_BaseClassDiscete"))
             {
-                filetarget=filetarget.Replace("&", "/");
+                string filetarget = dataGridViewProject.SelectedRows[0].Cells[0].Value.ToString();
+                filetarget = Path.GetFileNameWithoutExtension(filetarget);
+                target = target + "/" + filetarget;
             }
-            string target = comboBoxDirectories.Text + "/" + filetarget + ".html";
-
-            //string target = comboBoxDirectories.Text + "/" + comboBoxFiles.Text + ".html";
-
-
+            target = target + ".html";
+            //MessageBox.Show("Opening online help for: " + target, "Online Help", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Process.Start("https://duhadler.github.io/XlCalcNetDocsHTML/" + target);
         }
+
+
 
         private void tinyIDETutorialonlineToolStripMenuItem_Click(object sender, EventArgs e)
         {

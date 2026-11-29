@@ -6188,6 +6188,8 @@ class ctxUtil(object):
             mraw[r] = sum1
         return mraw
 
+
+
 # 13.13.4 Calculating the raw moments from the central moments
     def rawmoments_from_centralmoments(self, ctx, mu):
         rmax = mu.rows - 1
@@ -6200,10 +6202,42 @@ class ctxUtil(object):
             mraw[r] = sum1
         return mraw
 
+
+
+# 13.13.4 Calculating the raw moments from the central moments
+    def rawmoments_from_centralmoments_list(self, ctx, mu):
+        rmax = mu.rows - 1
+        mraw = ctx.matrix(rmax+1, 1)
+        for r in range(0, rmax+1):
+            sum1 = 0
+            for j in range(0, r+1):
+                S = ctx.stirling2(r, j)
+                sum1 = sum1 + S * mu[j]
+            mraw[r] = sum1
+        return mraw
+
+
 # 13.13.5 Calculating the raw moments from the cumulants
     def rawmoments_from_cumulants(self, ctx, kappa):
         rmax = kappa.rows - 1
         mraw = ctx.matrix(rmax+1, 1)
+        mraw[0] = 1
+        mraw[1] = kappa[1]
+        for r in range(2, rmax+1):
+            sum1 = 0
+            for j in range(1, r+0):
+                S = ctx.binomial(r-1, j-1)
+                sum1 = sum1 + S * mraw[r-j] * kappa[j]
+            mraw[r] = sum1 + kappa[r]
+        return mraw
+
+
+# 13.13.5 Calculating the raw moments from the cumulants
+    def rawmoments_from_cumulants_list(self, ctx, kappa):
+        #rmax = kappa.rows - 1
+        rmax = len(kappa) -1
+        #mraw = ctx.matrix(rmax+1, 1)
+        mraw = [0] * (rmax+1)
         mraw[0] = 1
         mraw[1] = kappa[1]
         for r in range(2, rmax+1):
