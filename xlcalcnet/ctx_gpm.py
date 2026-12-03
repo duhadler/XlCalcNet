@@ -5,28 +5,50 @@ Spyder Editor
 
 
 
+##from xlcalcnet.dist_elementary import \
+##    ctx_arcsine, ctx_cauchy, ctx_dagum, ctx_exponential, ctx_fisk, \
+##    ctx_frechet, ctx_gev, ctx_genpareto, ctx_gompertz, ctx_gumbel, \
+##    ctx_hyperexponential, ctx_kumaraswamy, ctx_laplace, ctx_logistic,  \
+##    ctx_lomax, ctx_pareto, ctx_rayleigh, ctx_shifted_gompertz,   \
+##    ctx_singh_maddala, ctx_triangular, ctx_uniform, ctx_weibull
+
 from xlcalcnet.dist_elementary import \
-    ctx_arcsine, ctx_cauchy, ctx_dagum, ctx_exponential, ctx_fisk, \
-    ctx_frechet, ctx_gev, ctx_genpareto, ctx_gompertz, ctx_gumbel, \
+    ctx_arcsine, ctx_cauchy, ctx_exponential,  \
+    ctx_gumbel, \
     ctx_hyperexponential, ctx_kumaraswamy, ctx_laplace, ctx_logistic,  \
-    ctx_lomax, ctx_pareto, ctx_rayleigh, ctx_shifted_gompertz,   \
-    ctx_singh_maddala, ctx_triangular, ctx_uniform, ctx_weibull
+    ctx_pareto, ctx_rayleigh,    \
+    ctx_triangular, ctx_uniform, ctx_weibull
+
+
+##from xlcalcnet.dist_errorfunction import \
+##    ctx_birnb_saunders, ctx_emg, ctx_folded_normal, ctx_half_normal,  \
+##    ctx_johnson_sb, ctx_johnson_su, ctx_levy, ctx_lognormal, ctx_moyal, \
+##    ctx_normal, ctx_normal_max, ctx_normal_maxmod, ctx_sasnormal,  \
+##    ctx_skewnormal, ctx_trunc_normal, ctx_wald
 
 from xlcalcnet.dist_errorfunction import \
-    ctx_birnb_saunders, ctx_emg, ctx_folded_normal, ctx_half_normal,  \
-    ctx_johnson_sb, ctx_johnson_su, ctx_levy, ctx_lognormal, ctx_moyal, \
-    ctx_normal, ctx_normal_max, ctx_normal_maxmod, ctx_sasnormal,  \
-    ctx_skewnormal, ctx_trunc_normal, ctx_wald
+    ctx_levy, ctx_lognormal, ctx_moyal, \
+    ctx_normal, ctx_normal_max, ctx_normal_maxmod,   \
+    ctx_skewnormal,  ctx_wald
+
+##from xlcalcnet.dist_gammafunction import \
+##    ctx_amoroso, ctx_chi, ctx_chi2, ctx_logrv_chi2, ctx_gamma, ctx_hypoexp, \
+##    ctx_invchi2, ctx_invgamma, ctx_maxwell, ctx_lindley, ctx_nakagami, \
+##    ctx_skew_exp_power, ctx_stacy
 
 from xlcalcnet.dist_gammafunction import \
-    ctx_amoroso, ctx_chi, ctx_chi2, ctx_logrv_chi2, ctx_gamma, ctx_hypoexp, \
-    ctx_invchi2, ctx_invgamma, ctx_maxwell, ctx_lindley, ctx_nakagami, \
-    ctx_skew_exp_power, ctx_stacy
+    ctx_chi, ctx_chi2, ctx_gamma,  \
+    ctx_invchi2, ctx_invgamma, ctx_maxwell, ctx_nakagami
+
+##from xlcalcnet.dist_betafunction import \
+##    ctx_beta, ctx_logrv_beta, ctx_beta_prime, ctx_genbeta1, ctx_genbeta2, \
+##    ctx_genlogistic, ctx_gen_beta_exp, ctx_feller_pareto, ctx_fisher_f, \
+##    ctx_fisher_z, ctx_student_t, ctx_skew_t, ctx_pearson_rho \
 
 from xlcalcnet.dist_betafunction import \
-    ctx_beta, ctx_logrv_beta, ctx_beta_prime, ctx_genbeta1, ctx_genbeta2, \
-    ctx_genlogistic, ctx_gen_beta_exp, ctx_feller_pareto, ctx_fisher_f, \
-    ctx_fisher_z, ctx_student_t, ctx_skew_t, ctx_pearson_rho \
+    ctx_beta,  \
+    ctx_fisher_f, \
+    ctx_student_t
 
 from xlcalcnet.dist_noncentral import \
     ctx_chi2_nc, ctx_chi_nc, ctx_rice, ctx_student_t_nc, \
@@ -46,21 +68,35 @@ from xlcalcnet.dist_mvstats import \
     ctx_roy, ctx_wilks_lambda, ctx_pillai_v, ctx_hotelling_t2, \
     ctx_wilks_lambda_glm,  ctx_wilks_lambda_corr
 
+##from xlcalcnet.dist_misc_cont import \
+##    ctx_levy_alpha_stable, ctx_landau, ctx_pearson_type_IV, ctx_meixner, \
+##    ctx_voigt_profile, ctx_wrapped_cauchy, ctx_wrapped_normal, \
+##    ctx_von_mises, ctx_gen_inv_gaussian, ctx_harmonic, ctx_halphen_a, \
+##    ctx_halphen_b, ctx_halphen_ib,  ctx_gen_hyperbolic, ctx_hyperbolic, \
+##    ctx_variance_gamma
+
 from xlcalcnet.dist_misc_cont import \
-    ctx_levy_alpha_stable, ctx_landau, ctx_pearson_type_IV, ctx_meixner, \
-    ctx_voigt_profile, ctx_wrapped_cauchy, ctx_wrapped_normal, \
-    ctx_von_mises, ctx_gen_inv_gaussian, ctx_harmonic, ctx_halphen_a, \
-    ctx_halphen_b, ctx_halphen_ib,  ctx_gen_hyperbolic, ctx_hyperbolic, \
-    ctx_variance_gamma
+    ctx_landau
+
+
+##from xlcalcnet.dist_elementary_discrete import \
+##    ctx_geometric, ctx_poisson, ctx_logseries, ctx_skellam, ctx_binomial, \
+##    ctx_negative_binomial, ctx_delaporte, ctx_betapoisson, ctx_betabinomial, \
+##    ctx_beta_negbinomial, ctx_hypergeometric, ctx_neghypergeo, ctx_polya, \
+##    ctx_genhypergeo, ctx_hypergeo_nc_fisher, ctx_zeta
 
 from xlcalcnet.dist_elementary_discrete import \
-    ctx_geometric, ctx_poisson, ctx_logseries, ctx_skellam, ctx_binomial, \
-    ctx_negative_binomial, ctx_delaporte, ctx_betapoisson, ctx_betabinomial, \
-    ctx_beta_negbinomial, ctx_hypergeometric, ctx_neghypergeo, ctx_polya, \
-    ctx_genhypergeo, ctx_hypergeo_nc_fisher, ctx_zeta
+    ctx_geometric, ctx_poisson,  ctx_binomial, \
+    ctx_negative_binomial, \
+    ctx_hypergeometric
+
+##from xlcalcnet.dist_lattice_ranktests import \
+##    ctx_wilcoxon, ctx_bennett, ctx_mann_whitney_u, ctx_mann_whitney_u_lehmann,\
+##    ctx_mann_whitney_u_milton, ctx_kendall_tau, ctx_jterpsta_s, ctx_page_l, \
+##    ctx_page_l_nc_milton
 
 from xlcalcnet.dist_lattice_ranktests import \
-    ctx_wilcoxon, ctx_bennett, ctx_mann_whitney_u, ctx_mann_whitney_u_lehmann,\
+    ctx_wilcoxon, ctx_mann_whitney_u, ctx_mann_whitney_u_lehmann,\
     ctx_mann_whitney_u_milton, ctx_kendall_tau, ctx_jterpsta_s, ctx_page_l, \
     ctx_page_l_nc_milton
 
@@ -815,7 +851,7 @@ class gpm():
         return float(z)
 
     def to_mpf(self, z):
-        return mpm().t(z)
+        return mpm.t(z)
 
     def from_mpf(self, z):
         return self.t(z)
@@ -1015,12 +1051,12 @@ class gpm():
     def lambertw(self, z, k=0):
         z = self.t(z)
         k = int(k)
-        return self._fm2(mpm().lambertw, z, k)
+        return self._fm2(mpm.lambertw, z, k)
 
     def lambert_wk(self, z, k=0):
         z = self.t(z)
         k = int(k)
-        return self._fm2(mpm().lambertw, z, k)
+        return self._fm2(mpm.lambertw, z, k)
 
     def lambert_w0(self, z, k=0):
         '''Returns lambertw(z), the Lambert W function z.'''
@@ -1035,7 +1071,7 @@ class gpm():
     def agm(self, a, b=1):
         a = self.t(a)
         b = self.t(b)
-        return self._fm2(mpm().agm, a, b)
+        return self._fm2(mpm.agm, a, b)
 
 
 # %%%  3.3 Square, roots and power functions
@@ -1357,7 +1393,7 @@ class gpm():
         if isinstance(z, gmpy2.mpfr):
             return gmpy2.gamma(z+1)
         else:
-            return self._fm1(mpm().factorial, z)
+            return self._fm1(mpm.factorial, z)
 
     def binomial(self, n, k):
         n = self.t(n)
@@ -1365,7 +1401,7 @@ class gpm():
         if (isinstance(n, gmpy2.mpfr)) and (isinstance(k, gmpy2.mpfr)):
             return gmpy2.gamma(n+1) / (gmpy2.gamma(k+1) * gmpy2.gamma(n-k+1))
         else:
-            return self._fm2(mpm().binomial, n, k)
+            return self._fm2(mpm.binomial, n, k)
 
     def multinomial(self, n, k):
         raise Exception("NOT IMPLEMENTED")
@@ -1376,7 +1412,7 @@ class gpm():
         if (isinstance(z, gmpy2.mpfr)) and (isinstance(n, gmpy2.mpfr)):
             return gmpy2.gamma(z+n) / gmpy2.gamma(z)
         else:
-            return self._fm2(mpm().rf, z, n)
+            return self._fm2(mpm.rf, z, n)
 
     def rising_factorial(self, z, n):
         z = self.t(z)
@@ -1384,7 +1420,7 @@ class gpm():
         if (isinstance(z, gmpy2.mpfr)) and (isinstance(n, gmpy2.mpfr)):
             return gmpy2.gamma(z+n) / gmpy2.gamma(z)
         else:
-            return self._fm2(mpm().rf, z, n)
+            return self._fm2(mpm.rf, z, n)
 
     def ff(self, z, n):
         z = self.t(z)
@@ -1392,7 +1428,7 @@ class gpm():
         if (isinstance(z, gmpy2.mpfr)) and (isinstance(n, gmpy2.mpfr)):
             return gmpy2.gamma(z+1) / gmpy2.gamma(z-n+1)
         else:
-            return self._fm2(mpm().ff, z, n)
+            return self._fm2(mpm.ff, z, n)
 
     def falling_factorial(self, z, n):
         z = self.t(z)
@@ -1400,7 +1436,7 @@ class gpm():
         if (isinstance(z, gmpy2.mpfr)) and (isinstance(n, gmpy2.mpfr)):
             return gmpy2.gamma(z+1) / gmpy2.gamma(z-n+1)
         else:
-            return self._fm2(mpm().ff, z, n)
+            return self._fm2(mpm.ff, z, n)
 
     def fac2(self, z):
         z = self.t(z)
@@ -1408,7 +1444,7 @@ class gpm():
             w = 0.25*(self.cospi(z)-1)
             return 2**(0.5*z) * (0.5*self.pi)**w * self.gamma(0.5*z+1)
         else:
-            return self._fm1(mpm().fac2, z)
+            return self._fm1(mpm.fac2, z)
 
     def doublefactorial(self, z):
         z = self.t(z)
@@ -1416,7 +1452,7 @@ class gpm():
             w = 0.25*(self.cospi(z)-1)
             return 2**(0.5*z) * (0.5*self.pi)**w * self.gamma(0.5*z+1)
         else:
-            return self._fm1(mpm().fac2, z)
+            return self._fm1(mpm.fac2, z)
 
 
 # %%%  3.9 Gamma function and related functions
@@ -1426,7 +1462,7 @@ class gpm():
         if isinstance(z, gmpy2.mpfr):
             return gmpy2.gamma(z)
         else:
-            return self._fm1(mpm().gamma, z)
+            return self._fm1(mpm.gamma, z)
 
     def gamma1pm1(self, z):
         '''Returns gamma(z+1)-1.'''
@@ -1438,21 +1474,21 @@ class gpm():
         if isinstance(z, gmpy2.mpfr):
             return 1.0/gmpy2.gamma(z)
         else:
-            return self._fm1(mpm().rgamma, z)
+            return self._fm1(mpm.rgamma, z)
 
     def loggamma(self, z):
         z = self.t(z)
         if isinstance(z, gmpy2.mpfr):
             return gmpy2.lngamma(z)
         else:
-            return self._fm1(mpm().loggamma, z)
+            return self._fm1(mpm.loggamma, z)
 
     def lgamma(self, z):
         z = self.t(z)
         if isinstance(z, gmpy2.mpfr):
             return gmpy2.lngamma(z)
         else:
-            return self._fm1(mpm().loggamma, z)
+            return self._fm1(mpm.loggamma, z)
 
     def beta(self, a, b):
         a = self.t(a)
@@ -1460,7 +1496,7 @@ class gpm():
         if (isinstance(a, gmpy2.mpfr)) and (isinstance(b, gmpy2.mpfr)):
             return gmpy2.gamma(a) * gmpy2.gamma(b) / gmpy2.gamma(a+b)
         else:
-            return self._fm2(mpm().beta, a, b)
+            return self._fm2(mpm.beta, a, b)
 
     def gamma_ratio(self, a, b):
         a = self.t(a)
@@ -1468,7 +1504,7 @@ class gpm():
         if (isinstance(a, gmpy2.mpfr)) and (isinstance(b, gmpy2.mpfr)):
             return gmpy2.gamma(a) / gmpy2.gamma(b)
         else:
-            return self._fm2(mpm().gamma_ratio, a, b)
+            return self._fm2(mpm.gamma_ratio, a, b)
 
     def gamma_delta_ratio(self, a, delta):
         a = self.t(a)
@@ -1476,7 +1512,7 @@ class gpm():
         if (isinstance(a, gmpy2.mpfr)) and (isinstance(delta, gmpy2.mpfr)):
             return gmpy2.gamma(a) / gmpy2.gamma(a+delta)
         else:
-            return self._fm2(mpm().gamma_delta_ratio, a, delta)
+            return self._fm2(mpm.gamma_delta_ratio, a, delta)
 
     def catalan_c(self, z):
         z = self.t(z)
@@ -1484,180 +1520,11 @@ class gpm():
             w = gmpy2.gamma(z+1)
             return gmpy2.gamma(2*z+1) / ((z+1)*w*w)
         else:
-            return self._fm1(mpm().catalan_c, z)
+            return self._fm1(mpm.catalan_c, z)
 
 
 
 
-##
-##
-##
-##
-### %% 4 Real scalar functions
-##
-##
-### %%% 4.1 Error functions for real arguments
-##
-##    def real_erf(self, x):
-##        x = self.t(x)
-##        if isinstance(z, gmpy2.mpfr):
-##            return gmpy2.erf(x)
-##        else:
-##            raise Exception("x needs to real")
-##
-##    def real_erfc(self, x):
-##        x = self.t(x)
-##        if isinstance(z, gmpy2.mpfr):
-##            return gmpy2.erfc(x)
-##        else:
-##            raise Exception("x needs to real")
-##
-##    def real_erfinv(self, prob):
-##        prob = mp.mpf(str(prob))
-##        s = str(mp.erfinv(prob))
-##        return self.t(s)
-##
-##    def real_erfcinv(self, prob):
-##        prob = mp.mpf(str(prob))
-##        s = str(mp.erfinv(1-prob))
-##        return self.t(s)
-##
-##
-### %%% 4.2 Incomplete gamma functions for non-negative real arguments and parameters
-##
-##    # Real lower non-normalised incomplete gamma function
-##
-##    def real_gamma_lower(self, a, x, **kwargs):
-##        res = self.real_gamma_p(a, x, **kwargs)
-##        return res * self.gamma(a)
-##
-##    # Real upper non-normalised incomplete gamma function
-##
-##    def real_gamma_upper(self, a, x, **kwargs):
-##        res = self.real_gamma_q(a, x, **kwargs)
-##        return res * self.gamma(a)
-##
-##    # Real lower normalised incomplete gamma function
-##
-##    def real_gamma_p(self, a, x, **kwargs):
-##        a = mp.mpf(str(a))
-##        x = mp.mpf(str(x))
-##        s = str(ctxm.real_gamma_p(self, a, x, **kwargs))
-##        return self.t(s)
-##
-##    # Real upper normalised incomplete gamma function
-##
-##    def real_gamma_q(self, a, x, **kwargs):
-##        a = mp.mpf(str(a))
-##        x = mp.mpf(str(x))
-##        s = str(ctxm.real_gamma_q(self, a, x, **kwargs))
-##        return self.t(s)
-##
-##    def real_gamma_tricomi(self, a, x, **kwargs):
-##        res = self.real_gamma_p(a, x, **kwargs)
-##        return res * self.power(x, -self.t(a))
-##
-##    def real_gamma_p_inv(self, a, prob, **kwargs):
-##        a = mp.mpf(str(a))
-##        prob = mp.mpf(str(prob))
-##        s = str(ctxm.real_gamma_p_inv(self, a, prob, **kwargs))
-##        return self.t(s)
-##
-##    def real_gamma_q_inv(self, a, prob, **kwargs):
-##        a = mp.mpf(str(a))
-##        prob = mp.mpf(str(prob))
-##        s = str(ctxm.real_gamma_q_inv(self, a, prob, **kwargs))
-##        return self.t(s)
-##
-##    def real_gamma_p_inva(self, x, prob, **kwargs):
-##        x = mp.mpf(str(x))
-##        prob = mp.mpf(str(prob))
-##        s = str(ctxm.real_gamma_p_inva(self, x, prob, **kwargs))
-##        return self.t(s)
-##
-##    def real_gamma_q_inva(self, x, prob, **kwargs):
-##        x = mp.mpf(str(x))
-##        prob = mp.mpf(str(prob))
-##        s = str(ctxm.real_gamma_q_inva(self, x, prob, **kwargs))
-##        return self.t(s)
-##
-##    def real_gamma_derivative(self, a, x):
-##        a = self.t(a)
-##        x = self.t(x)
-##        return self.exp(-x) * self.power(x, a-1) / self.gamma(a)
-##
-## # %%%  4.3 Incomplete beta functions for non-negative real arguments and parameters
-##
-##    def real_beta3(self, a, b, x, **kwargs):
-##        res = self.real_ibeta(a, b, x, **kwargs)
-##        return res * self.beta(a, b)
-##
-##    def real_betac(self, a, b, x, **kwargs):
-##        res = self.real_ibetac(a, b, x, **kwargs)
-##        return res * self.beta(a, b)
-##
-##    def real_ibeta(self, a, b, x, **kwargs):
-##        a = mp.mpf(str(a))
-##        b = mp.mpf(str(b))
-##        x = mp.mpf(str(x))
-##        s = str(ctxm.real_ibeta(self, a, b, x, **kwargs))
-##        return self.t(s)
-##
-##    def real_ibetac(self, a, b, x, **kwargs):
-##        a = mp.mpf(str(a))
-##        b = mp.mpf(str(b))
-##        x = mp.mpf(str(x))
-##        s = str(ctxm.real_ibetac(self, a, b, x, **kwargs))
-##        return self.t(s)
-##
-##    def real_ibeta_inv(self, a, b, prob, **kwargs):
-##        a = mp.mpf(str(a))
-##        b = mp.mpf(str(b))
-##        prob = mp.mpf(str(prob))
-##        s = str(ctxm.real_ibeta_inv(self, a, b, prob, **kwargs))
-##        return self.t(s)
-##
-##    def real_ibetac_inv(self, a, b, prob, **kwargs):
-##        a = mp.mpf(str(a))
-##        b = mp.mpf(str(b))
-##        prob = mp.mpf(str(prob))
-##        s = str(ctxm.real_ibetac_inv(self, a, b, prob, **kwargs))
-##        return self.t(s)
-##
-##    def real_ibeta_inva(self, b, x, prob, **kwargs):
-##        x = mp.mpf(str(x))
-##        b = mp.mpf(str(b))
-##        prob = mp.mpf(str(prob))
-##        s = str(ctxm.real_ibeta_inva(self, b, x, prob, **kwargs))
-##        return self.t(s)
-##
-##    def real_ibetac_inva(self, b, x, prob, **kwargs):
-##        x = mp.mpf(str(x))
-##        b = mp.mpf(str(b))
-##        prob = mp.mpf(str(prob))
-##        s = str(ctxm.real_ibetac_inva(self, b, x, prob, **kwargs))
-##        return self.t(s)
-##
-##    def real_ibeta_invb(self, a, x, prob, **kwargs):
-##        x = mp.mpf(str(x))
-##        a = mp.mpf(str(a))
-##        prob = mp.mpf(str(prob))
-##        s = str(ctxm.real_ibeta_invb(self, a, x, prob, **kwargs))
-##        return self.t(s)
-##
-##    def real_ibetac_invb(self, a, x, prob, **kwargs):
-##        x = mp.mpf(str(x))
-##        a = mp.mpf(str(a))
-##        prob = mp.mpf(str(prob))
-##        s = str(ctxm.real_ibetac_invb(self, a, x, prob, **kwargs))
-##        return self.t(s)
-##
-##    def real_ibeta_derivative(self, a, b, x):
-##        a = self.t(a)
-##        b = self.t(b)
-##        x = self.t(x)
-##        return self.power(x, a-1) * self.power(1-x, b-1) / self.beta(a, b)
-##
 
 
 
@@ -1717,7 +1584,7 @@ class gpm():
 
 # 4.5.5 Hyperexponential Distribution
 
-    def dist_hyperexponential(self, k, w, l):
+    def dist_hyperexponential(self, w, l):
         '''Hyperexponential Distribution'''
         return ctx_hyperexponential(self, k, w, l)
 
@@ -1779,72 +1646,6 @@ class gpm():
         return ctx_weibull(self, a, b)
 
 
-# 4.5.14 Dagum (Burr Type III) distribution
-
-    def dist_dagum(self, a, b, p):
-        '''Dagum (Burr Type III) distribution'''
-        return ctx_dagum(self, a, b, p)
-
-
-# 4.5.15 (log-logistic) distribution
-
-    def dist_fisk(self, a, b):
-        '''Fisk (log-logistic) distribution'''
-        return ctx_fisk(self, a, b)
-
-
-# 4.5.15 Fréchet (Generalized Extreme Value distribution Type-II) distribution
-
-    def dist_frechet(self, a, b):
-        '''Fréchet (Generalized Extreme Value distribution Type-II)
-        distribution'''
-        return ctx_frechet(self, a, b)
-
-
-# 4.5.15 Generalized Extreme Value (GEV) distribution
-
-    def dist_gev(self, lambda1):
-        '''Generalized Extreme Value (GEV) distribution'''
-        return ctx_gev(self, lambda1)
-
-
-# 4.5.18 Generalized Pareto distribution
-
-    def dist_genpareto(self, m, s, c):
-        '''Generalized Pareto distribution'''
-        return ctx_genpareto(self, m, s, c)
-
-
-
-# 4.5.18 Gompertz-Makeham distribution
-
-    def dist_gompertz(self, a, b, l):
-        '''Gompertz distribution'''
-        return ctx_gompertz(self, a, b, l)
-
-
-# 4.5.19 Lomax distribution
-
-    def dist_lomax(self, a, b):
-        '''Lomax distribution'''
-        return ctx_lomax(self, a, b)
-
-
-# 4.5.20 Shifted Gompertz distribution
-
-    def dist_shifted_gompertz(self, a, b):
-        '''Shifted Gompertz distribution'''
-        return ctx_shifted_gompertz(self, a, b)
-
-
-# 4.5.21 Singh-Maddala (Burr Type XII) distribution
-
-    def dist_singh_maddala(self, a, b, d):
-        '''Singh-Maddala (Burr Type XII) distribution'''
-        return ctx_singh_maddala(self, a, b, d)
-
-
-
 
 
 
@@ -1894,48 +1695,6 @@ class gpm():
 
 
 
-
-# 4.6.7 Birnbaum-Saunders Distribution
-
-    def dist_birnb_saunders(self, a, b):
-        '''Birnbaum-Saunders Distribution'''
-        return ctx_birnb_saunders(self, a, b)
-
-
-# 4.6.8 Exponentially Modified Gaussian (EMG) distribution
-
-    def dist_emg(self, a, b):
-        '''Exponentially Modified Gaussian (EMG) distribution'''
-        return ctx_emg(self, a, b)
-
-
-# 4.6.9 Folded normal distribution
-
-    def dist_folded_normal(self, a, b):
-        '''Folded normal distribution'''
-        return ctx_folded_normal(self, a, b)
-
-
-# 4.6.10 Half-normal distribution
-
-    def dist_half_normal(self, a, b):
-        '''Half-normal distribution'''
-        return ctx_half_normal(self, a, b)
-
-
-# 4.6.11 Johnson SB distribution
-
-    def dist_johnson_sb(self, a, b):
-        '''Johnson SB distribution'''
-        return ctx_johnson_sb(self, a, b)
-
-
-# 4.6.12 Johnson SU distribution
-
-    def dist_johnson_su(self, a, b):
-        '''Johnson SU distribution'''
-        return ctx_johnson_su(self, a, b)
-
 # 4.6.13 Normal maximum distribution
 
     def dist_normal_max(self, k):
@@ -1948,22 +1707,6 @@ class gpm():
     def dist_normal_maxmod(self, k):
         '''Normal maximum modulus distribution'''
         return ctx_normal_maxmod(self, k)
-
-
-
-# 4.6.15 Sinh-arcsinh normal distribution
-
-    def dist_sasnormal(self, a, b, c):
-        '''Skew normal Distribution'''
-        return ctx_sasnormal(self, a, b, c)
-
-
-# 4.6.16 Truncated normal distribution
-
-    def dist_trunc_normal(self, a, b):
-        '''Truncated normal distribution'''
-        return ctx_trunc_normal(self, a, b)
-
 
 
 
@@ -2021,47 +1764,6 @@ class gpm():
         return ctx_nakagami(self, m, w)
 
 
-# 4.7.8 Amoroso distribution
-
-    def dist_amoroso(self, a, b):
-        '''Amoroso distribution'''
-        return ctx_amoroso(self, a, b)
-
-
-# 4.7.9 Distribution of the logarithm of a chi^2 random variable
-
-    def dist_logrv_chi2(self, nu):
-        '''Distribution of the logarithm of a chi^2 random variable'''
-        return ctx_logrv_chi2(self, nu)
-
-
-# 4.7.10 Hypoexponential distribution
-
-    def dist_hypoexp(self, n, l):
-        '''Hypoexponential distribution'''
-        return ctx_hypoexp(self, n, l)
-
-
-# 4.7.11 Lindley distribution
-
-    def dist_lindley(self, m, w):
-        '''Nakagami distribution'''
-        return ctx_lindley(self, m, w)
-
-
-# 4.7.12 Skew exponential power distribution
-
-    def dist_skew_exp_power(self, m, w):
-        '''Nakagami distribution'''
-        return ctx_skew_exp_power(self, m, w)
-
-
-# 4.7.13 Stacy (generalized gamma) distribution
-
-    def dist_stacy(self, m, w):
-        '''Stacy (generalized gamma) distribution'''
-        return ctx_stacy(self, m, w)
-
 
 
 
@@ -2086,79 +1788,6 @@ class gpm():
     def dist_student_t(self, n):
         '''Student t (Pearson Type VII) distribution'''
         return ctx_student_t(self, n)
-
-
-# 4.8.4 Distribution of the negative logarithm of a beta variable
-
-    def dist_logrv_beta(self, a, b):
-        '''Distribution of the negative logarithm of a beta variable'''
-        return ctx_logrv_beta(self, a, b)
-
-
-# 4.8.5 Beta-prime (Pearson Type VI) distribution
-
-    def dist_beta_prime(self, a, b):
-        '''Beta-prime (Pearson Type VI) distribution'''
-        return ctx_beta_prime(self, a, b)
-
-
-# 4.8.6 Generalized Beta (Type 1) distribution
-
-    def dist_genbeta1(self, a, b):
-        '''Generalized Beta (Type 1) distribution'''
-        return ctx_genbeta1(self, a, b)
-
-
-# 4.8.7 Generalized Beta (Type 2) distribution
-
-    def dist_genbeta2(self, a, b):
-        '''Generalized Beta (Type 2) distribution'''
-        return ctx_genbeta2(self, a, b)
-
-
-# 4.8.8 Generalized logistic distribution
-
-    def dist_genlogistic(self, a, b):
-        '''Generalized logistic distribution'''
-        return ctx_genlogistic(self, a, b)
-
-
-# 4.8.9 Generalized beta-exponential distribution
-
-    def dist_gen_beta_exp(self, a, b):
-        '''Generalized beta-exponential distribution'''
-        return ctx_gen_beta_exp(self, a, b)
-
-
-
-# 4.8.10 Feller-Pareto distribution
-
-    def dist_feller_pareto(self, a, b):
-        '''Feller-Pareto distribution'''
-        return ctx_feller_pareto(self, a, b)
-
-
-
-# 4.8.11 Fisher z distribution
-
-    def dist_fisher_z(self, a, b):
-        '''Fisher z distribution'''
-        return ctx_fisher_z(self, a, b)
-
-
-# 4.8.12 Skew t-distribution
-
-    def dist_skew_t(self, n):
-        '''Student t (Pearson Type VII) distribution'''
-        return ctx_skew_t(self, n)
-
-
-# 4.8.13 Pearson’s rho distribution (under H0)
-
-    def dist_pearson_rho(self, a, b):
-        '''Pearson’s rho distribution (under H0)'''
-        return ctx_pearson_rho(self, a, b)
-
 
 
 
@@ -2193,20 +1822,6 @@ class gpm():
         '''Noncentral Beta Type I distribution'''
         return ctx_beta_nc_type_I(self, a, b)
 
-
-
-# 4.9.5 Noncentral Chi distribution
-
-    def dist_chi_nc(self, a, b):
-        '''Noncentral Chi distribution'''
-        return ctx_chi_nc(self, a, b)
-
-
-# 4.9.6 Rice distribution
-
-    def dist_rice(self, a, b):
-        '''Rice distribution'''
-        return ctx_rice(self, a, b)
 
 
 # 4.9.7 Noncentral distribution of the sample correlation coefficient
@@ -2596,13 +2211,6 @@ class gpm():
         return ctx_wilcoxon(self, a, b)
 
 
-# 4.14.2 Noncentral Wilcoxon signed rank T distribution, Bennett alternatives
-
-    def dist_bennett(self, a, b):
-        '''Noncentral Wilcoxon signed rank T distribution,
-        Bennett alternatives'''
-        return ctx_bennett(self, a, b)
-
 
 # 4.14.3 Mann-Whitney U distribution, continuous data
 
@@ -2679,2029 +2287,9 @@ class gpm():
 
 
 
-# %% 5 Basic continuous distribution functions
 
 
-# %%%  5.1 Closed form distributions, based on elementary functions
 
-
-# 5.1.1 Arcsine distribution, pdf
-
-    def arcsine_pdf(self, x, a=0, b=1):
-        return ctxm.arcsine_pdf(self, x, a, b)
-
-# 5.1.2 Arcsine distribution, cdf and sf
-    def arcsine_cdf(self, x, a=0, b=1, cdf=True):
-        return ctxm.arcsine_cdf(self, x, a, b, cdf)
-
-# 5.1.3 Arcsine distribution, qtf and isf
-    def arcsine_qtf(self, prob, a=0, b=1, qtf=True):
-        return ctxm.arcsine_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.4 Cauchy distribution, pdf
-
-    def cauchy_pdf(self, x, a, b):
-        return ctxm.cauchy_pdf(self, x, a, b)
-
-# 5.1.5 Cauchy distribution, cdf and sf
-    def cauchy_cdf(self, x, a, b, cdf=True):
-        return ctxm.cauchy_cdf(self, x, a, b, cdf)
-
-# 5.1.6 Cauchy distribution, qtf and isf
-    def cauchy_qtf(self, prob, a, b, qtf=True):
-        return ctxm.cauchy_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.7 Dagum distribution, pdf
-
-    def dagum_pdf(self, x, a, b):
-        return ctxm.dagum_pdf(self, x, a, b)
-
-# 5.1.8 Dagum distribution, cdf and sf
-    def dagum_cdf(self, x, a, b, cdf=True):
-        return ctxm.dagum_cdf(self, x, a, b, cdf)
-
-# 5.1.9 Dagum distribution, qtf and isf
-    def dagum_qtf(self, prob, a, b, qtf=True):
-        return ctxm.dagum_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.10 Exponential distribution, pdf
-
-    def exponential_pdf(self, x, lambda1):
-        return ctxm.exponential_pdf(self, x, lambda1)
-
-# 5.1.11 Exponential distribution, cdf and sf
-    def exponential_cdf(self, x, lambda1, cdf=True):
-        return ctxm.exponential_cdf(self, x, lambda1, cdf)
-
-# 5.1.12 Exponential distribution, qtf and isf
-    def exponential_qtf(self, prob, lambda1, qtf=True):
-        return ctxm.exponential_qtf(self, prob, lambda1, qtf)
-
-
-# 5.1.13 Fisk distribution, pdf
-
-    def fisk_pdf(self, x, a, b):
-        return ctxm.fisk_pdf(self, x, a, b)
-
-# 5.1.14 Fisk distribution, cdf and sf
-    def fisk_cdf(self, x, a, b, cdf=True):
-        return ctxm.fisk_cdf(self, x, a, b, cdf)
-
-# 5.1.15 Fisk distribution, qtf and isf
-    def fisk_qtf(self, prob, a, b, qtf=True):
-        return ctxm.fisk_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.16 Frechet distribution, pdf
-
-    def frechet_pdf(self, x, a, b):
-        return ctxm.frechet_pdf(self, x, a, b)
-
-# 5.1.17 Frechet distribution, cdf and sf
-    def frechet_cdf(self, x, a, b, cdf=True):
-        return ctxm.frechet_cdf(self, x, a, b, cdf)
-
-# 5.1.18 Frechet distribution, qtf and isf
-    def frechet_qtf(self, prob, a, b, qtf=True):
-        return ctxm.frechet_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.19 Generalized Extreme Value (GEV), pdf
-
-    def gev_pdf(self, x, a, b):
-        return ctxm.gev_pdf(self, x, a, b)
-
-# 5.1.20 Generalized Extreme Value (GEV), cdf and sf
-    def gev_cdf(self, x, a, b, cdf=True):
-        return ctxm.gev_cdf(self, x, a, b, cdf)
-
-# 5.1.21 Generalized Extreme Value (GEV), qtf and isf
-    def gev_qtf(self, prob, a, b, qtf=True):
-        return ctxm.gev_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.22 Gompertz distribution, pdf
-
-    def gompertz_pdf(self, x, a, b):
-        return ctxm.gompertz_pdf(self, x, a, b)
-
-# 5.1.23 Gompertz distribution, cdf and sf
-    def gompertz_cdf(self, x, a, b, cdf=True):
-        return ctxm.gompertz_cdf(self, x, a, b, cdf)
-
-# 5.1.24 Gompertz distribution, qtf and isf
-    def gompertz_qtf(self, prob, a, b, qtf=True):
-        return ctxm.gompertz_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.25 Gumbel (Extreme Value) distribution, pdf
-
-    def gumbel_pdf(self, x, a, b):
-        return ctxm.gumbel_pdf(self, x, a, b)
-
-# 5.1.26 Gumbel (Extreme Value) distribution, cdf and sf
-    def gumbel_cdf(self, x, a, b, cdf=True):
-        return ctxm.gumbel_cdf(self, x, a, b, cdf)
-
-# 5.1.27 Gumbel (Extreme Value) distribution, qtf and isf
-    def gumbel_qtf(self, prob, a, b, qtf=True):
-        return ctxm.gumbel_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.28 Hyperexponential distribution, pdf
-
-    def hyperexp_pdf(self, x, a, b):
-        return ctxm.hyperexp_pdf(self, x, a, b)
-
-# 5.1.29 Hyperexponential distribution, cdf and sf
-    def hyperexp_cdf(self, x, a, b, cdf=True):
-        return ctxm.hyperexp_cdf(self, x, a, b, cdf)
-
-# 5.1.30 Hyperexponential distribution, qtf and isf
-    def hyperexp_qtf(self, prob, a, b, qtf=True):
-        return ctxm.hyperexp_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.31 Kumaraswamy distribution, pdf
-
-    def kumaraswamy_pdf(self, x, a, b):
-        return ctxm.kumaraswamy_pdf(self, x, a, b)
-
-# 5.1.32 Kumaraswamy distribution, cdf and sf
-    def kumaraswamy_cdf(self, x, a, b, cdf=True):
-        return ctxm.kumaraswamy_cdf(self, x, a, b, cdf)
-
-# 5.1.33 Kumaraswamy distribution, qtf and isf
-    def kumaraswamy_qtf(self, prob, a, b, qtf=True):
-        return ctxm.kumaraswamy_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.34 Laplace distribution, pdf
-
-    def laplace_pdf(self, x, a, b):
-        return ctxm.laplace_pdf(self, x, a, b)
-
-# 5.1.35 Laplace distribution, cdf and sf
-    def laplace_cdf(self, x, a, b, cdf=True):
-        return ctxm.laplace_cdf(self, x, a, b, cdf)
-
-# 5.1.36 Laplace distribution, qtf and isf
-    def laplace_qtf(self, prob, a, b, qtf=True):
-        return ctxm.laplace_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.37 Logistic distribution, pdf
-
-    def logistic_pdf(self, x, a, b):
-        return ctxm.logistic_pdf(self, x, a, b)
-
-# 5.1.38 Logistic distribution, cdf and sf
-    def logistic_cdf(self, x, a, b, cdf=True):
-        return ctxm.logistic_cdf(self, x, a, b, cdf)
-
-# 5.1.39 Logistic distribution, qtf and isf
-    def logistic_qtf(self, prob, a, b, qtf=True):
-        return ctxm.logistic_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.40 Lomax distribution, pdf
-
-    def lomax_pdf(self, x, a, b):
-        return ctxm.lomax_pdf(self, x, a, b)
-
-# 5.1.41 Lomax distribution, cdf and sf
-    def lomax_cdf(self, x, a, b, cdf=True):
-        return ctxm.lomax_cdf(self, x, a, b, cdf)
-
-# 5.1.42 Lomax distribution, qtf and isf
-    def lomax_qtf(self, prob, a, b, qtf=True):
-        return ctxm.lomax_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.43 Pareto distribution, pdf
-
-    def pareto_pdf(self, x, a, b):
-        return ctxm.pareto_pdf(self, x, a, b)
-
-# 5.1.44 Pareto distribution, cdf and sf
-    def pareto_cdf(self, x, a, b, cdf=True):
-        return ctxm.pareto_cdf(self, x, a, b, cdf)
-
-# 5.1.45 Pareto distribution, qtf and isf
-    def pareto_qtf(self, prob, a, b, qtf=True):
-        return ctxm.pareto_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.46 Rayleigh distribution, pdf
-
-    def rayleigh_pdf(self, x, b):
-        return ctxm.rayleigh_pdf(self, x, b)
-
-# 5.1.47 Rayleigh distribution, cdf and sf
-    def rayleigh_cdf(self, x, b, cdf=True):
-        return ctxm.rayleigh_cdf(self, x, b, cdf)
-
-# 5.1.48 Rayleigh distribution, qtf and isf
-    def rayleigh_qtf(self, prob, b, qtf=True):
-        return ctxm.rayleigh_qtf(self, prob, b, qtf)
-
-
-# 5.1.49 Singh-Maddala (Burr Type XII) distribution, pdf
-
-    def singh_maddala_pdf(self, x, b):
-        return ctxm.singh_maddala_pdf(self, x, b)
-
-# 5.1.50 Singh-Maddala (Burr Type XII) distribution, cdf and sf
-    def singh_maddala_cdf(self, x, b, cdf=True):
-        return ctxm.singh_maddala_cdf(self, x, b, cdf)
-
-# 5.1.51 Singh-Maddala (Burr Type XII) distribution, qtf and isf
-    def singh_maddala_qtf(self, prob, b, qtf=True):
-        return ctxm.singh_maddala_qtf(self, prob, b, qtf)
-
-
-# 5.1.52 Triangular distribution, pdf
-
-    def triangular_pdf(self, x, lower, upper, mode):
-        return ctxm.triangular_pdf(self, x, lower, upper, mode)
-
-# 5.1.53 Triangular distribution, cdf and sf
-    def triangular_cdf(self, x, lower, mode, upper, cdf=True):
-        return ctxm.triangular_cdf(self, x, lower, mode, upper, cdf)
-
-
-# 5.1.54 Triangular distribution, qtf and isf
-
-    def triangular_qtf(self, prob, lower, mode, upper, qtf=True):
-        return ctxm.triangular_qtf(self, prob, lower, mode, upper, qtf)
-
-
-# 5.1.55 Uniform distribution, pdf
-
-    def uniform_pdf(self, x, a, b):
-        return ctxm.uniform_pdf(self, x, a, b)
-
-# 5.1.56 Uniform distribution, cdf and sf
-    def uniform_cdf(self, x, a, b, cdf=True):
-        return ctxm.uniform_cdf(self, x, a, b, cdf)
-
-
-# 5.1.57 Uniform distribution, qtf and isf
-
-    def uniform_qtf(self, prob, a, b, qtf=True):
-        return ctxm.uniform_qtf(self, prob, a, b, qtf)
-
-
-# 5.1.58 Weibull distribution, pdf
-
-    def weibull_pdf(self, x, a, b):
-        return ctxm.weibull_pdf(self, x, a, b)
-
-# 5.1.59 Weibull distribution, cdf and sf
-    def weibull_cdf(self, x, a, b, cdf=True):
-        return ctxm.weibull_cdf(self, x, a, b, cdf)
-
-# 5.1.60 Weibull distribution, qtf and isf
-    def weibull_qtf(self, prob, a, b, qtf=True):
-        return ctxm.weibull_qtf(self, prob, a, b, qtf)
-
-
-# %%%  5.2 Closed form distributions, based on the error function
-
-
-# 5.2.1 Birnbaum-Saunders distribution, pdf
-
-    def birnb_saunders_pdf(self, x, mu, sigma):
-        return ctxm.birnb_saunders_pdf(self, x, mu, sigma)
-
-# 5.2.2 Birnbaum-Saunders distribution, cdf and sf
-    def birnb_saunders_cdf(self, x, mu, sigma, cdf=True):
-        return ctxm.birnb_saunders_cdf(self, x, mu, sigma, cdf)
-
-# 5.2.3 Birnbaum-Saunders distribution distribution, qtf and isf
-    def birnb_saunders_qtff(self, x, mu, sigma, qtf=True):
-        return ctxm.birnb_saunders_qtff(self, x, mu, sigma, qtf)
-
-
-# 5.2.4 Exponentially Modified Gaussian (EMG) distribution, pdf
-
-    def emg_pdf(self, x, mu, sigma):
-        return ctxm.emg_pdf(self, x, mu, sigma)
-
-# 5.2.5 Exponentially Modified Gaussian (EMG) distribution, cdf and sf
-    def emg_cdf(self, x, mu, sigma, cdf=True):
-        return ctxm.emg_cdf(self, x, mu, sigma, cdf)
-
-# 5.2.6 Exponentially Modified Gaussian (EMG) distribution, qtf and isf
-    def emg_qtff(self, x, mu, sigma, qtf=True):
-        return ctxm.emg_qtff(self, x, mu, sigma, qtf)
-
-
-# 5.2.7 Folded normal distribution, pdf
-
-    def folded_normal_pdf(self, x, sigma):
-        return ctxm.folded_normal_pdf(self, x, sigma)
-
-# 5.2.8 Folded normal distribution, cdf and sf
-    def folded_normal_cdf(self, x, sigma, cdf=True):
-        return ctxm.folded_normal_cdf(self, x, sigma, cdf)
-
-# 5.2.9 Folded normal distribution, qtf and isf
-    def folded_normal_qtff(self, x, sigma, qtf=True):
-        return ctxm.folded_normal_qtff(self, x, sigma, qtf)
-
-
-# 5.2.10 Half-normal distribution, pdf
-
-    def half_normal_pdf(self, x, sigma):
-        return ctxm.half_normal_pdf(self, x, sigma)
-
-# 5.2.11 Half_normal distribution, cdf and sf
-    def half_normal_cdf(self, x, sigma, cdf=True):
-        return ctxm.half_normal_cdf(self, x, sigma, cdf)
-
-# 5.2.12 Half_normal distribution, qtf and isf
-    def half_normal_qtff(self, x, sigma, qtf=True):
-        return ctxm.half_normal_qtff(self, x, sigma, qtf)
-
-
-# 5.2.13 Johnson 𝑆𝐵 distribution, pdf
-
-    def johnson_sb_pdf(self, x, sigma):
-        return ctxm.johnson_sb_pdf(self, x, sigma)
-
-# 5.2.14 Johnson 𝑆𝐵 distribution, cdf and sf
-    def johnson_sb_cdf(self, x, sigma, cdf=True):
-        return ctxm.johnson_sb_cdf(self, x, sigma, cdf)
-
-# 5.2.15 Johnson 𝑆𝐵 distribution, qtf and isf
-    def johnson_sb_qtff(self, x, sigma, qtf=True):
-        return ctxm.johnson_sb_qtff(self, x, sigma, qtf)
-
-
-# 5.2.16 Johnson 𝑆𝑈 distribution, pdf
-
-    def johnson_su_pdf(self, x, sigma):
-        return ctxm.johnson_su_pdf(self, x, sigma)
-
-# 5.2.17 Johnson 𝑆𝑈 distribution, cdf and sf
-    def johnson_su_cdf(self, x, sigma, cdf=True):
-        return ctxm.johnson_su_cdf(self, x, sigma, cdf)
-
-# 5.2.18 Johnson 𝑆𝑈 distribution, qtf and isf
-    def johnson_su_qtff(self, x, sigma, qtf=True):
-        return ctxm.johnson_su_qtff(self, x, sigma, qtf)
-
-
-# 5.2.19 Lévy distribution, pdf
-
-    def levy_pdf(self, x, a, b):
-        return ctxm.levy_pdf(self, x, a, b)
-
-# 5.2.20 Lévy distribution, cdf and sf
-    def levy_cdf(self, x, a, b, cdf=True):
-        return ctxm.levy_cdf(self, x, a, b, cdf)
-
-# 5.2.21 Lévy distribution, qtf and isf
-    def levy_qtf(self, prob, a, b, qtf=True):
-        return ctxm.levy_qtf(self, prob, a, b, qtf)
-
-
-# 5.2.22 Lognormal distribution, pdf
-
-    def lognormal_pdf(self, x, mu, sigma):
-        return ctxm.lognormal_pdf(self, x, mu, sigma)
-
-# 5.2.23 Lognormal distribution, cdf and sf
-    def lognormal_cdf(self, x, mu, sigma, cdf=True):
-        return ctxm.lognormal_cdf(self, x, mu, sigma, cdf)
-
-# 5.2.24 Lognormal distribution, qtf and isf
-    def lognormal_qtf(self, prob, mu, sigma, qtf=True):
-        return ctxm.lognormal_qtf(self, prob, mu, sigma, qtf)
-
-
-# 5.2.25 Moyal distribution, pdf
-
-    def moyal_pdf(self, x, a, b):
-        return ctxm.moyal_pdf(self, x, a, b)
-
-# 5.2.26 Moyal distribution, cdf and sf
-    def moyal_cdf(self, x, a, b, cdf=True):
-        return ctxm.moyal_cdf(self, x, a, b, cdf)
-
-# 5.2.27 Moyal distribution, qtf and isf
-    def moyal_qtf(self, prob, a, b, qtf=True):
-        return ctxm.moyal_qtf(self, prob, a, b, qtf)
-
-
-# 5.2.28 Normal distribution, pdf
-
-    def normal_pdf(self, x, mu=0, sigma=1):
-        return ctxm.normal_pdf(self, x, mu, sigma)
-
-# 5.2.29 Normal distribution, cdf and sf
-    def normal_cdf(self, x, mu=0, sigma=1, cdf=True):
-        return ctxm.normal_cdf(self, x, mu, sigma, cdf)
-
-# 5.2.30 Normal distribution, qtf and isf
-    def normal_qtf(self, prob, mu=0, sigma=1, qtf=True):
-        return ctxm.normal_qtf(self, prob, mu, sigma, qtf)
-
-
-# 5.2.31 Skew normal distribution, pdf
-
-    def skewnormal_pdf(self, x, a, b, c):
-        return ctxm.skewnormal_pdf(self, x, a, b, c)
-
-# 5.2.32 Skew normal distribution, cdf and sf
-    def skewnormal_cdf(self, x, a, b, c, cdf=True):
-        return ctxm.skewnormal_cdf(self, x, a, b, c, cdf)
-
-# 5.2.33 Skew normal distribution, qtf and isf
-    def skewnormal_qtf(self, prob, a, b, c, qtf=True):
-        return ctxm.skewnormal_qtf(self, prob, a, b, c, qtf)
-
-
-# 5.2.34 Truncated normal distribution, pdf
-
-    def trunc_normal_pdf(self, x, a, b, c):
-        return ctxm.trunc_normal_pdf(self, x, a, b, c)
-
-# 5.2.35 Truncated normal distribution, cdf and sf
-    def trunc_normal_cdf(self, x, a, b, c, cdf=True):
-        return ctxm.trunc_normal_cdf(self, x, a, b, c, cdf)
-
-# 5.2.36 Truncated normal distribution, qtf and isf
-    def trunc_normal_qtf(self, prob, a, b, c, qtf=True):
-        return ctxm.trunc_normal_qtf(self, prob, a, b, c, qtf)
-
-
-# 5.2.37 Wald distribution, pdf
-
-    def wald_pdf(self, x, mu, b):
-        return ctxm.wald_pdf(self, x, mu, b)
-
-# 5.2.38 Wald distribution, cdf and sf
-    def wald_cdf(self, x, mu, b, cdf=True):
-        return ctxm.wald_cdf(self, x, mu, b, cdf)
-
-# 5.2.39 Wald distribution, qtf and isf
-    def wald_qtf(self, prob, mu, b, qtf=True):
-        return ctxm.wald_qtf(self, prob, mu, b, qtf)
-
-
-# %%%  5.3 Closed form distributions, based on the incomplete gamma function
-
-
-# 5.3.1 Amoroso distribution, pdf
-
-    def amoroso_pdf(self, x, nu):
-        return ctxm.amoroso_pdf(self, x, nu)
-
-# 5.3.2 Amoroso distribution, cdf and sf
-    def amoroso_cdf(self, x, nu, cdf=True, **kwargs):
-        return ctxm.amoroso_cdf(self, x, nu, cdf, **kwargs)
-
-# 5.3.3 Amoroso distribution, qtf and isf
-    def amoroso_qtf(self, prob, nu, qtf=True, **kwargs):
-        return ctxm.amoroso_qtf(self, prob, nu, qtf, **kwargs)
-
-
-# 5.3.4 𝜒-distribution, pdf
-
-    def chi_pdf(self, x, nu):
-        return ctxm.chi_pdf(self, x, nu)
-
-# 5.3.5 𝜒-distribution, cdf and sf
-    def chi_cdf(self, x, nu, cdf=True, **kwargs):
-        return ctxm.chi_cdf(self, x, nu, cdf, **kwargs)
-
-# 5.3.6 𝜒-distribution, qtf and isf
-    def chi_qtf(self, prob, nu, qtf=True, **kwargs):
-        return ctxm.chi_qtf(self, prob, nu, qtf, **kwargs)
-
-
-# 5.3.7 𝜒2-distribution, pdf
-
-    def chi_squared_pdf(self, x, nu):
-        return ctxm.chi_squared_pdf(self, x, nu)
-
-# 5.3.8 𝜒2-distribution, cdf and sf
-    def chi_squared_cdf(self, x, nu, cdf=True, **kwargs):
-        return ctxm.chi_squared_cdf(self, x, nu, cdf, **kwargs)
-
-# 5.3.9 𝜒2-distribution, qtf and isf
-    def chi_squared_qtf(self, prob, nu, qtf=True, **kwargs):
-        return ctxm.chi_squared_qtf(self, prob, nu, qtf, **kwargs)
-
-
-# 5.3.10 Distribution of the logarithm of a 𝜒2 random variable, pdf
-
-    def logchisquare_pdf(self, x, nu):
-        return ctxm.logchisquare_pdf(self, x, nu)
-
-# 5.3.11 Distribution of the logarithm of a 𝜒2 random variable, cdf and sf
-    def logchisquare_cdf(self, x, nu, cdf=True, **kwargs):
-        return ctxm.logchisquare_cdf(self, x, nu, cdf, **kwargs)
-
-    def logchisquare_sf(self, x, nu, cdf=True, **kwargs):
-        return ctxm.logchisquare_sf(self, x, nu, cdf, **kwargs)
-
-# 5.3.12 Distribution of the logarithm of a 𝜒2 random variable, qtf and isf
-    def logchisquare_qtf(self, prob, nu, qtf=True, **kwargs):
-        return ctxm.logchisquare_qtf(self, prob, nu, qtf, **kwargs)
-
-    def logchisquare_isf(self, prob, nu, qtf=True, **kwargs):
-        return ctxm.logchisquare_isf(self, prob, nu, qtf, **kwargs)
-
-
-# 5.3.13 Gamma distribution, pdf
-
-    def gamma_pdf(self, x, a, b):
-        return ctxm.gamma_pdf(self, x, a, b)
-
-# 5.3.14 Gamma distribution, cdf and sf
-    def gamma_cdf(self, x, a, b, cdf=True, **kwargs):
-        return ctxm.gamma_cdf(self, x, a, b, cdf, **kwargs)
-
-# 5.3.15 Gamma distribution, qtf and isf
-    def gamma_qtf(self, prob, a, b, qtf=True, **kwargs):
-        return ctxm.gamma_qtf(self, prob, a, b, qtf, **kwargs)
-
-
-# 5.3.16 Inverse 𝜒2-distribution, pdf
-
-    def invchisquared_pdf(self, x, a, b):
-        return ctxm.invchisquared_pdf(self, x, a, b)
-
-# 5.3.17 Inverse 𝜒2-distribution, cdf and sf
-    def invchisquared_cdf(self, x, a, b, cdf=True, **kwargs):
-        return ctxm.invchisquared_cdf(self, x, a, b, cdf)
-
-# 5.3.18 Inverse 𝜒2-distribution, qtf and isf
-    def invchisquared_qtf(self, prob, a, b, qtf=True, **kwargs):
-        return ctxm.invchisquared_qtf(self, prob, a, b, qtf)
-
-
-# 5.3.19 Inverse Gamma distribution, pdf
-
-    def invgamma_pdf(self, x, a, b):
-        return ctxm.invgamma_pdf(self, x, a, b)
-
-# 5.3.20 Inverse Gamma distribution, cdf and sf
-    def invgamma_cdf(self, x, a, b, cdf=True, **kwargs):
-        return ctxm.invgamma_cdf(self, x, a, b, cdf, **kwargs)
-
-# 5.3.21 Inverse Gamma distribution, qtf and isf
-    def invgamma_qtf(self, prob, a, b, qtf=True, **kwargs):
-        return ctxm.invgamma_qtf(self, prob, a, b, qtf, **kwargs)
-
-
-# 5.3.22 Maxwell distribution, pdf
-
-    def maxwell_pdf(self, x, b):
-        return ctxm.maxwell_pdf(self, x, b)
-
-# 5.3.23 Maxwell distribution, cdf and sf
-    def maxwell_cdf(self, x, b, cdf=True, **kwargs):
-        return ctxm.maxwell_cdf(self, x, b, cdf, **kwargs)
-
-# 5.3.24 Maxwell distribution, qtf and isf
-    def maxwell_qtf(self, prob, b, qtf=True, **kwargs):
-        return ctxm.maxwell_qtf(self, prob, b, qtf, **kwargs)
-
-
-# 5.3.25 Nakagami distribution, pdf
-
-    def nakagami_pdf(self, x, m, w):
-        return ctxm.nakagami_pdf(self, x, m, w)
-
-# 5.3.26 Nakagami distribution, cdf and sf
-    def nakagami_cdf(self, x, m, w, cdf=True, **kwargs):
-        return ctxm.nakagami_cdf(self, x, m, w, cdf, **kwargs)
-
-# 5.3.27 Nakagami distribution, qtf and isf
-    def nakagami_qtf(self, prob, m, w, qtf=True, **kwargs):
-        return ctxm.nakagami_qtf(self, prob, m, w, qtf, **kwargs)
-
-
-# 5.3.28 Stacy (generalized gamma) distribution, pdf
-
-    def stacy_pdf(self, x, m, w):
-        return ctxm.stacy_pdf(self, x, m, w)
-
-# 5.3.29 Stacy (generalized gamma) distribution, cdf and sf
-    def stacy_cdf(self, x, m, w, cdf=True, **kwargs):
-        return ctxm.stacy_cdf(self, x, m, w, cdf, **kwargs)
-
-# 5.3.30 Stacy (generalized gamma) distribution, qtf and isf
-    def stacy_qtf(self, prob, m, w, qtf=True, **kwargs):
-        return ctxm.stacy_qtf(self, prob, m, w, qtf, **kwargs)
-
-
-# %%%  5.4 Closed form distributions, based on the incomplete beta function
-
-
-# 5.4.1 Beta distribution, pdf
-
-    def beta_pdf(self, x, a, b):
-        return ctxm.beta_pdf(self, x, a, b)
-
-# 5.4.2 Beta distribution, cdf and sf
-    def beta_cdf(self, x, a, b, cdf=True, **kwargs):
-        return ctxm.beta_cdf(self, x, a, b, cdf, **kwargs)
-
-# 5.4.3 Beta distribution, qtf and isf
-    def beta_qtf(self, prob, a, b, qtf=True, **kwargs):
-        return ctxm.beta_qtf(self, prob, a, b, qtf, **kwargs)
-
-
-# 5.4.4 Distribution of the negative logarithm of a beta variable, pdf
-
-    def logrv_beta_pdf(self, x, a, b):
-        return ctxm.logbeta_pdf(self, x, a, b)
-
-# 5.4.5 Distribution of the negative logarithm of a beta variable, cdf and sf
-    def logrv_beta_cdf(self, x, a, b, cdf=True, **kwargs):
-        return ctxm.logbeta_cdf(self, x, a, b, cdf, **kwargs)
-
-    def logrv_beta_sf(self, x, a, b, cdf=True, **kwargs):
-        return ctxm.logbeta_sf(self, x, a, b, cdf, **kwargs)
-
-# 5.4.6 Distribution of the negative logarithm of a beta variable, qtf and isf
-    def logrv_beta_qtf(self, prob, a, b, qtf=True, **kwargs):
-        return ctxm.logbeta_qtf(self, prob, a, b, qtf, **kwargs)
-
-    def logrv_beta_isf(self, prob, a, b, qtf=True, **kwargs):
-        return ctxm.logbeta_isf(self, prob, a, b, qtf, **kwargs)
-
-
-# 5.4.7 Beta-prime distribution, pdf
-
-    def beta_prime_pdf(self, x, a, b):
-        return ctxm.beta_prime_pdf(self, x, a, b)
-
-# 5.4.8 Beta-prime distribution, cdf and sf
-    def beta_prime_cdf(self, x, a, b, cdf=True, **kwargs):
-        return ctxm.beta_prime_cdf(self, x, a, b, cdf, **kwargs)
-
-# 5.4.9 Beta-prime distribution, qtf and isf
-    def beta_prime_qtf(self, prob, a, b, qtf=True, **kwargs):
-        return ctxm.beta_prime_qtf(self, prob, a, b, qtf, **kwargs)
-
-
-# 5.4.10 Generalized Beta (Type 1) distribution, pdf
-
-    def genbeta1_pdf(self, x, a, b):
-        return ctxm.genbeta1_pdf(self, x, a, b)
-
-# 5.4.11 Generalized Beta (Type 1) distribution, cdf and sf
-    def genbeta1_cdf(self, x, a, b, cdf=True, **kwargs):
-        return ctxm.genbeta1_cdf(self, x, a, b, cdf, **kwargs)
-
-# 5.4.12 Generalized Beta (Type 1) distribution, qtf and isf
-    def genbeta1_qtf(self, prob, a, b, qtf=True, **kwargs):
-        return ctxm.genbeta1_qtf(self, prob, a, b, qtf, **kwargs)
-
-
-# 5.4.13 Generalized Beta (Type 2) distribution, pdf
-
-    def genbeta2_pdf(self, x, a, b):
-        return ctxm.genbeta2_pdf(self, x, a, b)
-
-# 5.4.14 Generalized Beta (Type 2) distribution, cdf and sf
-    def genbeta2_cdf(self, x, a, b, cdf=True, **kwargs):
-        return ctxm.genbeta2_cdf(self, x, a, b, cdf, **kwargs)
-
-# 5.4.15 Generalized Beta (Type 2) distribution, qtf and isf
-    def genbeta2_qtf(self, prob, a, b, qtf=True, **kwargs):
-        return ctxm.genbeta2_qtf(self, prob, a, b, qtf, **kwargs)
-
-
-# 5.4.16 Generalized logistic distribution, pdf
-
-    def genlogistic_pdf(self, x, a, b):
-        return ctxm.genlogistic_pdf(self, x, a, b)
-
-# 5.4.17 Generalized logistic distribution, cdf and sf
-    def genlogistic_cdf(self, x, a, b, cdf=True, **kwargs):
-        return ctxm.genlogistic_cdf(self, x, a, b, cdf, **kwargs)
-
-# 5.4.18 Generalized logistic distribution, qtf and isf
-    def genlogistic_qtf(self, prob, a, b, qtf=True, **kwargs):
-        return ctxm.genlogistic_qtf(self, prob, a, b, qtf, **kwargs)
-
-
-# 5.4.19 Generalized beta-exponential distribution, pdf
-
-    def gen_beta_exp_pdf(self, x, a, b):
-        return ctxm.gen_beta_exp_pdf(self, x, a, b)
-
-# 5.4.20 Generalized beta-exponential distribution, cdf and sf
-    def gen_beta_exp_cdf(self, x, a, b, cdf=True, **kwargs):
-        return ctxm.gen_beta_exp_cdf(self, x, a, b, cdf, **kwargs)
-
-# 5.4.21 Generalized beta-exponential distribution, qtf and isf
-    def gen_beta_exp_qtf(self, prob, a, b, qtf=True, **kwargs):
-        return ctxm.gen_beta_exp_qtf(self, prob, a, b, qtf, **kwargs)
-
-
-# 5.4.22 Fisher 𝐹 distribution, pdf
-
-    def fisher_f_pdf(self, x, df1, df2, **kwargs):
-        return ctxm.fisher_f_pdf(self, x, df1, df2)
-
-# 5.4.23 Fisher 𝐹 distribution, cdf and sf
-    def fisher_f_cdf(self, x, df1, df2, cdf=True, **kwargs):
-        return ctxm.fisher_f_cdf(self, x, df1, df2, cdf, **kwargs)
-
-# 5.4.24 Fisher 𝐹 distribution, qtf and isf
-    def fisher_f_qtf(self, prob, df1, df2, qtf=True, **kwargs):
-        return ctxm.fisher_f_qtf(self, prob, df1, df2, qtf, **kwargs)
-
-
-# 5.4.25 Fisher 𝑧 distribution, pdf
-
-    def fisher_z_pdf(self, x, df1, df2, **kwargs):
-        return ctxm.fisher_z_pdf(self, x, df1, df2)
-
-# 5.4.26 Fisher 𝑧 distribution, cdf and sf
-    def fisher_z_cdf(self, x, df1, df2, cdf=True, **kwargs):
-        return ctxm.fisher_z_cdf(self, x, df1, df2, cdf, **kwargs)
-
-    def fisher_z_sf(self, x, df1, df2, cdf=True, **kwargs):
-        return ctxm.fisher_z_sf(self, x, df1, df2, cdf, **kwargs)
-
-# 5.4.27 Fisher 𝑧 distribution, qtf and isf
-    def fisher_z_qtf(self, prob, df1, df2, qtf=True, **kwargs):
-        return ctxm.fisher_z_qtf(self, prob, df1, df2, qtf, **kwargs)
-
-    def fisher_z_isf(self, prob, df1, df2, qtf=True, **kwargs):
-        return ctxm.fisher_z_isf(self, prob, df1, df2, qtf, **kwargs)
-
-
-# 5.4.28 Student 𝑡 distribution, pdf
-
-    def student_t_pdf(self, x, df):
-        return ctxm.student_t_pdf(self, x, df)
-
-# 5.4.29 Student 𝑡 distribution, cdf and sf
-    def student_t_cdf(self, x, df, cdf=True, **kwargs):
-        return ctxm.student_t_cdf(self, x, df, cdf, **kwargs)
-
-# 5.4.30 Student 𝑡 distribution, qtf and isf
-    def student_t_qtf(self, prob, df, qtf=True, **kwargs):
-        return ctxm.student_t_qtf(self, prob, df, qtf, **kwargs)
-
-
-# 5.4.31 Pearson’s rho distribution (under 𝐻0): pdf
-
-    def pearson_rho_pdf(self, r, N):
-        return ctxm.pearson_rho_pdf(self, r, N)
-
-# 5.4.32 Pearson’s rho distribution (under 𝐻0): cdf and sf
-    def pearson_rho_cdf(self, r, N, cdf=True, **kwargs):
-        return ctxm.pearson_rho_cdf(self, r, N, cdf)
-
-# 5.4.33 Pearson’s rho distribution (under 𝐻0): qtf and isf
-    def pearson_rho_qtf(self, q, N, qtf=True, **kwargs):
-        return ctxm.pearson_rho_qtf(self, q, N, qtf)
-
-
-# %% 6 Advanced continuous distribution functions
-
-
-# %%%  6.1 Closed form distributions, based on the distribution of the product of beta variables
-
-
-# 6.1.2 Distribution of the product of independent beta variables, pdf
-
-    def beta_product_pdf(self, x, p, bi, ci, method='default'):
-        return ctxm.beta_product_pdf(self, x, p, bi, ci, method)
-
-
-# 6.1.3 Distribution of the product of independent beta variables, cdf and sf
-
-    def beta_product_cdf(self, x, p, bi, ci, cdf=True, method='default'):
-        return ctxm.beta_product_cdf(self, x, p, bi, ci, cdf, method)
-
-
-# 6.1.4 Distribution of the product of independent beta variables, qtf and isf
-
-    def beta_product_qtf(self, q, p, bi, ci, qtf=True, method='default'):
-        return ctxm.beta_product_qtf(self, q, p, bi, ci, qtf, method)
-
-
-# %%%  6.2 Distribution functions related to multivariate statistical analysis
-
-
-# 6.2.1 Roy’s largest root distribution, pdf, cdf and sf
-
-    def roy_pdf_cdf_sf(self, x, p, n1, n2):
-        return ctxm.roy_pdf_cdf_sf(self, x, p, n1, n2)
-
-
-# 6.2.2 Roy’s largest root distribution, pdf
-
-    def roy_pdf(self, x, p, n1, n2, method='default'):
-        return ctxm.roy_pdf(self, x, p, n1, n2, method)
-
-
-# 6.2.3 Roy’s largest root distribution, cdf and sf
-
-    def roy_cdf(self, x, p, n1, n2, cdf=True, method='default'):
-        return ctxm.roy_cdf(self, x, p, n1, n2, cdf, method)
-
-
-# 6.2.4 Roy’s largest root distribution, qtf and isf
-
-    def roy_qtf(self, q, p, n1, n2, qtf=True, method='default'):
-        return ctxm.roy_qtf(self, q, p, n1, n2, qtf, method)
-
-
-# 6.2.5 Wilks’ Λ distribution, pdf
-
-    def wilks_lambda_pdf(self, x, p, n1, n2, method='default'):
-        return ctxm.wilks_lambda_pdf(self, x, p, n1, n2, method)
-
-
-# 6.2.6 Wilks’ Λ distribution, cdf and sf
-
-    def wilks_lambda_cdf(self, x, p, n1, n2, cdf=True, method='default'):
-        return ctxm.wilks_lambda_cdf(self, x, p, n1, n2, cdf, method)
-
-
-# 6.2.7 Wilks’ Λ distribution, qtf and isf
-
-    def wilks_lambda_qtf(self, q, p, n1, n2, qtf=True, method='default'):
-        return ctxm.wilks_lambda_qtf(self, q, p, n1, n2, qtf, method)
-
-
-# 6.2.8 Pillai’s 𝑉 distribution, pdf
-
-    def pillai_v_pdf(self, x, p, n1, n2, method='default'):
-        return ctxm.pillai_v_pdf(self, x, p, n1, n2, method)
-
-
-# 6.2.9 Pillai’s 𝑉 distribution, cdf and sf
-
-    def pillai_v_cdf(self, x, p, n1, n2, cdf=True, method='default'):
-        return ctxm.pillai_v_cdf(self, x, p, n1, n2, cdf, method)
-
-
-# 6.2.10 Pillai’s 𝑉 distribution, qtf and isf
-
-    def pillai_v_qtf(self, q, p, n1, n2, qtf=True, method='default'):
-        return ctxm.pillai_v_qtf(self, q, p, n1, n2, qtf, method)
-
-
-# 6.2.11 Hotelling’s 𝑇2 distribution, pdf
-
-    def hotelling_t2_pdf(self, x, p, n1, n2, method='default'):
-        return ctxm.hotelling_t2_pdf(self, x, p, n1, n2, method)
-
-
-# 6.2.12 Hotelling’s 𝑇2 distribution, cdf and sf
-
-    def hotelling_t2_cdf(self, x, p, n1, n2, cdf=True, method='default'):
-        return ctxm.hotelling_t2_cdf(self, x, p, n1, n2, cdf, method)
-
-
-# 6.2.13 Hotelling’s 𝑇2 distribution, qtf and isf
-
-    def hotelling_t2_qtf(self, q, p, n1, n2, qtf=True, method='default'):
-        return ctxm.hotelling_t2_qtf(self, q, p, n1, n2, qtf, method)
-
-
-# 6.2.14 Distribution of Box’s test of equality of k covariance matrices, unequal sample sizes, pdf
-
-    def box_cov_pdf(self, x, p, ni, method='default'):
-        return ctxm.box_cov_pdf(self, x, p, ni, method)
-
-
-# 6.2.15 Distribution of Box’s test of equality of k covariance matrices, unequal sample sizes, cdf and sf
-
-    def box_cov_cdf(self, x, p, ni, cdf=True, method='default'):
-        return ctxm.box_cov_cdf(self, x, p, ni, cdf, method)
-
-
-# 6.2.16 Distribution of Box’s test of equality of k covariance matrices, unequal sample sizes, qtf and isf
-
-    def box_cov_qtf(self, q, p, ni, qtf=True, method='default'):
-        return ctxm.box_cov_qtf(self, q, p, ni, qtf, method)
-
-
-# 6.2.17 Distribution of Box’s test for same multivariate normal distributions,, unequal sample sizes, pdf
-
-    def box_means_cov_pdf(self, x, p, ni, method='default'):
-        return ctxm.box_means_cov_pdf(self, x, p, ni, method)
-
-
-# 6.2.18 Distribution of Box’s test for same multivariate normal distributions,, unequal sample sizes, cdf and sf
-
-    def box_means_cov_cdf(self, x, p, ni, cdf=True, method='default'):
-        return ctxm.box_means_cov_cdf(self, x, p, ni, cdf, method)
-
-
-# 6.2.19 Distribution of Box’s test for same multivariate normal distributions,, unequal sample sizes, qtf and isf
-
-    def box_means_cov_qtf(self, q, p, ni, qtf=True, method='default'):
-        return ctxm.box_means_cov_qtf(self, q, p, ni, qtf, method)
-
-
-# 6.2.20 Distribution of the modified likelihood ratio test (LRT) for a given covariance matrix, pdf
-
-    def lrt_vc0_pdf(self, x, p, n, method='default'):
-        return ctxm.lrt_vc0_pdf(self, x, p, n, method)
-
-
-# 6.2.20 Distribution of the modified likelihood ratio test (LRT) for a given covariance matrix, cdf and sf
-
-    def lrt_vc0_cdf(self, x, p, n, cdf=True, method='default'):
-        return ctxm.lrt_vc0_cdf(self, x, p, n, cdf, method)
-
-
-# 6.2.20 Distribution of the modified likelihood ratio test (LRT) for a given covariance matrix, qtf and isf
-
-    def lrt_vc0_qtf(self, q, p, n, qtf=True, method='default'):
-        return ctxm.lrt_vc0_qtf(self, q, p, n, qtf, method)
-
-
-# 6.2.20 Distribution of the modified likelihood ratio test (LRT) for a given covariance matrix and mean, pdf
-
-    def lrt_x0_vc0_pdf(self, x, p, n, method='default'):
-        return ctxm.lrt_x0_vc0_pdf(self, x, p, n, method)
-
-
-# 6.2.20 Distribution of the modified likelihood ratio test (LRT) for a given covariance matrix and mean, cdf and sf
-
-    def lrt_x0_vc0_cdf(self, x, p, n, cdf=True, method='default'):
-        return ctxm.lrt_x0_vc0_cdf(self, x, p, n, cdf, method)
-
-
-# 6.2.20 Distribution of the modified likelihood ratio test (LRT) for a given covariance matrix and mean, qtf and isf
-
-    def lrt_x0_vc0_qtf(self, q, p, n, qtf=True, method='default'):
-        return ctxm.lrt_x0_vc0_qtf(self, q, p, n, qtf, method)
-
-
-# %%%  6.3 Distributions related to the multivariate normal distribution
-
-
-# 6.3.3 Normal maximum distribution: pdf
-
-    def nmax_pdf(self, x, k):
-        return ctxm.nmax_pdf(self, x, k)
-
-# 6.3.4 Normal maximum distribution: cdf and sf
-    def nmax_cdf(self, x, k):
-        return ctxm.nmax_cdf(self, x, k)
-
-# 6.3.5 Normal maximum distribution: qtf and isf
-    def nmax_qtf(self, q, k):
-        return ctxm.nmax_qtf(self, q, k)
-
-
-# 6.3.6 Normal maximum modulus distribution: pdf
-
-    def nmm_pdf(self, x, k):
-        return ctxm.nmm_pdf(self, x, k)
-
-# 6.3.7 Normal maximum modulus distribution: cdf and sf
-    def nmm_cdf(self, x, k):
-        return ctxm.nmm_cdf(self, x, k)
-
-# 6.3.8 Normal maximum modulus distribution: qtf and isf
-    def nmm_qtf(self, q, k):
-        return ctxm.nmm_qtf(self, q, k)
-
-
-# 6.3.9 Normal maximum distribution, equicorrelated case: pdf
-
-    def nmax_corr_pdf(self, x, k, rho):
-        return ctxm.nmax_corr_pdf(self, x, k, rho)
-
-# 6.3.10 Normal maximum distribution, equicorrelated case:: cdf and sf
-    def nmax_corr_cdf(self, x, k, rho, cdf=True):
-        return ctxm.nmax_corr_cdf(self, x, k, rho)
-
-# 6.3.11 Normal maximum distribution, equicorrelated case: qtf and isf
-    def nmax_corr_qtf(self, q, k, rho, qtf=True):
-        return ctxm.nmax_corr_qtf(self, q, k, rho, qtf=True)
-
-
-# 6.3.12 Normal maximum modulus distribution, equicorrelated case: pdf
-
-    def nmm_corr_pdf(self, x, k, rho):
-        return ctxm.nmm_corr_pdf(self, x, k, rho)
-
-# 6.3.13 Normal maximum modulus distribution, equicorrelated case: cdf and sf
-    def nmm_corr_cdf(self, x, k, rho, cdf=True):
-        return ctxm.nmm_corr_cdf(self, x, k, rho)
-
-# 6.3.14 Normal maximum modulus distribution, equicorrelated case: qtf and isf
-    def nmm_corr_qtf(self, q, k, rho, qtf=True):
-        return ctxm.nmm_corr_qtf(self, q, k, rho, qtf)
-
-
-# 6.3.15 Normal range distribution: pdf
-
-    def nrange_pdf(self, x, k):
-        return ctxm.nrange_pdf(self, x, k)
-
-# 6.3.16 Normal range distribution: cdf and sf
-    def nrange_cdf(self, x, k, cdf=True):
-        return ctxm.nrange_cdf(self, x, k)
-
-# 6.3.17 Normal range distribution: qtf and isf
-    def nrange_qtf(self, q, k, qtf=True):
-        return ctxm.nrange_qtf(self, q, k, qtf)
-
-
-# %%%  6.4 Distributions related to multiple comparisons of means
-
-
-# 6.4.3 Studentized maximum distribution: pdf
-
-    def smax_pdf(self, x, k, n):
-        return ctxm.smax_pdf(self, x, k, n)
-
-
-# 6.4.4 Studentized maximum distribution: cdf and sf
-
-    def smax_cdf(self, x, k, n, cdf=True):
-        return ctxm.smax_cdf(self, x, k, n)
-
-
-# 6.4.5 Studentized maximum distribution: qtf and isf
-
-    def smax_qtf(self, q, k, n, qtf=True):
-        return ctxm.smax_qtf(self, q, k, n, qtf)
-
-
-# 6.4.7 Studentized maximum modulus distribution: pdf
-
-    def smm_pdf(self, x, k, n):
-        return ctxm.smm_pdf(self, x, k, n)
-
-
-# 6.4.8 Studentized maximum modulus distribution: cdf and sf
-
-    def smm_cdf(self, x, k, n, cdf=True):
-        return ctxm.smm_cdf(self, x, k, n)
-
-
-# 6.4.9 Studentized maximum modulus distribution: cdf and sf
-
-    def smm_qtf(self, q, k, n, qtf=True):
-        return ctxm.smm_qtf(self, q, k, n, qtf)
-
-
-# 6.4.11 Dunnett’s 𝑡-distribution, 1-sided: pdf
-
-    def dunnett1_pdf(self, x, k, n, rho):
-        return ctxm.dunnett1_pdf(self, x, k, n, rho)
-
-# 6.4.12 Dunnett’s 𝑡-distribution, 1-sided: cdf and sf
-    def dunnett1_cdf(self, x, k, n, rho, cdf=True):
-        return ctxm.dunnett1_cdf(self, x, k, n, rho)
-
-# 6.4.13 Dunnett’s 𝑡-distribution, 1-sided: qtf and isf
-    def dunnett1_qtf(self, q, k, n, rho, qtf=True):
-        return ctxm.dunnett1_qtf(self, q, k, n, rho, qtf)
-
-
-# 6.4.15 Dunnett’s t-distribution, 2-sided: pdf
-
-    def dunnett2_pdf(self, x, k, n, rho):
-        return ctxm.dunnett2_pdf(self, x, k, n, rho)
-
-# 6.4.16 Dunnett’s 𝑡-distribution, 2-sided: cdf and sf
-    def dunnett2_cdf(self, x, k, n, rho, cdf=True):
-        return ctxm.dunnett2_cdf(self, x, k, n, rho)
-
-# 6.4.17 Dunnett’s 𝑡-distribution, 2-sided: qtf and isf
-    def dunnett2_qtf(self, q, k, n, rho, qtf=True):
-        return ctxm.dunnett2_qtf(self, q, k, n, rho, qtf)
-
-
-# 6.4.19 Studentized range distribution: pdf
-
-    def srange_pdf(self, x, k, n):
-        return ctxm.srange_pdf(self, x, k, n)
-
-# 6.4.20 Studentized range distribution: cdf and isf
-    def srange_cdf(self, x, k, n, cdf=True):
-        return ctxm.srange_cdf(self, x, k, n)
-
-
-# 6.4.21 Studentized range distribution: qtf and isf
-
-    def srange_qtf(self, q, k, n, qtf=True):
-        return ctxm.srange_qtf(self, q, k, n, qtf)
-
-
-# %%%  6.5 Noncentral distribution functions
-
-
-# 6.5.1 Non-central 𝜒2-distribution, pdf
-
-    def chi_squared_nc_pdf(self, x, n, lambda1, method='default'):
-        return ctxm.chi_squared_nc_pdf(self, x, n, lambda1, method)
-
-# 6.5.2 Non-central 𝜒2-distribution, cdf and sf
-    def chi_squared_nc_cdf(self, x, n, lambda1, cdf=True, method='default'):
-        return ctxm.chi_squared_nc_cdf(self, x, n, lambda1, cdf, method)
-
-##    # Noncentral ch^2-distribution, cdf (Chou1985)
-##    def Chi2nc_cdf(self, x, n, lambda1):
-##        return ctxm.Chi2nc_cdf(self, x, n, lambda1)
-
-# 6.5.3 Non-central 𝜒2-distribution, qtf and isf
-    def chi_squared_nc_qtf(self, q, n, lambda1, qtf=True, method='default'):
-        return ctxm.chi_squared_nc_qtf(self, q, n, lambda1, qtf, method)
-
-# 6.5.4 Non-central 𝜒2-distribution: confidence limit for lambda1
-    def chi_squared_nc_cl(self, alpha, beta, n, cdfmethod='default'):
-        return ctxm.chi_squared_nc_cl(self, alpha, beta, n, cdfmethod)
-
-
-# 6.5.5 Generalized Marcum 𝑄 function
-
-    def marcumq(self, alpha, beta, n):
-        return ctxm.marcumq(self, alpha, beta, n)
-
-
-# 6.5.6 Noncentral Chi-distribution, pdf
-
-    def chi_nc_pdf(self, x, n, lambda1, method='default'):
-        return ctxm.chi_nc_pdf(self, x, n, lambda1, method)
-
-# 6.5.7 Noncentral Chi-distribution, cdf and sf
-    def chi_nc_cdf(self, x, n, lambda1, cdf=True, method='default'):
-        return ctxm.chi_nc_cdf(self, x, n, lambda1, cdf, method)
-
-# 6.5.8 Noncentral Chi-distribution, qtf and isf
-    def chi_nc_qtf(self, q, n, lambda1, qtf=True, method='default'):
-        return ctxm.chi_nc_qtf(self, q, n, lambda1, qtf, method)
-
-
-# 6.5.9 Rice distribution, pdf
-
-    def rice_pdf(self, x, nu, sigma, method='default'):
-        return ctxm.rice_pdf(self, x, nu, sigma, method)
-
-# 6.5.10 Rice distribution, cdf and sf
-    def rice_cdf(self, x, nu, sigma, cdf=True, method='default'):
-        return ctxm.rice_cdf(self, x, nu, sigma, cdf, method)
-
-# 6.5.11 Rice distribution, qtf and isf
-    def rice_qtf(self, q, nu, sigma, qtf=True, method='default'):
-        return ctxm.rice_qtf(self, q, nu, sigma, qtf, qtf, method)
-
-
-# 6.5.12 Non-central Student 𝑡 distribution: pdf
-
-    def student_t_nc_pdf(self, x, n, delta, method='default'):
-        return ctxm.student_t_nc_pdf(self, x, n, delta, method)
-
-##    # Singly Noncentral t-distribution, sf (Witkovsky2013)
-##    def Tdisnc_pdf(self, x, n, delta):
-##        return ctxm.Tdisnc_pdf(self, x, n, delta)
-
-
-# 6.5.13 Non-central Student 𝑡 distribution: cdf and sf
-
-    def student_t_nc_cdf(self, x, n, delta, method='default'):
-        return ctxm.student_t_nc_cdf(self, x, n, delta, method)
-
-##    # Singly Noncentral t-distribution, cdf (Witkovsky2013)
-##    def Tdisnc_cdf(self, x, n, delta):
-##        return ctxm.Tdisnc_cdf(self, x, n, delta)
-##
-##    # Singly Noncentral t-distribution, sf (Witkovsky2013)
-##    def Tdisnc_sf(self, x, n, delta):
-##        return ctxm.Tdisnc_sf(self, x, n, delta)
-
-
-# 6.5.14 Non-central Student 𝑡 distribution, qtf and isf
-
-    def student_t_nc_qtf(self, q, n, delta, qtf=True, method='default'):
-        return ctxm.student_t_nc_qtf(self, q, n, delta, qtf, method)
-
-
-# 6.5.15 Non-central Student 𝑡 distribution,: confidence limit for 𝛿
-
-    def student_t_nc_cl(self, alpha, beta, n, cdfmethod='default'):
-        return ctxm.student_t_nc_cl(self, alpha, beta, n, cdfmethod)
-
-
-# 6.5.16 Non-central Pearson’s rho distribution: pdf
-
-    def pearson_rho_nc_pdf(self, r, N, rho, method='default'):
-        return ctxm.pearson_rho_nc_pdf(self, r, N, rho, method)
-
-
-# 6.5.17 Non-central Pearson’s rho distribution: cdf and sf
-
-    def pearson_rho_nc_cdf(self, r, N, rho, cdf=True, method='default'):
-        return ctxm.pearson_rho_nc_cdf(self, r, N, rho, cdf, method)
-
-
-# 6.5.18 Non-central Pearson’s rho distribution: qtf and isf
-
-    def pearson_rho_nc_qtf(self, q, N, rho, qtf=True, method='default'):
-        return ctxm.pearson_rho_nc_qtf(self, q, N, rho, qtf, method)
-
-
-# 6.5.19 Non-central Pearson’s rho distribution: confidence limit for 𝜌
-
-    def pearson_rho_nc_cl(self, alpha, beta, N, cdfmethod='default'):
-        return ctxm.pearson_rho_nc_cl(self, alpha, beta, N, cdfmethod)
-
-
-# 6.5.20 Pearson’s rho: unbiased estimate of 𝜌
-
-    def pearson_rho_nc_unbiased_estimate(self, r, N):
-        return ctxm.pearson_rho_nc_unbiased_estimate(self, r, N)
-
-
-# 6.5.21 Non-central Fisher 𝐹 distribution: pdf
-
-    def fisher_f_nc_pdf(self, x, m, n, lambda1, method='default'):
-        return ctxm.fisher_f_nc_pdf(self, x, m, n, lambda1, method)
-
-##    # Singly Noncentral F-distribution, pdf (Chou1985)
-##
-##    def Fdisnc_pdf(self, x, m, n, lambda1):
-##        return ctxm.Fdisnc_pdf(self, x, m, n, lambda1)
-
-
-# 6.5.22 Non-central Fisher 𝐹 distribution: cdf and sf
-
-    def fisher_f_nc_cdf(self, x, m, n, lambda1, cdf=True, method='default'):
-        return ctxm.fisher_f_nc_cdf(self, x, m, n, lambda1, cdf, method)
-
-##    # Singly Noncentral F-distribution, cdf (Chou1985)
-##    def Fdisnc_cdf(self, x, m, n, lambda1):
-##        return ctxm.Fdisnc_cdf(self, x, m, n, lambda1)
-##
-##    # Singly Noncentral F-distribution, cdf2 (Chou1985)
-##    def Fdisnc_cdf2(self, x, m, n, lambda1):
-##        return ctxm.Fdisnc_cdf2(self, x, m, n, lambda1)
-##
-##    # Singly Noncentral F-distribution, sf (Chou1985)
-##
-##    def Fdisnc_sf(self, x, m, n, lambda1):
-##        return ctxm.Fdisnc_sf(self, x, m, n, lambda1)
-
-
-# 6.5.23 Non-central Fisher 𝐹 distribution: qtf and isf
-
-    def fisher_f_nc_qtf(self, q, m, n, lambda1, qtf=True, method='default'):
-        return ctxm.fisher_f_nc_qtf(self, q, m, n, lambda1, qtf, method)
-
-
-# 6.5.24 Non-central Fisher 𝐹 distribution: confidence limit for 𝜆1
-
-    def fisher_f_nc_cl(self, alpha, beta, m, n, cdfmethod='default'):
-        return ctxm.fisher_f_nc_cl(self, alpha, beta, m, n, cdfmethod)
-
-
-# 6.5.25 Non-central Beta distribution: pdf
-
-    def beta_nc_pdf(self, x, a, b, lambda1, method='default'):
-        return ctxm.beta_nc_pdf(self, x, a, b, lambda1, method)
-
-
-# 6.5.26 Non-central Beta distribution: cdf and sf
-
-    def beta_nc_cdf(self, x, a, b, lambda1, cdf=True, method='default'):
-        return ctxm.beta_nc_cdf(self, x, a, b, lambda1, cdf, method)
-
-
-# 6.5.27 Non-central Beta distribution: qtf and isf
-
-    def beta_nc_qtf(self, q, a, b, lambda1, cdf=True, method='default'):
-        return ctxm.beta_nc_qtf(self, q, a, b, lambda1, cdf, method)
-
-
-# 6.5.28 Non-central Beta distribution: confidence limit for 𝜆1
-
-    def beta_nc_cl(self, alpha, beta, a, b, cdfmethod='default'):
-        return ctxm.beta_nc_cl(self, alpha, beta, a, b, cdfmethod)
-
-
-# 6.5.29 Fisher’s 𝑅2 distribution: pdf
-
-    def fisher_r2_pdf(self, x, p, N, rho2, typeI=True, method='default'):
-        return ctxm.fisher_r2_pdf(self, x, p, N, rho2, typeI, method)
-
-    # Singly Noncentral Fisher R2-distribution, pdf (Chou1985)
-    def fisher_r2_pdf2_(self, x, p, N, rho2):
-        return ctxm.fisher_r2_pdf(self, x, p, N, rho2)
-
-
-# 6.5.30 Fisher’s 𝑅2 distribution: cdf and sf
-
-    def fisher_r2_cdf(self, x, p, N, rho2, cdf=True, typeI=True, method='default'):
-        return ctxm.fisher_r2_cdf(self, x, p, N, rho2, cdf, typeI, method)
-
-
-# 6.5.31 Fisher’s 𝑅2 distribution: qtf and isf
-
-    def fisher_r2_qtf(self, q, p, N, rho2, qtf=True, typeI=True, method='default'):
-        return ctxm.fisher_r2_qtf(self, q, p, N, rho2, qtf, typeI, method)
-
-
-# 6.5.32 Fisher’s 𝑅2 distribution: confidence limit for 𝜌2
-
-    def fisher_r2_cl(self, alpha, beta, p, N, cdfmethod='default'):
-        return ctxm.fisher_r2_cl(self, alpha, beta, p, N, cdfmethod)
-
-
-# 6.5.33 Fisher’s 𝑅2: unbiased estimate of rho^2
-
-    def fisher_r2_unbiased_estimate(self, R, p, N):
-        return ctxm.fisher_r2_unbiased_estimate(self, R, p, N)
-
-
-# 6.5.34 Doubly non-central Student 𝑡 distribution: pdf
-
-    def student_t_nc2_pdf(self, x, n, delta, theta, method='default'):
-        return ctxm.student_t_nc2_pdf(self, x, n, delta, theta, method)
-
-##    # Doubly Noncentral t-distribution, pdf (Witkovsky2013)
-##    def Tdisnc2_pdf(self, x, n, delta, theta):
-##        return ctxm.Tdisnc2_pdf(self, x, n, delta, theta)
-
-
-# 6.5.35 Doubly non-central Student 𝑡 distribution: cdf and sf
-
-    def student_t_nc2_cdf(self, x, n, delta, theta, cdf=True, method='default'):
-        return ctxm.student_t_nc2_cdf(self, x, n, delta, theta, cdf, method)
-
-##    # Doubly Noncentral t-distribution, cdf (Witkovsky2013)
-##    def Tdisnc2_cdf(self, x, n, delta, theta):
-##        return ctxm.Tdisnc2_cdf(self, x, n, delta, theta)
-
-
-# 6.5.36 Doubly noncentral Student 𝑡 distribution, qtf and isf
-
-    def student_t_nc2_qtf(self, x, n, delta, theta, qtf=True, method='default'):
-        return ctxm.student_t_nc2_qtf(self, x, n, delta, theta, qtf, method)
-
-
-# 6.5.37 Doubly noncentral Student 𝑡 distribution,: confidence limit for 𝛿
-
-    def student_t_nc2_cl(self, alpha, beta, n, theta, cdfmethod='default'):
-        return ctxm.student_t_nc2_cl(self, alpha, beta, n, theta, cdfmethod)
-
-
-# 6.5.38 Doubly non-central Fisher 𝐹 distribution: pdf
-
-    def fisher_f_nc2_pdf(self, x, m, n, lambda1, lambda2, method='default'):
-        return ctxm.fisher_f_nc2_pdf(self, x, m, n, lambda1, lambda2, method)
-
-##    # Doubly Noncentral F-distribution, cdf (Chou1985)
-##    def Fdisnc2_pdf(self, x, m, n, lambda1, lambda2):
-##        return ctxm.Fdisnc2_pdf(self, x, m, n, lambda1, lambda2)
-
-
-# 6.5.39 Doubly non-central Fisher 𝐹 distribution: cdf and sf
-
-    def fisher_f_nc2_cdf(self, x, m, n, lambda1, lambda2, cdf=True, method='default'):
-        return ctxm.fisher_f_nc2_cdf(self, x, m, n, lambda1, lambda2, cdf, method)
-
-##    # Doubly Noncentral F-distribution, cdf (Chou1985)
-##    def Fdisnc2_cdf(self, x, m, n, lambda1, lambda2):
-##        return ctxm.Fdisnc2_cdf(self, x, m, n, lambda1, lambda2)
-
-
-# 6.5.40 Doubly noncentral Fisher 𝐹 distribution, qtf and isf
-
-    def fisher_f_nc2_qtf(self, q, m, n, lambda1, lambda2, qtf=True, method='default'):
-        return ctxm.fisher_f_nc2_qtf(self, q, m, n, lambda1, lambda2, qtf, method)
-
-
-# 6.5.41 Doubly noncentral Fisher 𝐹 distribution: confidence limit for lambda1
-
-    def fisher_f_nc2_cl(self, alpha, beta, m, n, lambda2, cdfmethod='default'):
-        return ctxm.fisher_f_nc2_cl(self, alpha, beta, m, n, lambda2, cdfmethod)
-
-
-# 6.5.42 Non-central Wilks’ Λ distribution: MANOVA, pdf
-
-    def wilks_lambda_glm_pdf(self, x, p, m, n, Omega, method='default'):
-        return ctxm.wilks_lambda_glm_pdf(self, x, p, m, n, Omega, method)
-
-
-# 6.5.43 Non-central Wilks’ Λ distribution: MANOVA, cdf and sf
-
-    def wilks_lambda_glm_cdf(self, x, p, m, n, Omega, cdf=True, method='default'):
-        return ctxm.wilks_lambda_glm_cdf(self, x, p, m, n, Omega, cdf, method)
-
-
-# 6.5.44 Non-central Wilks’ Λ distribution: MANOVA, cdf and sf
-
-    def wilks_lambda_glm_qtf(self, x, p, m, n, Omega, qtf=True, method='default'):
-        return ctxm.wilks_lambda_glm_qtf(self, x, p, m, n, Omega, qtf, method)
-
-
-# 6.5.45 Non-central Wilks’ Λ distribution: Independence, pdf
-
-    def wilks_lambda_ind_pdf(self, x, p1, p2, n, Rho2, method='default'):
-        return ctxm.wilks_lambda_ind_pdf(self, x, p1, p2, n, Rho2, method)
-
-
-# 6.5.46 Non-central Wilks’ Λ distribution: Independence, cdf and sf
-
-    def wilks_lambda_ind_cdf(self, x, p1, p2, n, Rho2, cdf=True, method='default'):
-        return ctxm.wilks_lambda_ind_cdf(self, x, p1, p2, n, Rho2, cdf, method)
-
-
-# 6.5.47 Non-central Wilks’ Λ distribution: Independence, cdf and sf
-
-    def wilks_lambda_ind_qtf(self, x, p1, p2, n, Rho2, qtf=True, method='default'):
-        return ctxm.wilks_lambda_ind_qtf(self, x, p1, p2, n, Rho2, qtf, method)
-
-
-# %%%  6.6 Miscellaneous continuous distributions
-
-
-# 6.6.1 Lévy alpha-stable distribution, pdf
-
-    def levy_alphastable_pdf(self, a, b, n):
-        return ctxm.levy_alphastable_pdf(self, a, b, n)
-
-# 6.6.2 Lévy alpha-stable distribution, cdf and sf
-    def levy_alphastable_cdf(self, a, b, n):
-        return ctxm.levy_alphastable_pdf(self, a, b, n)
-
-# 6.6.3 Lévy alpha-stable distribution, qtf and isf
-    def levy_alphastable_qtf(self, a, b, n):
-        return ctxm.levy_alphastable_pdf(self, a, b, n)
-
-
-# 6.6.4 Landau distribution, pdf
-
-    def landau_pdf(self, a, b, n):
-        return ctxm.landau_pdf(self, a, b, n)
-
-# 6.6.5 Landau distribution, cdf and sf
-    def landau_cdf(self, a, b, n):
-        return ctxm.landau_cdf(self, a, b, n)
-
-# 6.6.6 Landau distribution, qtf and isf
-    def landau_qtf(self, a, b, n):
-        return ctxm.landau_qtf(self, a, b, n)
-
-
-# 6.6.7 Voigt Profile distribution, pdf
-
-    def voigt_profile_pdf(self, a, b, n):
-        return ctxm.voigt_profile_pdf(self, a, b, n)
-
-# 6.6.8 Voigt Profile distribution, cdf and sf
-    def voigt_profile_cdf(self, a, b, n):
-        return ctxm.voigt_profile_cdf(self, a, b, n)
-
-# 6.6.9 Voigt Profile distribution, qtf and isf
-    def voigt_profile_qtf(self, a, b, n):
-        return ctxm.voigt_profile_qtf(self, a, b, n)
-
-
-# 6.6.10 Pearson Type IV distribution, pdf
-
-    def pearson_type4_pdf(self, a, b, n):
-        return ctxm.pearson_type4_pdf(self, a, b, n)
-
-# 6.6.11 Pearson Type IV distribution, cdf and sf
-    def pearson_type4_cdf(self, a, b, n):
-        return ctxm.pearson_type4_cdf(self, a, b, n)
-
-# 6.6.12 Pearson Type IV distribution, qtf and isf
-    def pearson_type4_qtf(self, a, b, n):
-        return ctxm.pearson_type4_qtf(self, a, b, n)
-
-
-# 6.6.13 von Mises distribution, pdf
-
-    def von_mises_pdf(self, a, b, n):
-        return ctxm.von_mises_pdf(self, a, b, n)
-
-# 6.6.14 von Mises distribution, cdf and sf
-    def von_mises_cdf(self, a, b, n):
-        return ctxm.von_mises_cdf(self, a, b, n)
-
-# 6.6.15 von Mises distribution, qtf and isf
-    def von_mises_qtf(self, a, b, n):
-        return ctxm.von_mises_qtf(self, a, b, n)
-
-
-# 6.6.16 Generalized inverse Gaussian distribution, pdf
-
-    def gen_inv_gaussian_pdf(self, a, b, n):
-        return ctxm.gen_inv_gaussian_pdf(self, a, b, n)
-
-# 6.6.17 Generalized inverse Gaussian distribution, cdf and sf
-    def gen_inv_gaussian_cdf(self, a, b, n):
-        return ctxm.gen_inv_gaussian_cdf(self, a, b, n)
-
-# 6.6.18 Generalized inverse Gaussian distribution, qtf and isf
-    def gen_inv_gaussian_qtf(self, a, b, n):
-        return ctxm.gen_inv_gaussian_qtf(self, a, b, n)
-
-
-# 6.6.19 Harmonic distribution, pdf
-
-    def harmonic_pdf(self, a, b, n):
-        return ctxm.harmonic_pdf(self, a, b, n)
-
-# 6.6.20 Harmonic distribution, cdf and sf
-    def harmonic_cdf(self, a, b, n):
-        return ctxm.harmonic_cdf(self, a, b, n)
-
-# 6.6.21 Harmonic distribution, qtf and isf
-    def harmonic_qtf(self, a, b, n):
-        return ctxm.harmonic_qtf(self, a, b, n)
-
-
-# 6.6.22 Halphen A distribution, pdf
-
-    def halphen_a_pdf(self, a, b, n):
-        return ctxm.halphen_a_pdf(self, a, b, n)
-
-# 6.6.23 Halphen A distribution, cdf and sf
-    def halphen_a_cdf(self, a, b, n):
-        return ctxm.halphen_a_cdf(self, a, b, n)
-
-# 6.6.24 Halphen A distribution, qtf and isf
-    def halphen_a_qtf(self, a, b, n):
-        return ctxm.halphen_a_qtf(self, a, b, n)
-
-
-# 6.6.25 Halphen B distribution, pdf
-
-    def halphen_b_pdf(self, a, b, n):
-        return ctxm.halphen_b_qtf(self, a, b, n)
-
-# 6.6.26 Halphen B distribution, cdf and sf
-    def halphen_b_cdf(self, a, b, n):
-        return ctxm.halphen_b_qtf(self, a, b, n)
-
-# 6.6.27 Halphen B distribution, qtf and isf
-    def halphen_b_qtf(self, a, b, n):
-        return ctxm.halphen_b_qtf(self, a, b, n)
-
-
-# 6.6.28 Halphen IB distribution, pdf
-
-    def halphen_ib_pdf(self, a, b, n):
-        return ctxm.halphen_ib_qtf(self, a, b, n)
-
-# 6.6.29 Halphen IB distribution, cdf and sf
-    def halphen_ib_cdf(self, a, b, n):
-        return ctxm.halphen_ib_qtf(self, a, b, n)
-
-# 6.6.30 Halphen IB distribution, qtf and isf
-    def halphen_ib_qtf(self, a, b, n):
-        return ctxm.halphen_ib_qtf(self, a, b, n)
-
-
-# 6.6.31 Generalized hyperbolic distribution, pdf
-
-    def gen_hyperbolic_pdf(self, a, b, n):
-        return ctxm.gen_hyperbolic_pdf(self, a, b, n)
-
-# 6.6.32 Generalized hyperbolic distribution, cdf and sf
-    def gen_hyperbolic_cdf(self, a, b, n):
-        return ctxm.gen_hyperbolic_cdf(self, a, b, n)
-
-# 6.6.33 Generalized hyperbolic distribution, qtf and isf
-    def gen_hyperbolic_qtf(self, a, b, n):
-        return ctxm.gen_hyperbolic_qtf(self, a, b, n)
-
-
-# 6.6.34 Hyperbolic distribution, pdf
-
-    def hyperbolic_pdf(self, a, b, n):
-        return ctxm.hyperbolic_pdf(self, a, b, n)
-
-# 6.6.35 Hyperbolic distribution, cdf and sf
-    def hyperbolic_cdf(self, a, b, n):
-        return ctxm.hyperbolic_cdf(self, a, b, n)
-
-# 6.6.36 Hyperbolic distribution, qtf and isf
-    def hyperbolic_qtf(self, a, b, n):
-        return ctxm.hyperbolic_qtf(self, a, b, n)
-
-
-# 6.6.37 Variance-gamma distribution, pdf
-
-    def variance_gamma_pdf(self, a, b, n):
-        return ctxm.variance_gamma_pdf(self, a, b, n)
-
-# 6.6.38 Variance-gamma distribution, cdf and sf
-    def variance_gamma_cdf(self, a, b, n):
-        return ctxm.variance_gamma_cdf(self, a, b, n)
-
-# 6.6.39 Variance-gamma distribution, qtf and isf
-    def variance_gamma_qtf(self, a, b, n):
-        return ctxm.variance_gamma_qtf(self, a, b, n)
-
-
-# %% 7 Discrete distribution functions
-
-# %%%  7.1 Elementary discrete (lattice) distribution functions
-
-
-# 7.1.1 Geometric distribution, pmf
-
-    def geometric_pmf(self, k, p):
-        return ctxm.geometric_pmf(self, k, p)
-
-# 7.1.2 Geometric distribution, cdf and sf
-    def geometric_cdf(self, k, p, cdf=True):
-        return ctxm.geometric_cdf(self, k, p, cdf)
-
-# 7.1.3 Geometric distribution, qtf and isf
-    def geometric_qtf(self, prob, p, qtf=True):
-        return ctxm.geometric_qtf(self, prob, p, qtf)
-
-
-# 7.1.4 Log-series distribution, pmf
-
-    def logseries_pmf(self, k, lambda1):
-        return ctxm.logseries_pmf(self, k, lambda1)
-
-# 7.1.5 Log-series distribution, cdf and sf
-    def logseries_cdf(self, k, lambda1, cdf=True, **kwargs):
-        return ctxm.logseries_cdf(self, k, lambda1, cdf)
-
-# 7.1.6 Log-series distribution, qtf and isf
-    def logseries_qtf(self, prob, lambda1, qtf=True, **kwargs):
-        return ctxm.logseries_qtf(self, prob, lambda1, qtf)
-
-
-# 7.1.7 Poisson distribution, pmf
-
-    def poisson_pmf(self, k, lambda1):
-        return ctxm.poisson_pmf(self, k, lambda1)
-
-# 7.1.8 Poisson distribution, cdf and sf
-    def poisson_cdf(self, k, lambda1, cdf=True, **kwargs):
-        return ctxm.poisson_cdf(self, k, lambda1, cdf, **kwargs)
-
-# 7.1.9 Poisson distribution, qtf and isf
-    def poisson_qtf(self, prob, lambda1, qtf=True, **kwargs):
-        return ctxm.poisson_qtf(self, prob, lambda1, qtf, **kwargs)
-
-
-# 7.1.10 Skellam distribution, pmf
-
-    def skellam_pmf(self, k, lambda1):
-        return ctxm.skellam_pmf(self, k, lambda1)
-
-# 7.1.11 Skellam distribution, cdf and sf
-    def skellam_cdf(self, k, lambda1, cdf=True, **kwargs):
-        return ctxm.skellam_cdf(self, k, lambda1, cdf)
-
-# 7.1.12 Skellam distribution, qtf and isf
-    def skellam_qtf(self, prob, lambda1, qtf=True, **kwargs):
-        return ctxm.skellam_qtf(self, prob, lambda1, qtf)
-
-
-# 7.1.13 Binomial distribution, pmf
-
-    def binomial_pmf(self, k, n, p):
-        return ctxm.binomial_pmf(self, k, n, p)
-
-# 7.1.14 Binomial distribution, cdf and sf
-    def binomial_cdf(self, k, n, p, cdf=True, **kwargs):
-        return ctxm.binomial_cdf(self, k, n, p, cdf, **kwargs)
-
-# 7.1.15 Binomial distribution, qtf and isf
-    def binomial_qtf(self, prob, n, p, qtf=True, **kwargs):
-        return ctxm.binomial_qtf(self, prob, n, p, qtf, **kwargs)
-
-
-# 7.1.16 Negative binomial (gamma-Poisson) distribution, pmf
-
-    def negbinom_pmf(self, k, r, p):
-        return ctxm.negbinom_pmf(self, k, r, p)
-
-# 7.1.17 Negative binomial (gamma-Poisson) distribution, cdf and sf
-    def negbinom_cdf(self, k, r, p, cdf=True, **kwargs):
-        return ctxm.negbinom_cdf(self, k, r, p, cdf, **kwargs)
-
-# 7.1.18 Negative binomial (gamma-Poisson) distribution, qtf and isf
-    def negbinom_qtf(self, prob, r, p, qtf=True, **kwargs):
-        return ctxm.negbinom_qtf(self, prob, r, p, qtf, **kwargs)
-
-
-# 7.1.19 Delaporte distribution, pmf
-
-    def delaporte_pmf(self, x, r, n, NN):
-        return ctxm.delaporte_pmf(self, x, r, n, NN)
-
-# 7.1.20 Delaporte distribution, cdf and sf
-    def delaporte_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.delaporte_cdf(self, x, r, n, NN, cdf)
-
-# 7.1.21 Delaporte distribution, qtf and isf
-    def delaporte_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.delaporte_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.1.22 Beta-Poisson distribution (Quinkert), pmf
-
-    def betapoisson_pmf(self, x, r, n, NN):
-        return ctxm.betapoisson_pmf(self, x, r, n, NN)
-
-# 7.1.23 Beta-Poisson distribution (Quinkert), cdf and sf
-    def betapoisson_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.betapoisson_cdf(self, x, r, n, NN, cdf)
-
-# 7.1.24 Beta-Poisson distribution (Quinkert), qtf and isf
-    def betapoisson_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.betapoisson_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.1.25 Beta-binomial distribution, pmf
-
-    def betabinom_pmf(self, x, r, n, NN):
-        return ctxm.betabinom_pmf(self, x, r, n, NN)
-
-# 7.1.26 Beta-binomial distribution, cdf and sf
-    def betabinom_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.betabinom_cdf(self, x, r, n, NN, cdf)
-
-# 7.1.27 Beta-binomial distribution, qtf and isf
-    def betabinom_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.betabinom_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.1.28 Beta-negative binomial distribution (Waring), pmf
-
-    def beta_negbinom_pmf(self, x, r, n, NN):
-        return ctxm.beta_negbinom_pmf(self, x, r, n, NN)
-
-# 7.1.29 Beta-negative binomial distribution (Waring), cdf and sf
-    def beta_negbinom_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.beta_negbinom_cdf(self, x, r, n, NN, cdf)
-
-# 7.1.30 Beta-negative binomial distribution (Waring), qtf and isf
-    def beta_negbinom_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.beta_negbinom_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.1.31 Classical hypergeometric distribution, pmf
-
-    def hypergeo_pmf(self, x, r, n, NN):
-        return ctxm.hypergeo_pmf(self, x, r, n, NN)
-
-# 7.1.32 Classical hypergeometric distribution, cdf and sf
-    def hypergeo_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.hypergeo_cdf(self, x, r, n, NN, cdf)
-
-# 7.1.33 Classical hypergeometric distribution, qtf and isf
-    def hypergeo_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.hypergeo_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.1.34 Negative hypergeometric distribution, pmf
-
-    def neghypergeo_pmf(self, x, r, n, NN):
-        return ctxm.neghypergeo_pmf(self, x, r, n, NN)
-
-# 7.1.35 Negative hypergeometric distribution, cdf and sf
-    def neghypergeo_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.neghypergeo_cdf(self, x, r, n, NN, cdf)
-
-# 7.1.36 Negative hypergeometric distribution, qtf and isf
-    def neghypergeo_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.neghypergeo_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.1.37 Pólya-Eggenberger distribution, pmf
-
-    def polya_pmf(self, x, r, n, NN):
-        return ctxm.polya_pmf(self, x, r, n, NN)
-
-# 7.1.38 Pólya-Eggenberger distribution, cdf and sf
-    def polya_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.polya_cdf(self, x, r, n, NN, cdf)
-
-# 7.1.39 Pólya-Eggenberger distribution, qtf and isf
-    def polya_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.polya_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.1.40 General hypergeometric distribution, pmf
-
-    def genhypergeo_pmf(self, x, r, n, NN):
-        return ctxm.genhypergeo_pmf(self, x, r, n, NN)
-
-# 7.1.41 General hypergeometric distribution, cdf and sf
-    def genhypergeo_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.genhypergeo_cdf(self, x, r, n, NN, cdf)
-
-# 7.1.42 General hypergeometric distribution, qtf and isf
-    def genhypergeo_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.genhypergeo_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.1.43 Noncentral hypergeometric distribution (Fisher alternatives), pmf
-
-    def hypergeo_nc_pmf(self, x, r, n, NN):
-        return ctxm.hypergeo_nc_pmf(self, x, r, n, NN)
-
-# 7.1.44 Noncentral hypergeometric distribution (Fisher alternatives), cdf and sf
-    def hypergeo_nc_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.hypergeo_nc_cdf(self, x, r, n, NN, cdf)
-
-# 7.1.45 Noncentral hypergeometric distribution (Fisher alternatives), qtf and isf
-    def hypergeo_nc_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.hypergeo_nc_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.1.46 Zeta distribution, pmf
-
-    def zeta_pmf(self, k, p):
-        return ctxm.zeta_pmf(self, k, p)
-
-# 7.1.47 Zeta distribution, cdf and sf
-    def zeta_cdf(self,  k, p, cdf=True):
-        return ctxm.zeta_cdf(self,  k, p, cdf)
-
-# 7.1.48 Zeta distribution, qtf and isf
-    def zeta_qtf(self, prob, p, qtf=True):
-        return ctxm.zeta_qtf(self, prob, p, qtf)
-
-
-# %%%  7.2 Discrete (lattice) distribution functions related to (stratified) rank tests
-
-
-# 7.2.1 Wilcoxon 𝑇 distribution, pmf
-
-    def wilcoxon_pmf(self, x, N):
-        return ctxm.wilcoxon_pmf(self, x, N)
-
-# 7.2.2 Wilcoxon 𝑇 distribution, cdf and sf
-    def wilcoxon_cdf(self, x, N, cdf=True):
-        return ctxm.wilcoxon_cdf(self, x, N, cdf)
-
-# 7.2.3 Wilcoxon 𝑇 distribution, qtf and isf
-    def wilcoxon_qtf(self, prob, N, qtf=True):
-        return ctxm.wilcoxon_qtf(self, prob, N, qtf)
-
-
-# 7.2.4 Noncentral Wilcoxon 𝑇 distribution, Bennett alternatives, pmf
-
-    def wilcoxon_nc_bennett_pmf(self, x, r, n, NN):
-        return ctxm.wilcoxon_nc_bennett_pmf(self, x, r, n, NN)
-
-# 7.2.5 Noncentral Wilcoxon 𝑇 distribution, Bennett alternatives, cdf and sf
-    def wilcoxon_nc_bennett_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.wilcoxon_nc_bennett_cdf(self, x, r, n, NN, cdf)
-
-# 7.2.6 Noncentral Wilcoxon 𝑇 distribution, Bennett alternatives, qtf and isf
-    def wilcoxon_nc_bennett_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.wilcoxon_nc_bennett_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.2.7 Mann-Whitney 𝑈 distribution, pmf
-
-    def mannwhitney_pmf(self, x, r, n, NN):
-        return ctxm.mannwhitney_pmf(self, x, r, n, NN)
-
-# 7.2.8 Mann-Whitney 𝑈 distribution, cdf and sf
-    def mannwhitney_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.mannwhitney_cdf(self, x, r, n, NN, cdf)
-
-# 7.2.9 Mann-Whitney 𝑈 distribution, qtf and isf
-    def mannwhitney_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.mannwhitney_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.2.10 Noncentral Mann-Whitney 𝑈 distribution, Lehmann alternatives, pmf
-
-    def mannwhitney_nc_lehmann_pmf(self, x, r, n, NN):
-        return ctxm.mannwhitney_nc_lehmann_pmf(self, x, r, n, NN)
-
-# 7.2.11 Noncentral Mann-Whitney 𝑈 distribution, Lehmann alternatives, cdf and sf
-    def mannwhitney_nc_lehmann_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.mannwhitney_nc_lehmann_cdf(self, x, r, n, NN, cdf)
-
-# 7.2.12 Noncentral Mann-Whitney 𝑈 distribution, Lehmann alternatives, qtf and isf
-    def mannwhitney_nc_lehmann_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.mannwhitney_nc_lehmann_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.2.13 Noncentral Mann-Whitney 𝑈 distribution, Milton alternatives, pmf
-
-    def mannwhitney_nc_milton_pmf(self, x, r, n, NN):
-        return ctxm.mannwhitney_nc_milton_pmf(self, x, r, n, NN)
-
-# 7.2.14 Noncentral Mann-Whitney 𝑈 distribution, Milton alternatives, cdf and sf
-    def mannwhitney_nc_milton_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.mannwhitney_nc_milton_cdf(self, x, r, n, NN, cdf)
-
-# 7.2.15 Noncentral Mann-Whitney 𝑈 distribution, Milton alternatives, qtf and isf
-    def mannwhitney_nc_milton_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.mannwhitney_nc_milton_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.2.16 Kendall’s 𝑆 (or 𝜏 ) distribution, pmf
-
-    def kendall_tau_pmf(self, x, r, n, NN):
-        return ctxm.kendall_tau_pmf(self, x, r, n, NN)
-
-# 7.2.17 Kendall’s 𝑆 (or 𝜏 ) distribution, cdf and sf
-    def kendall_tau_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.kendall_tau_cdf(self, x, r, n, NN, cdf)
-
-# 7.2.18 Kendall’s 𝑆 (or 𝜏 ) distribution, qtf and isf
-    def kendall_tau_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.kendall_tau_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.2.19 Jonckheere-Terpsta 𝑆 distribution, pmf
-
-    def jterpsta_s_pmf(self, x, r, n, NN):
-        return ctxm.jterpsta_s_pmf(self, x, r, n, NN)
-
-# 7.2.20 Jonckheere-Terpsta 𝑆 distribution, cdf and sf
-    def jterpsta_s_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.jterpsta_s_cdf(self, x, r, n, NN, cdf)
-
-# 7.2.21 Jonckheere-Terpsta 𝑆 distribution, qtf and isf
-    def jterpsta_s_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.jterpsta_s_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.2.22 Generalized Page 𝐿 distribution, pmf
-
-    def page_l_pmf(self, x, r, n, NN):
-        return ctxm.page_l_pmf(self, x, r, n, NN)
-
-# 7.2.23 Generalized Page 𝐿 distribution, cdf and sf
-    def page_l_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.page_l_cdf(self, x, r, n, NN, cdf)
-
-# 7.2.24 Generalized Page 𝐿 distribution, qtf and isf
-    def page_l_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.page_l_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.2.25 Noncentral generalized Page 𝐿 distribution, Milton alternatives, pmf
-
-    def page_l_nc_milton_pmf(self, x, r, n, NN):
-        return ctxm.page_l_nc_milton_pmf(self, x, r, n, NN)
-
-# 7.2.26 Noncentral generalized Page 𝐿 distribution, Milton alternatives, cdf and sf
-    def page_l_nc_milton_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.page_l_nc_milton_cdf(self, x, r, n, NN, cdf)
-
-# 7.2.27 Noncentral generalized Page 𝐿 distribution, Milton alternatives, qtf and isf
-    def page_l_nc_milton_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.page_l_nc_milton_qtf(self, prob, r, n, NN, qtf)
-
-
-# %%%  7.3 Discrete (non-lattice) distribution functions related to rank tests
-
-
-# 7.3.1 Cochran-Friedman-Quade distribution, pmf
-
-    def friedman_pmf(self, x, r, n, NN):
-        return ctxm.friedman_pmf(self, x, r, n, NN)
-
-# 7.3.2 Cochran-Friedman-Quade distribution, cdf and sf
-    def friedman_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.friedman_cdf(self, x, r, n, NN, cdf)
-
-# 7.3.3 Cochran-Friedman-Quade distribution, qtf and isf
-    def friedman_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.friedman_qtf(self, prob, r, n, NN, qtf)
-
-
-# 7.3.4 Kruskal-Wallis distribution, pmf
-
-    def kruskal_wallis_pmf(self, x, r, n, NN):
-        return ctxm.kruskal_wallis_pmf(self, x, r, n, NN)
-
-# 7.3.5 Kruskal-Wallis distribution, cdf and sf
-    def kruskal_wallis_cdf(self, x, r, n, NN, cdf=True):
-        return ctxm.kruskal_wallis_cdf(self, x, r, n, NN, cdf)
-
-# 7.3.6 Kruskal-Wallis distribution, qtf and isf
-    def kruskal_wallis_qtf(self, prob, r, n, NN, qtf=True):
-        return ctxm.kruskal_wallis_qtf(self, prob, r, n, NN, qtf)
 
 
 # %% 8 Pmf vectors, sums and integrals
@@ -6556,6 +4144,10 @@ class gpm():
     def rawmoments_from_cumulants(self, kappa):
         return ctxm.rawmoments_from_cumulants(self, kappa)
 
+    def rawmoments_from_cumulants_list(self, kappa):
+        '''Calculates the raw moments from the cumulants'''
+        return ctxm.rawmoments_from_cumulants_list(self, kappa)
+
 # 13.13.6 Calculating the raw moments from the moment-generating function
     def rawmoments_from_mgf(self):
         return ctxm.rawmoments_from_mgf(self)
@@ -7484,7 +5076,7 @@ class gpm():
 ##    def chi_squared_nc_0f1_nc_pdf(self, x, nu, lambda1):
 ##        x = self.t(x)
 ##        nu = self.t(nu)
-##        return self._fm3(mpm().chi_squared_nc_0f1_nc_pdf, x, nu, lambda1)
+##        return self._fm3(mpm.chi_squared_nc_0f1_nc_pdf, x, nu, lambda1)
 
 
 # %%%  10.2 Bessel functions and modified Bessel functions of real or complex order

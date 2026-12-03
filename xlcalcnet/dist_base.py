@@ -196,7 +196,7 @@ class ctx_rv_base(object):
         r"""
         Returns the mean of the distribution.
         """
-        kappa = self.cumulants(2)
+        kappa = self.cumulants(1)
         return kappa[1]
 
 
@@ -332,7 +332,9 @@ class ctx_rv_base(object):
         r"""
         Returns the moments from the cumulants
         """
-        return [None, None, None, None]  # numerical calculation via pdf
+        ctx = self.ctx
+        kappa = self.cumulants(k)
+        return ctx.rawmoments_from_cumulants_list(kappa)
 
 
     def cumulants(self, k):

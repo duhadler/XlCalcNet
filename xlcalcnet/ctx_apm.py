@@ -3,28 +3,49 @@
 Spyder Editor
 """
 
+##from xlcalcnet.dist_elementary import \
+##    ctx_arcsine, ctx_cauchy, ctx_dagum, ctx_exponential, ctx_fisk, \
+##    ctx_frechet, ctx_gev, ctx_genpareto, ctx_gompertz, ctx_gumbel, \
+##    ctx_hyperexponential, ctx_kumaraswamy, ctx_laplace, ctx_logistic,  \
+##    ctx_lomax, ctx_pareto, ctx_rayleigh, ctx_shifted_gompertz,   \
+##    ctx_singh_maddala, ctx_triangular, ctx_uniform, ctx_weibull
+
 from xlcalcnet.dist_elementary import \
-    ctx_arcsine, ctx_cauchy, ctx_dagum, ctx_exponential, ctx_fisk, \
-    ctx_frechet, ctx_gev, ctx_genpareto, ctx_gompertz, ctx_gumbel, \
+    ctx_arcsine, ctx_cauchy, ctx_exponential,  \
+    ctx_gumbel, \
     ctx_hyperexponential, ctx_kumaraswamy, ctx_laplace, ctx_logistic,  \
-    ctx_lomax, ctx_pareto, ctx_rayleigh, ctx_shifted_gompertz,   \
-    ctx_singh_maddala, ctx_triangular, ctx_uniform, ctx_weibull
+    ctx_pareto, ctx_rayleigh,    \
+    ctx_triangular, ctx_uniform, ctx_weibull
+
+##from xlcalcnet.dist_errorfunction import \
+##    ctx_birnb_saunders, ctx_emg, ctx_folded_normal, ctx_half_normal,  \
+##    ctx_johnson_sb, ctx_johnson_su, ctx_levy, ctx_lognormal, ctx_moyal, \
+##    ctx_normal, ctx_normal_max, ctx_normal_maxmod, ctx_sasnormal,  \
+##    ctx_skewnormal, ctx_trunc_normal, ctx_wald
 
 from xlcalcnet.dist_errorfunction import \
-    ctx_birnb_saunders, ctx_emg, ctx_folded_normal, ctx_half_normal,  \
-    ctx_johnson_sb, ctx_johnson_su, ctx_levy, ctx_lognormal, ctx_moyal, \
-    ctx_normal, ctx_normal_max, ctx_normal_maxmod, ctx_sasnormal,  \
-    ctx_skewnormal, ctx_trunc_normal, ctx_wald
+    ctx_levy, ctx_lognormal, ctx_moyal, \
+    ctx_normal, ctx_normal_max, ctx_normal_maxmod,   \
+    ctx_skewnormal,  ctx_wald
+
+##from xlcalcnet.dist_gammafunction import \
+##    ctx_amoroso, ctx_chi, ctx_chi2, ctx_logrv_chi2, ctx_gamma, ctx_hypoexp, \
+##    ctx_invchi2, ctx_invgamma, ctx_maxwell, ctx_lindley, ctx_nakagami, \
+##    ctx_skew_exp_power, ctx_stacy
 
 from xlcalcnet.dist_gammafunction import \
-    ctx_amoroso, ctx_chi, ctx_chi2, ctx_logrv_chi2, ctx_gamma, ctx_hypoexp, \
-    ctx_invchi2, ctx_invgamma, ctx_maxwell, ctx_lindley, ctx_nakagami, \
-    ctx_skew_exp_power, ctx_stacy
+    ctx_chi, ctx_chi2, ctx_gamma,  \
+    ctx_invchi2, ctx_invgamma, ctx_maxwell, ctx_nakagami
+
+##from xlcalcnet.dist_betafunction import \
+##    ctx_beta, ctx_logrv_beta, ctx_beta_prime, ctx_genbeta1, ctx_genbeta2, \
+##    ctx_genlogistic, ctx_gen_beta_exp, ctx_feller_pareto, ctx_fisher_f, \
+##    ctx_fisher_z, ctx_student_t, ctx_skew_t, ctx_pearson_rho \
 
 from xlcalcnet.dist_betafunction import \
-    ctx_beta, ctx_logrv_beta, ctx_beta_prime, ctx_genbeta1, ctx_genbeta2, \
-    ctx_genlogistic, ctx_gen_beta_exp, ctx_feller_pareto, ctx_fisher_f, \
-    ctx_fisher_z, ctx_student_t, ctx_skew_t, ctx_pearson_rho \
+    ctx_beta,  \
+    ctx_fisher_f, \
+    ctx_student_t
 
 from xlcalcnet.dist_noncentral import \
     ctx_chi2_nc, ctx_chi_nc, ctx_rice, ctx_student_t_nc, \
@@ -44,21 +65,35 @@ from xlcalcnet.dist_mvstats import \
     ctx_roy, ctx_wilks_lambda, ctx_pillai_v, ctx_hotelling_t2, \
     ctx_wilks_lambda_glm,  ctx_wilks_lambda_corr
 
+##from xlcalcnet.dist_misc_cont import \
+##    ctx_levy_alpha_stable, ctx_landau, ctx_pearson_type_IV, ctx_meixner, \
+##    ctx_voigt_profile, ctx_wrapped_cauchy, ctx_wrapped_normal, \
+##    ctx_von_mises, ctx_gen_inv_gaussian, ctx_harmonic, ctx_halphen_a, \
+##    ctx_halphen_b, ctx_halphen_ib,  ctx_gen_hyperbolic, ctx_hyperbolic, \
+##    ctx_variance_gamma
+
 from xlcalcnet.dist_misc_cont import \
-    ctx_levy_alpha_stable, ctx_landau, ctx_pearson_type_IV, ctx_meixner, \
-    ctx_voigt_profile, ctx_wrapped_cauchy, ctx_wrapped_normal, \
-    ctx_von_mises, ctx_gen_inv_gaussian, ctx_harmonic, ctx_halphen_a, \
-    ctx_halphen_b, ctx_halphen_ib,  ctx_gen_hyperbolic, ctx_hyperbolic, \
-    ctx_variance_gamma
+    ctx_landau
+
+
+##from xlcalcnet.dist_elementary_discrete import \
+##    ctx_geometric, ctx_poisson, ctx_logseries, ctx_skellam, ctx_binomial, \
+##    ctx_negative_binomial, ctx_delaporte, ctx_betapoisson, ctx_betabinomial, \
+##    ctx_beta_negbinomial, ctx_hypergeometric, ctx_neghypergeo, ctx_polya, \
+##    ctx_genhypergeo, ctx_hypergeo_nc_fisher, ctx_zeta
 
 from xlcalcnet.dist_elementary_discrete import \
-    ctx_geometric, ctx_poisson, ctx_logseries, ctx_skellam, ctx_binomial, \
-    ctx_negative_binomial, ctx_delaporte, ctx_betapoisson, ctx_betabinomial, \
-    ctx_beta_negbinomial, ctx_hypergeometric, ctx_neghypergeo, ctx_polya, \
-    ctx_genhypergeo, ctx_hypergeo_nc_fisher, ctx_zeta
+    ctx_geometric, ctx_poisson,  ctx_binomial, \
+    ctx_negative_binomial, \
+    ctx_hypergeometric
+
+##from xlcalcnet.dist_lattice_ranktests import \
+##    ctx_wilcoxon, ctx_bennett, ctx_mann_whitney_u, ctx_mann_whitney_u_lehmann,\
+##    ctx_mann_whitney_u_milton, ctx_kendall_tau, ctx_jterpsta_s, ctx_page_l, \
+##    ctx_page_l_nc_milton
 
 from xlcalcnet.dist_lattice_ranktests import \
-    ctx_wilcoxon, ctx_bennett, ctx_mann_whitney_u, ctx_mann_whitney_u_lehmann,\
+    ctx_wilcoxon, ctx_mann_whitney_u, ctx_mann_whitney_u_lehmann,\
     ctx_mann_whitney_u_milton, ctx_kendall_tau, ctx_jterpsta_s, ctx_page_l, \
     ctx_page_l_nc_milton
 
@@ -82,6 +117,18 @@ class apm():
 
     def __init__(self):
         pass
+
+
+# %%%  14.5 Numerical integration
+
+
+# 14.5.1 Standard quadrature
+
+    def quad(self, f, *points, **kwargs):
+        '''Standard quadrature'''
+        res = mp.quad(f, *points, **kwargs)
+        return res
+
 
 
 # %% 2 Contexts and a minimal set of context functions
@@ -1739,6 +1786,10 @@ class apm():
         '''Calculates the raw moments from the cumulants'''
         return ctxm.rawmoments_from_cumulants(self, kappa)
 
+    def rawmoments_from_cumulants_list(self, kappa):
+        '''Calculates the raw moments from the cumulants'''
+        return ctxm.rawmoments_from_cumulants_list(self, kappa)
+
 # 12.12.6 Calculating the raw moments from the moment-generating function
 
     def rawmoments_from_mgf(self):
@@ -1878,9 +1929,9 @@ class apm():
 
 # 4.5.5 Hyperexponential Distribution
 
-    def dist_hyperexponential(self, k, w, l):
+    def dist_hyperexponential(self, w, l):
         '''Hyperexponential Distribution'''
-        return ctx_hyperexponential(self, k, w, l)
+        return ctx_hyperexponential(self, w, l)
 
 
 
@@ -1940,71 +1991,6 @@ class apm():
         return ctx_weibull(self, a, b)
 
 
-# 4.5.14 Dagum (Burr Type III) distribution
-
-    def dist_dagum(self, a, b, p):
-        '''Dagum (Burr Type III) distribution'''
-        return ctx_dagum(self, a, b, p)
-
-
-# 4.5.15 (log-logistic) distribution
-
-    def dist_fisk(self, a, b):
-        '''Fisk (log-logistic) distribution'''
-        return ctx_fisk(self, a, b)
-
-
-# 4.5.15 Fréchet (Generalized Extreme Value distribution Type-II) distribution
-
-    def dist_frechet(self, a, b):
-        '''Fréchet (Generalized Extreme Value distribution Type-II)
-        distribution'''
-        return ctx_frechet(self, a, b)
-
-
-# 4.5.15 Generalized Extreme Value (GEV) distribution
-
-    def dist_gev(self, lambda1):
-        '''Generalized Extreme Value (GEV) distribution'''
-        return ctx_gev(self, lambda1)
-
-
-# 4.5.18 Generalized Pareto distribution
-
-    def dist_genpareto(self, m, s, c):
-        '''Generalized Pareto distribution'''
-        return ctx_genpareto(self, m, s, c)
-
-
-
-# 4.5.18 Gompertz-Makeham distribution
-
-    def dist_gompertz(self, a, b, l):
-        '''Gompertz distribution'''
-        return ctx_gompertz(self, a, b, l)
-
-
-# 4.5.19 Lomax distribution
-
-    def dist_lomax(self, a, b):
-        '''Lomax distribution'''
-        return ctx_lomax(self, a, b)
-
-
-# 4.5.20 Shifted Gompertz distribution
-
-    def dist_shifted_gompertz(self, a, b):
-        '''Shifted Gompertz distribution'''
-        return ctx_shifted_gompertz(self, a, b)
-
-
-# 4.5.21 Singh-Maddala (Burr Type XII) distribution
-
-    def dist_singh_maddala(self, a, b, d):
-        '''Singh-Maddala (Burr Type XII) distribution'''
-        return ctx_singh_maddala(self, a, b, d)
-
-
 
 
 
@@ -2053,50 +2039,6 @@ class apm():
 
 
 
-
-
-
-# 4.6.7 Birnbaum-Saunders Distribution
-
-    def dist_birnb_saunders(self, a, b):
-        '''Birnbaum-Saunders Distribution'''
-        return ctx_birnb_saunders(self, a, b)
-
-
-# 4.6.8 Exponentially Modified Gaussian (EMG) distribution
-
-    def dist_emg(self, a, b):
-        '''Exponentially Modified Gaussian (EMG) distribution'''
-        return ctx_emg(self, a, b)
-
-
-# 4.6.9 Folded normal distribution
-
-    def dist_folded_normal(self, a, b):
-        '''Folded normal distribution'''
-        return ctx_folded_normal(self, a, b)
-
-
-# 4.6.10 Half-normal distribution
-
-    def dist_half_normal(self, a, b):
-        '''Half-normal distribution'''
-        return ctx_half_normal(self, a, b)
-
-
-# 4.6.11 Johnson SB distribution
-
-    def dist_johnson_sb(self, a, b):
-        '''Johnson SB distribution'''
-        return ctx_johnson_sb(self, a, b)
-
-
-# 4.6.12 Johnson SU distribution
-
-    def dist_johnson_su(self, a, b):
-        '''Johnson SU distribution'''
-        return ctx_johnson_su(self, a, b)
-
 # 4.6.13 Normal maximum distribution
 
     def dist_normal_max(self, k):
@@ -2109,22 +2051,6 @@ class apm():
     def dist_normal_maxmod(self, k):
         '''Normal maximum modulus distribution'''
         return ctx_normal_maxmod(self, k)
-
-
-
-# 4.6.15 Sinh-arcsinh normal distribution
-
-    def dist_sasnormal(self, a, b, c):
-        '''Skew normal Distribution'''
-        return ctx_sasnormal(self, a, b, c)
-
-
-# 4.6.16 Truncated normal distribution
-
-    def dist_trunc_normal(self, a, b):
-        '''Truncated normal distribution'''
-        return ctx_trunc_normal(self, a, b)
-
 
 
 
@@ -2182,47 +2108,6 @@ class apm():
         return ctx_nakagami(self, m, w)
 
 
-# 4.7.8 Amoroso distribution
-
-    def dist_amoroso(self, a, b):
-        '''Amoroso distribution'''
-        return ctx_amoroso(self, a, b)
-
-
-# 4.7.9 Distribution of the logarithm of a chi^2 random variable
-
-    def dist_logrv_chi2(self, nu):
-        '''Distribution of the logarithm of a chi^2 random variable'''
-        return ctx_logrv_chi2(self, nu)
-
-
-# 4.7.10 Hypoexponential distribution
-
-    def dist_hypoexp(self, n, l):
-        '''Hypoexponential distribution'''
-        return ctx_hypoexp(self, n, l)
-
-
-# 4.7.11 Lindley distribution
-
-    def dist_lindley(self, m, w):
-        '''Nakagami distribution'''
-        return ctx_lindley(self, m, w)
-
-
-# 4.7.12 Skew exponential power distribution
-
-    def dist_skew_exp_power(self, m, w):
-        '''Nakagami distribution'''
-        return ctx_skew_exp_power(self, m, w)
-
-
-# 4.7.13 Stacy (generalized gamma) distribution
-
-    def dist_stacy(self, m, w):
-        '''Stacy (generalized gamma) distribution'''
-        return ctx_stacy(self, m, w)
-
 
 
 
@@ -2247,78 +2132,6 @@ class apm():
     def dist_student_t(self, n):
         '''Student t (Pearson Type VII) distribution'''
         return ctx_student_t(self, n)
-
-
-# 4.8.4 Distribution of the negative logarithm of a beta variable
-
-    def dist_logrv_beta(self, a, b):
-        '''Distribution of the negative logarithm of a beta variable'''
-        return ctx_logrv_beta(self, a, b)
-
-
-# 4.8.5 Beta-prime (Pearson Type VI) distribution
-
-    def dist_beta_prime(self, a, b):
-        '''Beta-prime (Pearson Type VI) distribution'''
-        return ctx_beta_prime(self, a, b)
-
-
-# 4.8.6 Generalized Beta (Type 1) distribution
-
-    def dist_genbeta1(self, a, b):
-        '''Generalized Beta (Type 1) distribution'''
-        return ctx_genbeta1(self, a, b)
-
-
-# 4.8.7 Generalized Beta (Type 2) distribution
-
-    def dist_genbeta2(self, a, b):
-        '''Generalized Beta (Type 2) distribution'''
-        return ctx_genbeta2(self, a, b)
-
-
-# 4.8.8 Generalized logistic distribution
-
-    def dist_genlogistic(self, a, b):
-        '''Generalized logistic distribution'''
-        return ctx_genlogistic(self, a, b)
-
-
-# 4.8.9 Generalized beta-exponential distribution
-
-    def dist_gen_beta_exp(self, a, b):
-        '''Generalized beta-exponential distribution'''
-        return ctx_gen_beta_exp(self, a, b)
-
-
-
-# 4.8.10 Feller-Pareto distribution
-
-    def dist_feller_pareto(self, a, b):
-        '''Feller-Pareto distribution'''
-        return ctx_feller_pareto(self, a, b)
-
-
-
-# 4.8.11 Fisher z distribution
-
-    def dist_fisher_z(self, a, b):
-        '''Fisher z distribution'''
-        return ctx_fisher_z(self, a, b)
-
-
-# 4.8.12 Skew t-distribution
-
-    def dist_skew_t(self, n):
-        '''Student t (Pearson Type VII) distribution'''
-        return ctx_skew_t(self, n)
-
-
-# 4.8.13 Pearson’s rho distribution (under H0)
-
-    def dist_pearson_rho(self, a, b):
-        '''Pearson’s rho distribution (under H0)'''
-        return ctx_pearson_rho(self, a, b)
 
 
 
@@ -2354,20 +2167,6 @@ class apm():
         '''Noncentral Beta Type I distribution'''
         return ctx_beta_nc_type_I(self, a, b)
 
-
-
-# 4.9.5 Noncentral Chi distribution
-
-    def dist_chi_nc(self, a, b):
-        '''Noncentral Chi distribution'''
-        return ctx_chi_nc(self, a, b)
-
-
-# 4.9.6 Rice distribution
-
-    def dist_rice(self, a, b):
-        '''Rice distribution'''
-        return ctx_rice(self, a, b)
 
 
 # 4.9.7 Noncentral distribution of the sample correlation coefficient
@@ -2434,19 +2233,6 @@ class apm():
         '''Normal maximum modulus distribution, rhoij = li*lj'''
         return ctx_nmm_corr(self, k, rho)
 
-
-# 4.10.4 Normal maximum distribution,  rhoij = li*lj
-
-    def dist_nmax_rhoij(self, k, rho):
-        '''Normal maximum distribution, rhoij = li*lj'''
-        return ctx_nmax_corr(self, k, rho)
-
-
-# 4.10.5 Normal maximum modulus distribution,  rhoij = li*lj
-
-    def dist_nmm_rhoij(self, k, rho):
-        '''Normal maximum modulus distribution, equicorrelated case'''
-        return ctx_nmm_corr(self, k, rho)
 
 
 
@@ -2756,13 +2542,6 @@ class apm():
         '''Wilcoxon signed rank T distribution, continuous data'''
         return ctx_wilcoxon(self, a, b)
 
-
-# 4.14.2 Noncentral Wilcoxon signed rank T distribution, Bennett alternatives
-
-    def dist_bennett(self, a, b):
-        '''Noncentral Wilcoxon signed rank T distribution,
-        Bennett alternatives'''
-        return ctx_bennett(self, a, b)
 
 
 # 4.14.3 Mann-Whitney U distribution, continuous data
@@ -5045,33 +4824,6 @@ class apm():
         a = mpm.t(a)
         res = mpm.owen_t(h, a)
         return self.t(str(res))
-
-
-##    def inerfc(self, n, z):
-##        n = self.t(n)
-##        z = self.t(z)
-##        scaled = True
-##        res = 1/(2**n * self.sqrt(self.pi))
-##        res = res * self.hyperu(0.5*n+0.5, 0.5, z*z)
-##        if not(scaled):
-##            res = res * self.exp(-z*z)
-##        return res
-
-
-##    def voigt_u(self, x, t):
-##        z = (1-1j*x)/(2*self.sqrt(t))
-##        res = self.sqrt(self.pi/(4*t)) * self.faddeeva(1j * z)
-##        return res.real
-##
-##    def voigt_v(self, x, t):
-##        z = (1-1j*x)/(2*self.sqrt(t))
-##        res = self.sqrt(self.pi/(4*t)) * self.faddeeva(1j * z)
-##        return res.imag
-##
-##    def voigt_h(self, a, u):
-##        res = 1/(a*self.sqrt(self.pi))
-##        res = res * self.voigt_u(u/a, 1/(4*a*a))
-##        return res
 
 
 

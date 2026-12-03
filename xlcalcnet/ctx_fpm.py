@@ -5,28 +5,51 @@ Spyder Editor
 
 
 
+##from xlcalcnet.dist_elementary import \
+##    ctx_arcsine, ctx_cauchy, ctx_dagum, ctx_exponential, ctx_fisk, \
+##    ctx_frechet, ctx_gev, ctx_genpareto, ctx_gompertz, ctx_gumbel, \
+##    ctx_hyperexponential, ctx_kumaraswamy, ctx_laplace, ctx_logistic,  \
+##    ctx_lomax, ctx_pareto, ctx_rayleigh, ctx_shifted_gompertz,   \
+##    ctx_singh_maddala, ctx_triangular, ctx_uniform, ctx_weibull
+
 from xlcalcnet.dist_elementary import \
-    ctx_arcsine, ctx_cauchy, ctx_dagum, ctx_exponential, ctx_fisk, \
-    ctx_frechet, ctx_gev, ctx_genpareto, ctx_gompertz, ctx_gumbel, \
+    ctx_arcsine, ctx_cauchy, ctx_exponential,  \
+    ctx_gumbel, \
     ctx_hyperexponential, ctx_kumaraswamy, ctx_laplace, ctx_logistic,  \
-    ctx_lomax, ctx_pareto, ctx_rayleigh, ctx_shifted_gompertz,   \
-    ctx_singh_maddala, ctx_triangular, ctx_uniform, ctx_weibull
+    ctx_pareto, ctx_rayleigh,    \
+    ctx_triangular, ctx_uniform, ctx_weibull
+
+
+##from xlcalcnet.dist_errorfunction import \
+##    ctx_birnb_saunders, ctx_emg, ctx_folded_normal, ctx_half_normal,  \
+##    ctx_johnson_sb, ctx_johnson_su, ctx_levy, ctx_lognormal, ctx_moyal, \
+##    ctx_normal, ctx_normal_max, ctx_normal_maxmod, ctx_sasnormal,  \
+##    ctx_skewnormal, ctx_trunc_normal, ctx_wald
 
 from xlcalcnet.dist_errorfunction import \
-    ctx_birnb_saunders, ctx_emg, ctx_folded_normal, ctx_half_normal,  \
-    ctx_johnson_sb, ctx_johnson_su, ctx_levy, ctx_lognormal, ctx_moyal, \
-    ctx_normal, ctx_normal_max, ctx_normal_maxmod, ctx_sasnormal,  \
-    ctx_skewnormal, ctx_trunc_normal, ctx_wald
+    ctx_levy, ctx_lognormal, ctx_moyal, \
+    ctx_normal, ctx_normal_max, ctx_normal_maxmod,   \
+    ctx_skewnormal,  ctx_wald
+
+##from xlcalcnet.dist_gammafunction import \
+##    ctx_amoroso, ctx_chi, ctx_chi2, ctx_logrv_chi2, ctx_gamma, ctx_hypoexp, \
+##    ctx_invchi2, ctx_invgamma, ctx_maxwell, ctx_lindley, ctx_nakagami, \
+##    ctx_skew_exp_power, ctx_stacy
 
 from xlcalcnet.dist_gammafunction import \
-    ctx_amoroso, ctx_chi, ctx_chi2, ctx_logrv_chi2, ctx_gamma, ctx_hypoexp, \
-    ctx_invchi2, ctx_invgamma, ctx_maxwell, ctx_lindley, ctx_nakagami, \
-    ctx_skew_exp_power, ctx_stacy
+    ctx_chi, ctx_chi2, ctx_gamma,  \
+    ctx_invchi2, ctx_invgamma, ctx_maxwell, ctx_nakagami
+
+
+##from xlcalcnet.dist_betafunction import \
+##    ctx_beta, ctx_logrv_beta, ctx_beta_prime, ctx_genbeta1, ctx_genbeta2, \
+##    ctx_genlogistic, ctx_gen_beta_exp, ctx_feller_pareto, ctx_fisher_f, \
+##    ctx_fisher_z, ctx_student_t, ctx_skew_t, ctx_pearson_rho \
 
 from xlcalcnet.dist_betafunction import \
-    ctx_beta, ctx_logrv_beta, ctx_beta_prime, ctx_genbeta1, ctx_genbeta2, \
-    ctx_genlogistic, ctx_gen_beta_exp, ctx_feller_pareto, ctx_fisher_f, \
-    ctx_fisher_z, ctx_student_t, ctx_skew_t, ctx_pearson_rho \
+    ctx_beta,  \
+    ctx_fisher_f, \
+    ctx_student_t
 
 from xlcalcnet.dist_noncentral import \
     ctx_chi2_nc, ctx_chi_nc, ctx_rice, ctx_student_t_nc, \
@@ -46,21 +69,34 @@ from xlcalcnet.dist_mvstats import \
     ctx_roy, ctx_wilks_lambda, ctx_pillai_v, ctx_hotelling_t2, \
     ctx_wilks_lambda_glm,  ctx_wilks_lambda_corr
 
+##from xlcalcnet.dist_misc_cont import \
+##    ctx_levy_alpha_stable, ctx_landau, ctx_pearson_type_IV, ctx_meixner, \
+##    ctx_voigt_profile, ctx_wrapped_cauchy, ctx_wrapped_normal, \
+##    ctx_von_mises, ctx_gen_inv_gaussian, ctx_harmonic, ctx_halphen_a, \
+##    ctx_halphen_b, ctx_halphen_ib,  ctx_gen_hyperbolic, ctx_hyperbolic, \
+##    ctx_variance_gamma
+
 from xlcalcnet.dist_misc_cont import \
-    ctx_levy_alpha_stable, ctx_landau, ctx_pearson_type_IV, ctx_meixner, \
-    ctx_voigt_profile, ctx_wrapped_cauchy, ctx_wrapped_normal, \
-    ctx_von_mises, ctx_gen_inv_gaussian, ctx_harmonic, ctx_halphen_a, \
-    ctx_halphen_b, ctx_halphen_ib,  ctx_gen_hyperbolic, ctx_hyperbolic, \
-    ctx_variance_gamma
+    ctx_landau
+
+##from xlcalcnet.dist_elementary_discrete import \
+##    ctx_geometric, ctx_poisson, ctx_logseries, ctx_skellam, ctx_binomial, \
+##    ctx_negative_binomial, ctx_delaporte, ctx_betapoisson, ctx_betabinomial, \
+##    ctx_beta_negbinomial, ctx_hypergeometric, ctx_neghypergeo, ctx_polya, \
+##    ctx_genhypergeo, ctx_hypergeo_nc_fisher, ctx_zeta
 
 from xlcalcnet.dist_elementary_discrete import \
-    ctx_geometric, ctx_poisson, ctx_logseries, ctx_skellam, ctx_binomial, \
-    ctx_negative_binomial, ctx_delaporte, ctx_betapoisson, ctx_betabinomial, \
-    ctx_beta_negbinomial, ctx_hypergeometric, ctx_neghypergeo, ctx_polya, \
-    ctx_genhypergeo, ctx_hypergeo_nc_fisher, ctx_zeta
+    ctx_geometric, ctx_poisson,  ctx_binomial, \
+    ctx_negative_binomial, \
+    ctx_hypergeometric
+
+##from xlcalcnet.dist_lattice_ranktests import \
+##    ctx_wilcoxon, ctx_bennett, ctx_mann_whitney_u, ctx_mann_whitney_u_lehmann,\
+##    ctx_mann_whitney_u_milton, ctx_kendall_tau, ctx_jterpsta_s, ctx_page_l, \
+##    ctx_page_l_nc_milton
 
 from xlcalcnet.dist_lattice_ranktests import \
-    ctx_wilcoxon, ctx_bennett, ctx_mann_whitney_u, ctx_mann_whitney_u_lehmann,\
+    ctx_wilcoxon, ctx_mann_whitney_u, ctx_mann_whitney_u_lehmann,\
     ctx_mann_whitney_u_milton, ctx_kendall_tau, ctx_jterpsta_s, ctx_page_l, \
     ctx_page_l_nc_milton
 
@@ -1910,9 +1946,9 @@ class fpm():
 
 # 4.5.5 Hyperexponential Distribution
 
-    def dist_hyperexponential(self, k, w, l):
+    def dist_hyperexponential(self, w, l):
         '''Hyperexponential Distribution'''
-        return ctx_hyperexponential(self, k, w, l)
+        return ctx_hyperexponential(self, w, l)
 
 
 
@@ -1972,72 +2008,6 @@ class fpm():
         return ctx_weibull(self, a, b)
 
 
-# 4.5.14 Dagum (Burr Type III) distribution
-
-    def dist_dagum(self, a, b, p):
-        '''Dagum (Burr Type III) distribution'''
-        return ctx_dagum(self, a, b, p)
-
-
-# 4.5.15 (log-logistic) distribution
-
-    def dist_fisk(self, a, b):
-        '''Fisk (log-logistic) distribution'''
-        return ctx_fisk(self, a, b)
-
-
-# 4.5.15 Fréchet (Generalized Extreme Value distribution Type-II) distribution
-
-    def dist_frechet(self, a, b):
-        '''Fréchet (Generalized Extreme Value distribution Type-II)
-        distribution'''
-        return ctx_frechet(self, a, b)
-
-
-# 4.5.15 Generalized Extreme Value (GEV) distribution
-
-    def dist_gev(self, lambda1):
-        '''Generalized Extreme Value (GEV) distribution'''
-        return ctx_gev(self, lambda1)
-
-
-# 4.5.18 Generalized Pareto distribution
-
-    def dist_genpareto(self, m, s, c):
-        '''Generalized Pareto distribution'''
-        return ctx_genpareto(self, m, s, c)
-
-
-
-# 4.5.18 Gompertz-Makeham distribution
-
-    def dist_gompertz(self, a, b, l):
-        '''Gompertz distribution'''
-        return ctx_gompertz(self, a, b, l)
-
-
-# 4.5.19 Lomax distribution
-
-    def dist_lomax(self, a, b):
-        '''Lomax distribution'''
-        return ctx_lomax(self, a, b)
-
-
-# 4.5.20 Shifted Gompertz distribution
-
-    def dist_shifted_gompertz(self, a, b):
-        '''Shifted Gompertz distribution'''
-        return ctx_shifted_gompertz(self, a, b)
-
-
-# 4.5.21 Singh-Maddala (Burr Type XII) distribution
-
-    def dist_singh_maddala(self, a, b, d):
-        '''Singh-Maddala (Burr Type XII) distribution'''
-        return ctx_singh_maddala(self, a, b, d)
-
-
-
 
 
 
@@ -2088,47 +2058,6 @@ class fpm():
 
 
 
-# 4.6.7 Birnbaum-Saunders Distribution
-
-    def dist_birnb_saunders(self, a, b):
-        '''Birnbaum-Saunders Distribution'''
-        return ctx_birnb_saunders(self, a, b)
-
-
-# 4.6.8 Exponentially Modified Gaussian (EMG) distribution
-
-    def dist_emg(self, a, b):
-        '''Exponentially Modified Gaussian (EMG) distribution'''
-        return ctx_emg(self, a, b)
-
-
-# 4.6.9 Folded normal distribution
-
-    def dist_folded_normal(self, a, b):
-        '''Folded normal distribution'''
-        return ctx_folded_normal(self, a, b)
-
-
-# 4.6.10 Half-normal distribution
-
-    def dist_half_normal(self, a, b):
-        '''Half-normal distribution'''
-        return ctx_half_normal(self, a, b)
-
-
-# 4.6.11 Johnson SB distribution
-
-    def dist_johnson_sb(self, a, b):
-        '''Johnson SB distribution'''
-        return ctx_johnson_sb(self, a, b)
-
-
-# 4.6.12 Johnson SU distribution
-
-    def dist_johnson_su(self, a, b):
-        '''Johnson SU distribution'''
-        return ctx_johnson_su(self, a, b)
-
 # 4.6.13 Normal maximum distribution
 
     def dist_normal_max(self, k):
@@ -2141,21 +2070,6 @@ class fpm():
     def dist_normal_maxmod(self, k):
         '''Normal maximum modulus distribution'''
         return ctx_normal_maxmod(self, k)
-
-
-
-# 4.6.15 Sinh-arcsinh normal distribution
-
-    def dist_sasnormal(self, a, b, c):
-        '''Skew normal Distribution'''
-        return ctx_sasnormal(self, a, b, c)
-
-
-# 4.6.16 Truncated normal distribution
-
-    def dist_trunc_normal(self, a, b):
-        '''Truncated normal distribution'''
-        return ctx_trunc_normal(self, a, b)
 
 
 
@@ -2214,49 +2128,6 @@ class fpm():
         return ctx_nakagami(self, m, w)
 
 
-# 4.7.8 Amoroso distribution
-
-    def dist_amoroso(self, a, b):
-        '''Amoroso distribution'''
-        return ctx_amoroso(self, a, b)
-
-
-# 4.7.9 Distribution of the logarithm of a chi^2 random variable
-
-    def dist_logrv_chi2(self, nu):
-        '''Distribution of the logarithm of a chi^2 random variable'''
-        return ctx_logrv_chi2(self, nu)
-
-
-# 4.7.10 Hypoexponential distribution
-
-    def dist_hypoexp(self, n, l):
-        '''Hypoexponential distribution'''
-        return ctx_hypoexp(self, n, l)
-
-
-# 4.7.11 Lindley distribution
-
-    def dist_lindley(self, m, w):
-        '''Nakagami distribution'''
-        return ctx_lindley(self, m, w)
-
-
-# 4.7.12 Skew exponential power distribution
-
-    def dist_skew_exp_power(self, m, w):
-        '''Nakagami distribution'''
-        return ctx_skew_exp_power(self, m, w)
-
-
-# 4.7.13 Stacy (generalized gamma) distribution
-
-    def dist_stacy(self, m, w):
-        '''Stacy (generalized gamma) distribution'''
-        return ctx_stacy(self, m, w)
-
-
-
 
 # %% 4.8 Closed form distributions, based on the incomplete beta function
 
@@ -2279,79 +2150,6 @@ class fpm():
     def dist_student_t(self, n):
         '''Student t (Pearson Type VII) distribution'''
         return ctx_student_t(self, n)
-
-
-# 4.8.4 Distribution of the negative logarithm of a beta variable
-
-    def dist_logrv_beta(self, a, b):
-        '''Distribution of the negative logarithm of a beta variable'''
-        return ctx_logrv_beta(self, a, b)
-
-
-# 4.8.5 Beta-prime (Pearson Type VI) distribution
-
-    def dist_beta_prime(self, a, b):
-        '''Beta-prime (Pearson Type VI) distribution'''
-        return ctx_beta_prime(self, a, b)
-
-
-# 4.8.6 Generalized Beta (Type 1) distribution
-
-    def dist_genbeta1(self, a, b):
-        '''Generalized Beta (Type 1) distribution'''
-        return ctx_genbeta1(self, a, b)
-
-
-# 4.8.7 Generalized Beta (Type 2) distribution
-
-    def dist_genbeta2(self, a, b):
-        '''Generalized Beta (Type 2) distribution'''
-        return ctx_genbeta2(self, a, b)
-
-
-# 4.8.8 Generalized logistic distribution
-
-    def dist_genlogistic(self, a, b):
-        '''Generalized logistic distribution'''
-        return ctx_genlogistic(self, a, b)
-
-
-# 4.8.9 Generalized beta-exponential distribution
-
-    def dist_gen_beta_exp(self, a, b):
-        '''Generalized beta-exponential distribution'''
-        return ctx_gen_beta_exp(self, a, b)
-
-
-
-# 4.8.10 Feller-Pareto distribution
-
-    def dist_feller_pareto(self, a, b):
-        '''Feller-Pareto distribution'''
-        return ctx_feller_pareto(self, a, b)
-
-
-
-# 4.8.11 Fisher z distribution
-
-    def dist_fisher_z(self, a, b):
-        '''Fisher z distribution'''
-        return ctx_fisher_z(self, a, b)
-
-
-# 4.8.12 Skew t-distribution
-
-    def dist_skew_t(self, n):
-        '''Student t (Pearson Type VII) distribution'''
-        return ctx_skew_t(self, n)
-
-
-# 4.8.13 Pearson’s rho distribution (under H0)
-
-    def dist_pearson_rho(self, a, b):
-        '''Pearson’s rho distribution (under H0)'''
-        return ctx_pearson_rho(self, a, b)
-
 
 
 
@@ -2386,20 +2184,6 @@ class fpm():
         '''Noncentral Beta Type I distribution'''
         return ctx_beta_nc_type_I(self, a, b)
 
-
-
-# 4.9.5 Noncentral Chi distribution
-
-    def dist_chi_nc(self, a, b):
-        '''Noncentral Chi distribution'''
-        return ctx_chi_nc(self, a, b)
-
-
-# 4.9.6 Rice distribution
-
-    def dist_rice(self, a, b):
-        '''Rice distribution'''
-        return ctx_rice(self, a, b)
 
 
 # 4.9.7 Noncentral distribution of the sample correlation coefficient
@@ -2789,13 +2573,6 @@ class fpm():
         return ctx_wilcoxon(self, a, b)
 
 
-# 4.14.2 Noncentral Wilcoxon signed rank T distribution, Bennett alternatives
-
-    def dist_bennett(self, a, b):
-        '''Noncentral Wilcoxon signed rank T distribution,
-        Bennett alternatives'''
-        return ctx_bennett(self, a, b)
-
 
 # 4.14.3 Mann-Whitney U distribution, continuous data
 
@@ -2861,347 +2638,6 @@ class fpm():
         '''Kruskal_Wallis distribution'''
         return ctx_kruskal_wallis(self, a, b)
 
-
-
-
-
-
-
-
-
-
-##
-### %% 04 Real scalar functions
-##
-##
-### %%% 4.1 Error functions for real arguments
-##
-### 4.1.1 Error function erf
-##
-##    def real_erf(self, x):
-##        '''Returns the Error function erf.'''
-##        x = self.t(x)
-##        return mp.erf(x)
-##
-##
-### 4.1.2 Complementary error function erfc
-##
-##    def real_erfc(self, x):
-##        '''Returns the Complementary error function erfc.'''
-##        x = self.t(x)
-##        return mp.erfc(x)
-##
-##
-### 4.1.3 Inverse of the real error function
-##
-##    def real_erfinv(self, prob):
-##        '''Returns the Inverse of the real error function.'''
-##        prob = self.t(prob)
-##        return mp.erfinv(prob)
-##
-##
-### 4.1.4 Inverse of the real complementory error function
-##
-##    def real_erfcinv(self, prob):
-##        '''Returns the Inverse of the real complementory error function.'''
-##        prob = self.t(prob)
-##        return mp.erfinv(1-prob)
-##
-##
-### 4.1.5 Standard normal density function
-##
-##    def ndens(self, z):
-##        '''Returns the Standard normal density function.'''
-##        z = self.t(z)
-##        a = mp.exp(-0.5*z*z)/mp.sqrt(2*mp.pi)
-##        return a
-##
-##
-### 4.1.6 Standard normal cumulative distribution function
-##
-##    def ndis(self, x):
-##        '''Returns the Standard normal cumulative distribution function.'''
-##        x = self.t(x)
-##        a = 0.5 * mp.erfc(-x/mp.sqrt(mp.mpf(2)))
-##        return a
-##
-##
-### 4.1.7 Standard normal percentage point function
-##
-##    def ndis_inv(self, q):
-##        '''Returns the Standard normal percentage point function.'''
-##        q = self.t(q)
-##        a = -mp.sqrt(2) * self.real_erfinv(2*q)
-##        return a
-##
-##    def ndisx(self, L, R):
-##        '''Returns the Standard normal percentage point function.'''
-##        return ctxm.ndisx_erf(self, L, R)
-##
-##    def cplxerfc(self, z):
-##        '''Returns the complex error function.'''
-##        z = self.t(z)
-##        x = self.real(z)
-##        if x < 0:
-##            y = -z
-##            return mp.erfc(y)
-##        else:
-##            return mp.erfc(z)
-##
-###    def cplxerfc2(self, z):
-###        z = self.t(z)
-###        res = arb().erfc(z)
-###        res = self.t(res)
-###        return res
-##
-##    def cplxndis(self, z):
-##        '''Returns the complex standard normal percentage point function.'''
-##        # x = mp.mpf(x)
-##        z = self.t(z)
-##        a = 0.5 * self.cplxerfc(-z/mp.sqrt(mp.mpf(2)))
-##        return a
-##
-###    def cplxndis2(self, z):
-###        #x = mp.mpf(x)
-###        z = self.t(z)
-###        x = 0.5 * arb().erfc(-z/mp.sqrt(mp.mpf(2)))
-###        res = self.t(x)
-###        return res
-##
-##
-### %%% 4.2 Incomplete gamma functions for non-negative real arguments and
-##    # parameters
-##
-##
-### 4.2.1 Real lower non-normalised incomplete gamma function
-##
-##    def real_gamma_lower(self, a, x, **kwargs):
-##        '''Returns the Real lower non-normalised incomplete gamma function.'''
-##        res = self.real_gamma_p(a, x, **kwargs)
-##        return res * self.gamma(a)
-##
-##
-### 4.2.2 Real upper non-normalised incomplete gamma function
-##
-##    def real_gamma_upper(self, a, x, **kwargs):
-##        '''Returns the Real upper non-normalised incomplete gamma function.'''
-##        res = self.real_gamma_q(a, x, **kwargs)
-##        return res * self.gamma(a)
-##
-##
-### 4.2.3 Real lower normalised incomplete gamma function
-##
-##    def real_gamma_p(self, a, x, **kwargs):
-##        '''Returns the Real lower normalised incomplete gamma function.'''
-##        a = self.t(a)
-##        x = self.t(x)
-##        return ctxm.real_gamma_p(self, a, x, **kwargs)
-##
-##
-### 4.2.4 Real upper normalised incomplete gamma function
-##
-##    def real_gamma_q(self, a, x, **kwargs):
-##        '''Returns the Real upper normalised incomplete gamma function.'''
-##        a = self.t(a)
-##        x = self.t(x)
-##        return ctxm.real_gamma_q(self, a, x, **kwargs)
-##
-##
-### 4.2.5 Tricomi’s entire incomplete gamma function
-##
-##    def real_gamma_tricomi(self, a, x, **kwargs):
-##        '''Returns Tricomi’s entire incomplete gamma function.'''
-##        res = self.real_gamma_p(a, x, **kwargs)
-##        return res * self.power(x, -self.t(a))
-##
-##
-### 4.2.6 Inverse of the real lower normalised incomplete gamma function
-##
-##    def real_gamma_p_inv(self, a, p, **kwargs):
-##        '''Returns the Inverse of the real lower normalised incomplete gamma
-##        function.'''
-##        a = self.t(a)
-##        p = self.t(p)
-##        return ctxm.real_gamma_p_inv(self, a, p, **kwargs)
-##
-##
-### 4.2.7 Inverse of the real upper normalised incomplete gamma function
-##
-##    def real_gamma_q_inv(self, a, q, **kwargs):
-##        '''Returns the Inverse of the real upper normalised incomplete gamma
-##        function.'''
-##        a = self.t(a)
-##        q = self.t(q)
-##        return ctxm.real_gamma_q_inv(self, a, q, **kwargs)
-##
-##
-### 4.2.8 Inverse (on parameter a) of the real lower normalised incomplete
-##    # gamma function
-##
-##    def real_gamma_p_inva(self, x, prob, **kwargs):
-##        '''Inverse (on parameter a) of the real lower normalised incomplete
-##        gamma function.'''
-##        x = self.t(x)
-##        prob = self.t(prob)
-##        return ctxm.real_gamma_p_inva(self, x, prob, **kwargs)
-##
-##
-### 4.2.9 Inverse (on parameter a) of the real upper normalised incomplete
-##    # gamma function
-##
-##    def real_gamma_q_inva(self, x, prob, **kwargs):
-##        '''Returns the Inverse (on parameter a) of the real upper normalised
-##        incomplete gamma function.'''
-##        x = self.t(x)
-##        prob = self.t(prob)
-##        return ctxm.real_gamma_q_inva(self, x, prob, **kwargs)
-##
-##
-### 4.2.10 Derivative of the incomplete gamma function
-##
-##    def real_gamma_derivative(self, a, x):
-##        '''Returns the Derivative of the incomplete gamma function.'''
-##        a = self.t(a)
-##        x = self.t(x)
-##        return self.exp(-x) * self.power(x, a-1) / self.gamma(a)
-##
-##
-### %%%  4.3 Incomplete beta functions for non-negative real arguments and
-##    # parameters
-##
-### 4.3.1 Non-normalised incomplete beta function
-##
-##    def real_beta3(self, a, b, x, **kwargs):
-##        '''Returns the Non-normalised incomplete beta function.'''
-##        res = self.real_ibeta(a, b, x, **kwargs)
-##        return res * self.beta(a, b)
-##
-##
-### 4.3.2 Non-normalised complement of the incomplete beta function
-##
-##    def real_betac(self, a, b, x, **kwargs):
-##        '''Returns the Non-normalised complement of the incomplete beta
-##        function.'''
-##        res = self.real_ibetac(a, b, x, **kwargs)
-##        return res * self.beta(a, b)
-##
-##
-### 4.3.3 Normalised incomplete beta function
-##
-##    def real_ibeta(self, a, b, x, **kwargs):
-##        '''Returns the Normalised incomplete beta function.'''
-##        a = self.t(a)
-##        b = self.t(b)
-##        x = self.t(x)
-##        return ctxm.real_ibeta(self, a, b, x, **kwargs)
-##
-##
-### 4.3.4 Normalised complementory incomplete beta function
-##
-##    def real_ibetac(self, a, b, x, **kwargs):
-##        '''Returns the Normalised complementory incomplete beta function.'''
-##        a = self.t(a)
-##        b = self.t(b)
-##        x = self.t(x)
-##        return ctxm.real_ibetac(self, a, b, x, **kwargs)
-##
-##
-### 4.3.5 Inverse of the real normalised incomplete beta function
-##
-##    def real_ibeta_inv(self, a, b, prob, **kwargs):
-##        '''Returns the Inverse of the real normalised incomplete beta
-##        function.'''
-##        a = self.t(a)
-##        b = self.t(b)
-##        prob = self.t(prob)
-##        return ctxm.real_ibeta_inv(self, a, b, prob, **kwargs)
-##
-##    def betadisx(self, LeftTail, Righttail, a, b, **kwargs):
-##        '''Returns the Inverse of the real normalised incomplete beta
-##        function.'''
-##        a = self.t(a)
-##        b = self.t(b)
-##        LeftTail = self.t(LeftTail)
-##        x = ctxm.real_ibeta_inv(self, a, b, LeftTail, **kwargs)
-##        return x, 1-x
-##
-##
-### 4.3.6 Inverse of the real normalised complementary incomplete beta function
-##
-##    def real_ibetac_inv(self, a, b, prob, **kwargs):
-##        '''Returns the IInverse of the real normalised complementary incomplete
-##        beta function.'''
-##        a = self.t(a)
-##        b = self.t(b)
-##        prob = self.t(prob)
-##        return ctxm.real_ibetac_inv(self, a, b, prob, **kwargs)
-##
-##
-### 4.3.7 Inverse (on parameter a) of the normalised incomplete beta function
-##
-##    def real_ibeta_inva(self, b, x, prob, **kwargs):
-##        '''Returns the Inverse (on parameter a) of the normalised incomplete
-##        beta function.'''
-##        x = self.t(x)
-##        b = self.t(b)
-##        prob = self.t(prob)
-##        return ctxm.real_ibeta_inva(self, b, x, prob, **kwargs)
-##
-##
-### 4.3.8 Inverse (on parameter a) of the normalised complementary incomplete
-##    # beta function
-##
-##    def real_ibetac_inva(self, b, x, prob, **kwargs):
-##        '''Returns the Inverse (on parameter a) of the normalised complementary
-##        incomplete beta function.'''
-##        x = self.t(x)
-##        b = self.t(b)
-##        prob = self.t(prob)
-##        return ctxm.real_ibetac_inva(self, b, x, prob, **kwargs)
-##
-##
-### 4.3.9 Inverse (on parameter b) of the normalised incomplete beta function
-##
-##    def real_ibeta_invb(self, a, x, prob, **kwargs):
-##        '''Returns the Inverse (on parameter b) of the normalised incomplete
-##        beta function.'''
-##        x = self.t(x)
-##        a = self.t(a)
-##        prob = self.t(prob)
-##        return ctxm.real_ibeta_invb(self, a, x, prob, **kwargs)
-##
-##
-### 4.3.10 Inverse (on parameter b) of the normalised complementary incomplete
-##    # beta function
-##
-##    def real_ibetac_invb(self, a, x, prob, **kwargs):
-##        '''Returns the Inverse (on parameter b) of the normalised complementary
-##        incomplete beta function.'''
-##        x = self.t(x)
-##        a = self.t(a)
-##        prob = self.t(prob)
-##        return ctxm.real_ibetac_invb(self, a, x, prob, **kwargs)
-##
-##
-### 4.3.11 Derivative of the incomplete beta function
-##
-##    def real_ibeta_derivative(self, a, b, x):
-##        '''Returns the Derivative of the incomplete beta function.'''
-##        a = self.t(a)
-##        b = self.t(b)
-##        x = self.t(x)
-##        return self.power(x, a-1) * self.power(1-x, b-1) / self.beta(a, b)
-##
-##    def betadis(self, a, b, q, p):
-##        '''Returns the incomplete beta function (L, R).'''
-##        L, R = ctxm.betadis(self, a, b, q, p)
-##        return L, R
-##
-##    def betadis3(self, a, b, q, p):
-##        '''Returns the incomplete beta function (L, R, density).'''
-##        L, R, density = ctxm.betadis3(self, a, b, q, p)
-##        return L, R, density
-##
 
 
 # %% 05 Numerical calculus
@@ -5991,6 +5427,10 @@ class fpm():
     def rawmoments_from_cumulants(self, kappa):
         '''Calculates the raw moments from the cumulants'''
         return ctxm.rawmoments_from_cumulants(self, kappa)
+
+    def rawmoments_from_cumulants_list(self, kappa):
+        '''Calculates the raw moments from the cumulants'''
+        return ctxm.rawmoments_from_cumulants_list(self, kappa)
 
 # 12.12.6 Calculating the raw moments from the moment-generating function
 

@@ -11,401 +11,6 @@ from xlcalcnet.dist_base import ctx_rv_cont
 # %% 20 Closed form distributions, based on the error function
 
 
-class ctx_birnb_saunders(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(-ctx.inf)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(a)
-        self.set_supportright(b)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def c_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def m_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def k_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def saddleppoint(self, x):
-        return "Todo"
-
-    def moments(self, k):
-        k = int(k)
-        return "Todo"
-
-    def cumulants(self, k):  
-        k = int(k)
-        return "Todo"
-
-
-class ctx_emg(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(-ctx.inf)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(a)
-        self.set_supportright(b)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def c_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def m_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def k_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def saddleppoint(self, x):
-        return "Todo"
-
-    def moments(self, k):
-        k = int(k)
-        return "Todo"
-
-    def cumulants(self, k):  
-        k = int(k)
-        return "Todo"
-
-
-class ctx_folded_normal(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(-ctx.inf)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(a)
-        self.set_supportright(b)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def c_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def m_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def k_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def saddleppoint(self, x):
-        return "Todo"
-
-    def moments(self, k):
-        k = int(k)
-        return "Todo"
-
-    def cumulants(self, k):  
-        k = int(k)
-        return "Todo"
-
-
-class ctx_half_normal(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(-ctx.inf)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(a)
-        self.set_supportright(b)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def c_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def m_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def k_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def saddleppoint(self, x):
-        return "Todo"
-
-    def moments(self, k):
-        k = int(k)
-        return "Todo"
-
-    def cumulants(self, k):  
-        k = int(k)
-        return "Todo"
-
-
-class ctx_johnson_sb(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(-ctx.inf)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(a)
-        self.set_supportright(b)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def c_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def m_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def k_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def saddleppoint(self, x):
-        return "Todo"
-
-    def moments(self, k):
-        k = int(k)
-        return "Todo"
-
-    def cumulants(self, k):  
-        k = int(k)
-        return "Todo"
-
-
-class ctx_johnson_su(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(-ctx.inf)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(a)
-        self.set_supportright(b)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def c_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def m_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def k_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def saddleppoint(self, x):
-        return "Todo"
-
-    def moments(self, k):
-        k = int(k)
-        return "Todo"
-
-    def cumulants(self, k):  
-        k = int(k)
-        return "Todo"
-
 
 class ctx_levy(ctx_rv_cont):
 
@@ -477,7 +82,7 @@ class ctx_levy(ctx_rv_cont):
         k = int(k)
         return "Todo"
 
-    def cumulants(self, k):  
+    def cumulants(self, k):
         k = int(k)
         return "Todo"
 
@@ -555,7 +160,7 @@ class ctx_lognormal(ctx_rv_cont):
         k = int(k)
         return "Todo"
 
-    def cumulants(self, k):  
+    def cumulants(self, k):
         k = int(k)
         return "Todo"
 
@@ -630,7 +235,7 @@ class ctx_moyal(ctx_rv_cont):
         k = int(k)
         return "Todo"
 
-    def cumulants(self, k):  
+    def cumulants(self, k):
         k = int(k)
         return "Todo"
 
@@ -702,7 +307,7 @@ class ctx_normal(ctx_rv_cont):
         k = int(k)
         return "Todo"
 
-    def cumulants(self, k):  
+    def cumulants(self, k):
         k = int(k)
         return "Todo"
 
@@ -770,7 +375,7 @@ class ctx_normal_max(ctx_rv_cont):
         k = int(k)
         return "Todo"
 
-    def cumulants(self, k):  
+    def cumulants(self, k):
         k = int(k)
         return "Todo"
 
@@ -837,80 +442,9 @@ class ctx_normal_maxmod(ctx_rv_cont):
         k = int(k)
         return "Todo"
 
-    def cumulants(self, k):  
+    def cumulants(self, k):
         k = int(k)
         return "Todo"
-
-
-
-
-
-class ctx_sasnormal(ctx_rv_cont):
-
-    def __init__(self, ctx, mu, sigma):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.mu = ctx.t(mu)
-        self.sigma = ctx.t(sigma)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def c_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def m_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def k_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def saddleppoint(self, x):
-        return "Todo"
-
-    def moments(self, k):
-        k = int(k)
-        return "Todo"
-
-    def cumulants(self, k):  
-        k = int(k)
-        return "Todo"
-
-
 
 
 
@@ -983,76 +517,7 @@ class ctx_skewnormal(ctx_rv_cont):
         k = int(k)
         return "Todo"
 
-    def cumulants(self, k):  
-        k = int(k)
-        return "Todo"
-
-
-
-
-
-class ctx_trunc_normal(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(-ctx.inf)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(a)
-        self.set_supportright(b)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return "Todo"
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return "Todo"
-
-    def c_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def m_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def k_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return "Todo"
-
-    def saddleppoint(self, x):
-        return "Todo"
-
-    def moments(self, k):
-        k = int(k)
-        return "Todo"
-
-    def cumulants(self, k):  
+    def cumulants(self, k):
         k = int(k)
         return "Todo"
 
@@ -1134,7 +599,7 @@ class ctx_wald(ctx_rv_cont):
         k = int(k)
         return "Todo"
 
-    def cumulants(self, k):  
+    def cumulants(self, k):
         k = int(k)
         return "Todo"
 

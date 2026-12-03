@@ -74,43 +74,6 @@ class ctx_arcsine(ctx_rv_cont):
     def mode(self):
         ctx = self.ctx
         return ctx.nan
-##
-##
-##    def median(self):
-##        ctx = self.ctx
-##        return (self.a + self.b) / 2
-##
-##
-##    def mean(self):
-##        ctx = self.ctx
-##        return (self.a + self.b) / 2
-##
-##
-##    def variance(self):
-##        ctx = self.ctx
-##        return (self.b - self.a) * (self.b - self.a) / 8
-##
-##
-##    def stdev(self):
-##        ctx = self.ctx
-##        return ctx.sqrt(self.variance())
-##
-##
-##    def skewness(self):
-##        ctx = self.ctx
-##        return ctx.t(0)
-##
-##
-##    def kurtosis(self):
-##        ctx = self.ctx
-##        return ctx.t(1.5)
-##
-##
-##    def kurtosis_excess(self):
-##        ctx = self.ctx
-##        return self.kurtosis() - ctx.t(3)
-
-
 
 
     def c_x(self, t):  # new version, new
@@ -123,26 +86,6 @@ class ctx_arcsine(ctx_rv_cont):
            * ctx.bessel_jv(0, t/ctx.j * (self.b - self.a)/2)
         return res
 
-##
-##    def m_x(self, t):
-##        r"""
-##        Returns the moment generating function.
-##        """
-##        ctx = self.ctx
-##        t = ctx.t(t)
-##        res = self.c_x(-t * ctx.j)
-##        if (ctx.imag(res) == ctx.t(0)):
-##            res = ctx.real(res)
-##        return res
-
-
-##    def k_x(self, t):
-##        ctx = self.ctx
-##        t = ctx.t(t)
-##        m = self.m_x(t)
-##        res = ctx.log(m)
-##        return res
-
 
     def moments(self, k):
         ctx = self.ctx
@@ -152,12 +95,6 @@ class ctx_arcsine(ctx_rv_cont):
         for n in range(2, k+1):
             mu[n] = ( (n-ctx.t(0.5)) * (self.a+self.b) * mu[n-1] - (n-1) * self.a*self.b*mu[n-2] ) / n
         return mu
-
-
-##    def cumulants(self, k):
-##        ctx = self.ctx
-##        mu = self.moments(k)
-##        return ctx.cumulants_from_rawmoments_list(mu)
 
 
 
@@ -226,90 +163,28 @@ class ctx_cauchy(ctx_rv_cont):
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return ctx.exp(self.a*t*1j - self.b*ctx.fabs(t))
+        return ctx.exp(self.a*t*ctx.j - self.b*ctx.fabs(t))
+
+
+    def mode(self):
+        return self.a
 
     def m_x(self, t):
+        ctx = self.ctx
         return ctx.nan
 
     def k_x(self, t):
+        ctx = self.ctx
         return ctx.nan
 
-    def moments(self, t):
-        return [ctx.nan]
+    def moments(self, k):
+        ctx = self.ctx
+        return [ctx.nan] * (k+1)
 
     def cumulants(self, k):
-        return [ctx.nan]
-
-
-class ctx_dagum(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b, p):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-        self.p = ctx.t(p)
-
-    def pdf(self, x):
         ctx = self.ctx
-        x = ctx.t(x)
-        res1 = self.a*self.p/x
-        res2 = (x/self.b)**(self.a*self.p)
-        res3 = ((x/self.b)**self.a +1)**(self.p+1)
-        return res1 * res2 / res3
+        return [ctx.nan] * (k+1)
 
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        res1 = 1 + (x/self.b)**(-self.a)
-        res2 = res1 **(-self.p)
-        return res2
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        res1 = 1 + (x/self.b)**(-self.a)
-        res2 = res1 **(-self.p)
-        return 1-res2
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        res1 = self.b*(q**(-1/self.p)-1)
-        res2 = res1 **(-1/self.a)
-        return res2
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        q=1-q
-        res1 = self.b*(q**(-1/self.p)-1)
-        res2 = res1 **(-1/self.a)
-        return res2
-
-    def c_x(self, t):
-        return "evaluate via pdf"
-
-    def m_x(self, t):
-        return None
-
-    def k_x(self, t):
-        return None
-
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
 
 
 class ctx_exponential(ctx_rv_cont):
@@ -321,8 +196,8 @@ class ctx_exponential(ctx_rv_cont):
         self.set_rangeleft(0)
         self.set_rangeright(ctx.inf)
 
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
+        self.set_supportleft(ctx.lowestvalue())
+        self.set_supportright(ctx.maxvalue())
 
 
     def pdf(self, x):
@@ -350,370 +225,35 @@ class ctx_exponential(ctx_rv_cont):
         q = ctx.t(q)
         return -ctx.log(q) / self.lambda1
 
-    def c_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return self.lambda1 / (self.lambda1 - t*1j)
-
-    def m_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return self.lambda1 / (self.lambda1 - t)
-
-    def k_x(self, t):
-        ctx = self.ctx
-        t = ctx.t(t)
-        return ctx.log(self.m_x(t))
-
-    def saddleppoint(self, x):
-        return "todo"
-
-    def moments(self, t):
-        return "todo"
-
-    def cumulants(self, k):  # return the first k cumulants
-        return "from moments"
-
-
-class ctx_fisk(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        res1 = (self.b/self.a)*(x/self.a)**(self.b-1)
-        res2 = (1+(x/self.a)**self.b)**2
-        res3 = res1/res2
-        return res3
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        xb = x**self.b
-        ab = self.a**self.b
-        res3 = xb/(ab+xb)
-        return res3
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        xb = x**self.b
-        ab = self.a**self.b
-        res3 = xb/(ab+xb)
-        return 1-res3
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        res1 = self.a*(q/(1-q))
-        res2 = res1**(1/self.b)
-        return res2
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        q=1-q
-        res1 = self.a*(q/(1-q))
-        res2 = res1**(1/self.b)
-        return res2
+    def mode(self):
+        return self.ctx.t(0)
 
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "todo"
+        return self.lambda1 / (self.lambda1 - t*ctx.j)
 
     def m_x(self, t):
-        return None
+        ctx = self.ctx
+        t = ctx.t(t)
+        if (t>=self.lambda1): return ctx.nan
+        else: return self.lambda1 / (self.lambda1 - t)
 
     def k_x(self, t):
-        return None
-
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "todo"
-
-    def cumulants(self, k):
-        return "todo"
-
-
-class ctx_frechet(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-    def pdf(self, x):
         ctx = self.ctx
-        x = ctx.t(x)
-        res1 = self.b * self.a**self.b * x**(-(self.b+1))
-        res2 = ctx.exp(-(self.a/x)**self.b)
-        res3 = res1*res2
-        return res3
+        t = ctx.t(t)
+        if (t>=self.lambda1): return ctx.nan
+        else: return ctx.log(self.m_x(t))
 
-    def cdf(self, x):
+
+    def moments(self, k):
         ctx = self.ctx
-        x = ctx.t(x)
-        res2 = ctx.exp(-(self.a/x)**self.b)
-        return res2
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        res2 = ctx.exp(-(self.a/x)**self.b)
-        return 1-res2
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        res2 = (-ctx.ln(q))**(-1/self.a)
-        return res2
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        q=1-q
-        res2 = (-ctx.ln(q))**(-1/self.a)
-        return res2
-
-    def c_x(self, t):
-        return "Todo"
-
-    def m_x(self, t):
-        return None
-
-    def k_x(self, t):
-        return None
-
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):  # return the first k cumulants
-        return "Todo"
-
-
-
-
-class ctx_gev(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-    def pdf(self, x):
-        return "Todo"
-
-    def cdf(self, x):
-        return "Todo"
-
-    def sf(self, x):
-        return "Todo"
-
-    def qtf(self, prob):
-        return "Todo"
-
-    def isf(self, prob):
-        return "Todo"
-
-    def c_x(self, t):
-        return "Todo"
-
-    def m_x(self, t):
-        return "Todo"
-
-    def k_x(self, t):
-        return "Todo"
-
-    def saddleppoint(self, x):
-        return "Todo"
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):  # return the first k cumulants
-        return "Todo"
-
-
-
-
-
-
-
-class ctx_genpareto(ctx_rv_cont):
-
-    def __init__(self, ctx, m, s, c):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
-
-        self.m = ctx.t(m)
-        self.s = ctx.t(s)
-        self.c = ctx.t(c)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        z = (x-self.m)/self.s
-        if self.c== 0: return ctx.exp(-z)
-        res1 = (1+self.c*z)**(-(self.c+1)/self.c)
-        return res1
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        z = (x-self.m)/self.s
-        if self.c== 0: return 1-ctx.exp(-z)
-        res1 = 1-(1+self.c*z)**(-1/self.c)
-        return res1
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        z = (x-self.m)/self.s
-        if self.c== 0: return ctx.exp(-z)
-        res1 = (1+self.c*z)**(-1/self.c)
-        return res1
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        if self.c== 0: return self.m - self.s*ctx.log(1-q)
-        res1 = self.m + self.s * ((1-q)**(-self.c)-1)/self.c
-        return res1
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        if self.c== 0: return self.m - self.s*ctx.log(q)
-        res1 = self.m + self.s * (q**(-self.c)-1)/self.c
-        return res1
-
-
-    def c_x(self, t):
-        return "evaluate via pdf"
-
-    def m_x(self, t):
-        return None
-
-    def k_x(self, t):
-        return None
-
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
-
-
-
-
-
-class ctx_gompertz(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b, l):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-        self.l = ctx.t(l)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return (self.a * ctx.exp(self.b*x) + self.l) * \
-            ctx.exp(-self.l*x-(self.a/self.b)*(ctx.expm1(self.b*x)))
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return -ctx.expm1(-self.l*x-(self.a/self.b) *  \
-                               (ctx.expm1(self.b*x)))
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return ctx.exp(-self.l*x-(self.a/self.b) *   \
-                            (ctx.expm1(self.b*x)))
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        if self.l == 0:
-            return (1/self.b) * ctx.log1p(-(self.b/self.a) *   \
-                                               ctx.log1p(-q))
-        else:
-            res1 = self.a/(self.b*self.l) - ctx.log1p(-q)/self.l
-            res2 = (self.a/self.l) * ctx.exp(self.a/self.l) * \
-            ctx.pow1p(-q, -self.b/self.l)
-            return  res1 - (1/self.b) * ctx.lambertw(res2)
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        if self.l == 0:
-            return  (1/self.b) * ctx.log1p(-(self.b/self.a) *  \
-                                                ctx.ln(q))
-        else:
-            res1 = self.a/(self.b*self.l) - ctx.ln(q)/self.l
-            res2 = (self.a/self.l) * ctx.exp(self.a/self.l) *  \
-            ctx.pow(q, - self.b/self.l)
-            return  res1 - (1/self.b) * ctx.lambertw(res2)
-
-
-    def c_x(self, t):
-        return "evaluate via pdf"
-
-    def m_x(self, t):
-        return None
-
-    def k_x(self, t):
-        return None
-
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
+        k = int(k)
+        raw = [0] * (k+1)
+        raw[0] = ctx.t(1)
+        for n in range(1, k+1):
+            raw[n] = ctx.factorial(n) / (self.lambda1**n)
+        return raw
 
 
 
@@ -723,11 +263,11 @@ class ctx_gumbel(ctx_rv_cont):
     def __init__(self, ctx, a, b):
         self.set_ctx(ctx)
 
-        self.set_rangeleft(0)
+        self.set_rangeleft(-ctx.inf)
         self.set_rangeright(ctx.inf)
 
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
+        self.set_supportleft(ctx.lowestvalue())
+        self.set_supportright(ctx.maxvalue())
 
         self.a = ctx.t(a)
         self.b = ctx.t(b)
@@ -760,28 +300,43 @@ class ctx_gumbel(ctx_rv_cont):
         q = ctx.t(q)
         return self.a - ctx.log(-ctx.log1p(-q)) * self.b
 
+    def mode(self):
+        return self.a
+
     def c_x(self, t):
-        return "evaluate via pdf"
+        ctx = self.ctx
+        t = ctx.t(t)
+        res = ctx.gamma(1 - ctx.j*self.b*t) * ctx.exp(ctx.j*self.a * t)
+        return res
 
     def m_x(self, t):
-        return None
+        ctx = self.ctx
+        t = ctx.t(t)
+        res = ctx.gamma(1 - self.b*t) * ctx.exp(self.a * t)
+        return res
 
     def k_x(self, t):
-        return None
+        ctx = self.ctx
+        t = ctx.t(t)
+        res = self.a * t + ctx.log(ctx.gamma(1 - self.b*t))
+        if ctx.imag(res) != ctx.t(0): return ctx.nan
+        else: return res
 
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
 
     def cumulants(self, k):
-        return None
+        ctx = self.ctx
+        kappa = [ctx.t(0)] * (k+1)
+        kappa[0] = ctx.t(0)
+        kappa[1] = self.a + ctx.egamma * self.b
+        for n in range(2, k+1):
+            kappa[n] = ctx.factorial(n-1) * ctx.zeta(n)
+        return kappa
+
 
 
 class ctx_hyperexponential(ctx_rv_cont):
 
-    def __init__(self, ctx, k, w, l):
+    def __init__(self, ctx, w, l):
         self.set_ctx(ctx)
 
         self.set_rangeleft(0)
@@ -790,14 +345,13 @@ class ctx_hyperexponential(ctx_rv_cont):
         self.set_supportleft(0)
         self.set_supportright(ctx.inf)
 
-        k = int(k)
+        self.k = len(w)
         for i in range(k):
             w[i] = ctx.t(w[i])
             l[i] = ctx.t(l[i])
 
         self.w = w
         self.l = l
-        self.k = int(k)
 
     def pdf(self, x):
         ctx = self.ctx
@@ -842,6 +396,8 @@ class ctx_hyperexponential(ctx_rv_cont):
 
 
     def qtf(self, q):
+        from xlcalcnet import qreal
+        x0 = qreal.dist
         ctx = self.ctx
         q = ctx.t(q)
         wl = 0
@@ -865,22 +421,30 @@ class ctx_hyperexponential(ctx_rv_cont):
 
 
     def c_x(self, t):
-        return "evaluate via pdf"
+        ctx = self.ctx
+        t = ctx.t(t)
+        res = ctx.exp(self.a * ctx.j * t - self.b * ctx.abs(t))
+
 
     def m_x(self, t):
-        return None
+        ctx = self.ctx
+        return ctx.nan
 
     def k_x(self, t):
-        return None
+        ctx = self.ctx
+        return ctx.nan
 
-    def saddleppoint(self, x):
-        return None
 
-    def moments(self, t):
-        return "Todo"
+    def moments(self, k):
+        ctx = self.ctx
+        k = int(k)
+        return [ctx.nan] * (k+1)
 
     def cumulants(self, k):
-        return None
+        ctx = self.ctx
+        k = int(k)
+        return [ctx.nan] * (k+1)
+
 
 
 class ctx_kumaraswamy(ctx_rv_cont):
@@ -899,6 +463,13 @@ class ctx_kumaraswamy(ctx_rv_cont):
 
     def pdf(self, x):
         ctx = self.ctx
+        x = ctx.t(x)
+        r = ctx.powm1(x, self.a)
+        t = ctx.power(-r, self.b-1)
+        s = ctx.power(x, self.a-1)
+        return self.a*self.b*s*t
+
+    def ctxpdf(self, x, ctx):
         x = ctx.t(x)
         r = ctx.powm1(x, self.a)
         t = ctx.power(-r, self.b-1)
@@ -929,23 +500,52 @@ class ctx_kumaraswamy(ctx_rv_cont):
         t = ctx.powm1(q, 1/self.b)
         return ctx.power(-t, 1/self.a)
 
+    def mode(self):
+        ctx = self.ctx
+        a = self.a
+        b = self.b
+        if ((a>=1 and b>=1) and not (a==1 and b==1)):
+            res = ctx.pow((a-1)/(a*b-1), 1/a)
+            return res
+        else:
+            return ctx.nan
+
     def c_x(self, t):
-        return "evaluate via pdf"
+        if self.ctx.name == "apm":
+            from xlcalcnet import mpm
+            ctx = mpm
+        else:
+            ctx = self.ctx
+        def f(x):
+            fx = self.ctxpdf(x, ctx) * ctx.exp(ctx.j*t*x)
+            #print('x:', x, 'f(x)',  fx)
+            return fx
+        res1 = ctx.quad(lambda x: f(x), [0, 1])
+        #print('res1:', res1)
+        if self.ctx.name == "apm":
+            realres = ctx.real(res1)
+            #print("realres:", realres)
+            imagres = ctx.imag(res1)
+            #print("imagres:", imagres)
+            areal = self.ctx.t(str(realres))
+            aimag = self.ctx.t(str(imagres))
+            ares = areal + aimag * self.ctx.j
+            #print("ares: ", ares)
+            return ares
+        else:
+            return res1
 
-    def m_x(self, t):
-        return None
+    def moments(self, k):
+        ctx = self.ctx
+        k = int(k)
+        raw = [0] * (k+1)
+        raw[0] = ctx.t(1)
+        for i in range(1, k+1):
+            n = ctx.t(i)
+            raw[i] = self.b * ctx.beta(1 + n/self.a, self.b)
+        return raw
 
-    def k_x(self, t):
-        return None
 
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
 
 
 class ctx_laplace(ctx_rv_cont):
@@ -1007,23 +607,31 @@ class ctx_laplace(ctx_rv_cont):
         else:
             return self.a + self.b * ctx.log((2 - 2 * q))
 
+    def mode(self):
+        return self.a
+
     def c_x(self, t):
-        return "evaluate via pdf"
+        ctx = self.ctx
+        res = ctx.exp(self.a * t * ctx.j) / (1 + b*b*t*t)
+        return res
 
     def m_x(self, t):
-        return None
+        ctx = self.ctx
+        if ctx.abs(t) >= 1/self.b: return self.nan
+        res = ctx.exp(self.a * t) / (1 - b*b*t*t)
+        return res
 
-    def k_x(self, t):
-        return None
-
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
 
     def cumulants(self, k):
-        return None
+        ctx = self.ctx
+        nu = ctx.t(self.nu)
+        k = int(k)
+        kappa = [0] * (k+1)
+        kappa[1] = self.a
+        for r in range(2, k+1, 2):
+            kappa[i] = ctx.pow(self.b, r) * 2 *ctx.factorial(r-1)
+        return raw
+
 
 
 class ctx_logistic(ctx_rv_cont):
@@ -1066,84 +674,34 @@ class ctx_logistic(ctx_rv_cont):
         q = ctx.t(q)
         return self.a - self.b * ctx.log(q / (1-q))
 
-    def c_x(self, t):
-        return "evaluate via pdf"
-
-    def m_x(self, t):
-        return None
-
-    def k_x(self, t):
-        return None
-
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
-
-
-class ctx_lomax(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        res1 = (self.a/self.b)
-        res2 = (1+(x/self.b))**(-(self.a+1))
-        res3 = res1*res2
-        return res3
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return 1-(1+(x/self.b))**(-self.a)
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        return (1+(x/self.b))**(-self.a)
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return self.b * ( (1-q)**(-1/self.a) -1 )
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        return self.b * ( (q)**(-1/self.a) -1 )
+    def mode(self):
+        return self.a
 
     def c_x(self, t):
-        return "evaluate via pdf"
+        ctx = self.ctx
+        res = ctx.exp(ctx.j * t * a) * (ctx.pi * b * t) / ctx.sinh(ctx.pi * b * t)
+        return res
 
     def m_x(self, t):
-        return None
+        ctx = self.ctx
+        if ctx.abs(t) >= b * t: return ctx.nan
+        res = ctx.exp(a*t) * ctx.beta(1 - b*t, 1 + b*t)
+        return res
 
-    def k_x(self, t):
-        return None
 
-    def saddleppoint(self, x):
-        return None
+    def moments(self, k):
+        raw = self.momentscentral(k)
+        # add transformation to raw moments later
 
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
+    def momentscentral(self, k):
+        ctx = self.ctx
+        nu = ctx.t(self.nu)
+        k = int(k)
+        mu = [0] * (k+1)
+        mu[0] = ctx.t(1)
+        for n in range(2, k+1, 2):
+            mu[n] = (self.b * ctx.pi)**n * (2**n -2) * ctx.abs(ctx.bernoulli(n))
+        return mu
 
 
 class ctx_pareto(ctx_rv_cont):
@@ -1190,22 +748,32 @@ class ctx_pareto(ctx_rv_cont):
         return self.k / (q ** (1 / self.a))
 
     def c_x(self, t):
-        return "evaluate via pdf"
+        ctx = self.ctx
+        t = ctx.t(t)
+        ikt = ctx.j * self.k * t
+        res = a * ctx.pow(-ikt, a) * ctx.gamma_upper(-a, -ikt)
+        return res
 
     def m_x(self, t):
-        return None
+        ctx = self.ctx
+        return ctx.nan
 
     def k_x(self, t):
-        return None
+        ctx = self.ctx
+        return ctx.nan
 
-    def saddleppoint(self, x):
-        return None
 
-    def moments(self, t):
-        return "Todo"
+    def moments(self, k):
+        ctx = self.ctx
+        raw = [ctx.t(0)] * (k+1)
+        raw[0] = ctx.t(1)
+        for r in range(1, k+1):
+            if a > r:
+                raw[r] = ctx.nan
+            else: raw[r] = self.a * k**r / (a - r)
+        return raw
 
-    def cumulants(self, k):
-        return None
+
 
 
 class ctx_rayleigh(ctx_rv_cont):
@@ -1247,170 +815,37 @@ class ctx_rayleigh(ctx_rv_cont):
         q = ctx.t(q)
         return self.b * ctx.sqrt(-2 * ctx.log(q))
 
-    def c_x(self, t):
-        return "evaluate via pdf"
-
-    def m_x(self, t):
-        return None
-
-    def k_x(self, t):
-        return None
-
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
+    def mode(self):
+        return self.b
 
 
-
-class ctx_shifted_gompertz(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-
-
-    def pdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        res1 = self.b *ctx.exp(-(self.b*x+self.a*ctx.exp(-self.b*x)))
-        res2 = (1+self.a*(1-ctx.exp(-self.b*x)))
-        return res1 * res2
-
-    def cdf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        res1 = (1-ctx.exp(-self.b*x))
-        res2 = ctx.exp(self.a*ctx.exp(-self.b*x))
-        return res1 * res2
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        res1 = (1-ctx.exp(-self.b*x))
-        res2 = ctx.exp(self.a*ctx.exp(-self.b*x))
-        return 1 - res1 * res2
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        res1 = ctx.lambertw(self.a*ctx.exp(self.a)*q) / self.a
-        res2 = (1/self.b) * ctx.log(1-res1)
-        return -res2
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        q = 1 - q
-        res1 = ctx.lambertw(self.a*ctx.exp(self.a)*q) / self.a
-        res2 = (1/self.b) * ctx.log(1-res1)
-        return -res2
 
     def c_x(self, t):
-        return "evaluate via pdf"
+        ctx = self.ctx
+        t = ctx.t(t)
+        b = self.b
+        res = b*t*exp(b*b*t*t/2) * ctx.sqrt(ctx.pi/2) \
+            * (ctx.erfi(b*t/ctx.sqrt(2)) - ctx.j)
+        return 1 + res
+
 
     def m_x(self, t):
-        return None
-
-    def k_x(self, t):
-        return None
-
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
-
-
-
-
-
-
-
-class ctx_singh_maddala(ctx_rv_cont):
-
-    def __init__(self, ctx, a, b, d):
-        self.set_ctx(ctx)
-
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
-
-        self.a = ctx.t(a)
-        self.b = ctx.t(b)
-        self.d = ctx.t(d)
-
-    def pdf(self, x):
         ctx = self.ctx
-        x = ctx.t(x)
-        res1 = self.a*self.d*x**(self.a-1)
-        res2 = 1+(x/self.b)**self.a
-        res3 = self.b**self.a * res2**(1+self.d)
-        res4 = res1/res3
-        return res4
+        t = ctx.t(t)
+        b = self.b
+        res = b*t*exp(b*b*t*t/2) * ctx.sqrt(ctx.pi/2) \
+            * (ctx.erf(b*t/ctx.sqrt(2)) +1)
+        return 1 + res
 
-    def cdf(self, x):
+
+
+    def moments(self, k):
         ctx = self.ctx
-        x = ctx.t(x)
-        res2 = (1+(x/self.b)**self.a)**(-self.d)
-        return 1-res2
-
-    def sf(self, x):
-        ctx = self.ctx
-        x = ctx.t(x)
-        res2 = (1+(x/self.b)**self.a)**(-self.d)
-        return res2
-
-    def qtf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        res1 = (1-q)**(-1/self.d) - 1
-        res2 = self.b * res1**(1/self.a)
-        return res2
-
-    def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        q = 1 - q
-        res1 = (1-q)**(-1/self.d) - 1
-        res2 = self.b * res1**(1/self.a)
-        return res2
-
-    def c_x(self, t):
-        return "evaluate via pdf"
-
-    def m_x(self, t):
-        return None
-
-    def k_x(self, t):
-        return None
-
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
-
+        raw = [ctx.t(0)] * (k+1)
+        raw[0] = ctx.t(1)
+        for r in range(1, k+1):
+            raw[r] = (self.b)**r * 2**(0.5*r) * ctx.gamma(1 + r/2)
+        return raw
 
 
 
@@ -1486,24 +921,37 @@ class ctx_triangular(ctx_rv_cont):
         if y>(self.c-self.a)/(self.b-self.a):
             return self.b-ctx.sqrt((self.b-self.a)*(self.b-self.c)*(1-y))
 
+    def mode(self):
+        return self.ctx.t(self.c)
+
+
+
     def c_x(self, t):
-        return "evaluate via pdf"
+        ctx = self.ctx
+        a = self.a
+        b = self.b
+        c = self.c
+        exp = ctx.exp
+        t = ctx.t(t)
+        if (t==ctx.t(0)): return ctx.t(1)
+        it = t * ctx.j
 
-    def m_x(self, t):
-        return None
+        res1 = (b - c) * exp(it*a) - (b - a) * exp(it*c) + (c - a) * exp(it*b)
+        res2 = t*t * (b - c) * (b - a) * (c - a)
+        res3 = -2 * res1 / res2
+        return res
 
-    def k_x(self, t):
-        return None
 
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
-
+    def moments(self, k):
+        ctx = self.ctx
+        raw = [ctx.t(0)] * (k+1)
+        raw[0] = ctx.t(1)
+        for n in range(1, k+1):
+            res1 = ((self.b**(n+2) - self.c**(n+2))) / (self.b - self.c)
+            res2 = ((self.c**(n+2) - self.a**(n+2))) / (self.c - self.a)
+            res3 = 2 / ((n+1) * (n+2) * (self.b - self.a))
+            raw[r] = res3 * (res1 -res2)
+        return raw
 
 
 
@@ -1577,23 +1025,33 @@ class ctx_uniform(ctx_rv_cont):
             icdf2 = -(1 - q) * (self.b - self.a) + self.b
         return icdf2
 
+    def mode(self):
+        return self.ctx.nan
+
     def c_x(self, t):
-        return "evaluate via pdf"
+        ctx = self.ctx
+        t = ctx.t(t)
+        if (t==ctx.t(0)): return ctx.t(1)
+        it = t * ctx.j
+        res = (ctx.exp(it*self.b - it*self.a)) / (it*(self.b - self.a))
+        return res
 
     def m_x(self, t):
-        return None
+        ctx = self.ctx
+        t = ctx.t(t)
+        if (t==ctx.t(0)): return ctx.t(1)
+        res = (ctx.exp(t*self.b - t*self.a)) / (t*(self.b - self.a))
+        return res
 
-    def k_x(self, t):
-        return None
+    def moments(self, k):
+        ctx = self.ctx
+        raw = [ctx.t(0)] * (k+1)
+        raw[0] = ctx.t(1)
+        for n in range(1, k+1):
+            raw[r] = (self.b**(n+1) - self.a**(n+1)) / ((n+1)*(self.b-self.a))
+        return raw
 
-    def saddleppoint(self, x):
-        return None
 
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
 
 
 class ctx_weibull(ctx_rv_cont):
@@ -1637,25 +1095,26 @@ class ctx_weibull(ctx_rv_cont):
         q = ctx.t(q)
         return self.b * ctx.power(-ctx.log(q), 1 / self.a)
 
+
     def c_x(self, t):
-        return "evaluate via pdf"
-
-    def m_x(self, t):
-        return None
-
-    def k_x(self, t):
-        return None
-
-    def saddleppoint(self, x):
-        return None
-
-    def moments(self, t):
-        return "Todo"
-
-    def cumulants(self, k):
-        return None
+        # note: the power series in wikipedia converges absolutely only for a = k > 1
+        def f(x):
+            fx = self.pdf(x) * self.ctx.exp(ctx.j*t*x)
+            #print('x:', x, 'f(x)',  fx)
+            return fx
+        res1 = mpm.quad(lambda x: f(x), [0, ctx.inf])
+        print('res1:', res1)
+        return res1
 
 
+
+    def moments(self, k):
+        ctx = self.ctx
+        raw = [ctx.t(0)] * (k+1)
+        raw[0] = ctx.t(1)
+        for n in range(1, k+1):
+            raw[r] = (self.b)**r * ctx.gamma(1 + r/a)
+        return raw
 
 
 

@@ -7196,6 +7196,16 @@ namespace FixedPrecNet
                 Quadruple res = t(0);
                 Quadruple pdf = t(0);
                 Quadruple sf = t(0);
+                Quadruple mu1 = nan;
+                Quadruple mu2 = nan;
+                Quadruple mu3 = nan;
+                Quadruple mu4 = nan;
+                Quadruple variance = nan;
+                Quadruple stdev = nan;
+                Quadruple skewness = nan;
+                Quadruple kurtosis = nan;
+                Quadruple kurtosis_excess = nan;
+
                 if ((target == 1) || (target == 4))
                 {
                     res = a * b * pow(xqp, a - 1);
@@ -7207,6 +7217,29 @@ namespace FixedPrecNet
                     sf = pow(-powm1(xqp, a), b);
                 }
 
+
+                if ((target == 8) || (target == 11) || (target == 12) || (target == 13) || (target == 14) || (target == 15))
+                {
+                    mu1 = b * beta(1 + 1 / a, b);
+                }
+                if ((target == 11) || (target == 12) || (target == 13) || (target == 14) || (target == 15))
+                {
+                    mu2 = b * beta(1 + 2 / a, b);
+                    variance = mu2 - mu1 * mu1;
+                    stdev = sqrt(variance);
+                }
+                if ((target == 13) || (target == 14) || (target == 15))
+                {
+                    mu3 = b * beta(1 + 3 / a, b);
+                    skewness = (mu3 - 3 * mu1 * mu2 + 2 * mu1 * mu1 * mu1) / (stdev * stdev * stdev);
+                }
+                if ((target == 14) || (target == 15))
+                {
+                    mu4 = b * beta(1 + 4 / a, b);
+                    kurtosis = (mu4 - 4 * mu1 * mu3 + 6 * mu1 * mu1 * mu2 - 3 * mu1 * mu1 * mu1 * mu1) / (variance * variance);
+                    kurtosis_excess = kurtosis - 3;
+                }
+
                 switch (target)
                 {
                     case 1: { res = pdf; break; } // pdf
@@ -7216,18 +7249,23 @@ namespace FixedPrecNet
                     case 5: { res = -log(sf); break; } // CHF
                     case 6: { res = pow(-pow1pm1(-xqp, 1 / b), 1 / a); break; } // qtf, Pinv
                     case 7: { res = pow(-powm1(xqp, 1 / b), 1 / a); break; } // isf, Qinv
-                    case 8: { res = t(8); break; } // Mean
-                    case 9: { res = t(9); break; } // Median
-                    case 10: { res = t(10); break; } // Mode
-                    case 11: { res = t(11); break; } // Variance
-                    case 12: { res = t(12); break; } // Stdev
-                    case 13: { res = t(13); break; } // Skewness
-                    case 14: { res = t(14); break; } // Kurtosis
-                    case 15: { res = t(15); break; } // KurtosisExcess
-                    case 16: { res = t(16); break; } // support_left
-                    case 17: { res = t(17); break; } // support_right
-                    case 18: { res = t(18); break; } // range_left
-                    case 19: { res = t(19); break; } // range_right
+                    case 8: { res = mu1; break; } // Mean
+                    case 9: { res = pow(-powm1(t(0.5), 1 / b), 1 / a); ; break; } // Median
+                    case 10:
+                        {
+                            if ((a <= 1) || (b <= 1)) { res = nan; break; }
+                            res = pow((a - 1) / (a * b - 1), 1 / a);
+                            break;
+                        } // Mode
+                    case 11: { res = variance; break; } // Variance
+                    case 12: { res = stdev; break; } // Stdev
+                    case 13: { res = skewness; break; } // Skewness
+                    case 14: { res = kurtosis; break; } // Kurtosis
+                    case 15: { res = kurtosis_excess; break; } // KurtosisExcess
+                    case 16: { res = t(0); break; } // support_left
+                    case 17: { res = t(1); break; } // support_right
+                    case 18: { res = t(0); break; } // range_left
+                    case 19: { res = t(1); break; } // range_right
                     default: break;
                 }
                 return res;
