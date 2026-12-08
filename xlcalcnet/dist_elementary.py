@@ -337,32 +337,37 @@ class ctx_gumbel(ctx_rv_cont):
 class ctx_hyperexponential(ctx_rv_cont):
 
     def __init__(self, ctx, w, l):
+
         self.set_ctx(ctx)
 
         self.set_rangeleft(0)
         self.set_rangeright(ctx.inf)
 
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
+        self.set_supportleft(ctx.minposvalue())
+        self.set_supportright(ctx.maxvalue())
 
-        self.k = len(w)
-        for i in range(k):
-            w[i] = ctx.t(w[i])
-            l[i] = ctx.t(l[i])
+        self.wlen = len(w)
+        self.w = [ctx.t(0)] * (self.wlen+0)
+        self.l = [ctx.t(0)] * (self.wlen+0)
 
-        self.w = w
-        self.l = l
+        self.lmin = ctx.t(ctx.inf)
+        for i in range(self.wlen):
+            self.w[i] = ctx.t(w[i])
+            self.l[i] = ctx.t(l[i])
+            if self.l[i] < self.lmin: self.lmin = self.l[i]
+
+        wsum = 0
+        for i in range(self.wlen):
+            wsum  += self.w[i]
+        for i in range(self.wlen):
+            self.w[i] /= wsum
+
 
     def pdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        wsum = 0
-        for i in range(self.k):
-            wsum  += self.w[i]
-        for i in range(self.k):
-            self.w[i] /= wsum
-        res1 = 0
-        for i in range(self.k):
+        res1 = ctx.t(0)
+        for i in range(self.wlen):
             res1 += self.w[i] * self.l[i] * ctx.exp(-self.l[i]*x)
         return res1
 
@@ -370,13 +375,8 @@ class ctx_hyperexponential(ctx_rv_cont):
     def cdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        wsum = 0
-        for i in range(self.k):
-            wsum  += self.w[i]
-        for i in range(self.k):
-            self.w[i] /= wsum
         cdf_ = 0
-        for i in range(self.k):
+        for i in range(self.wlen):
             cdf_ += self.w[i] * ctx.expm1(-self.l[i]*x)
         cdf_ = -cdf_
         return cdf_
@@ -384,66 +384,103 @@ class ctx_hyperexponential(ctx_rv_cont):
     def sf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        wsum = 0
-        for i in range(self.k):
-            wsum  += self.w[i]
-        for i in range(self.k):
-            self.w[i] /= wsum
         sf_ = 0
-        for i in range(self.k):
+        for i in range(self.wlen):
             sf_  += self.w[i] * ctx.exp(-self.l[i]*x)
         return sf_
 
 
     def qtf(self, q):
         from xlcalcnet import qreal
-        x0 = qreal.dist
         ctx = self.ctx
         q = ctx.t(q)
-        wl = 0
-        for i in range(self.k):
-            wl += self.w[i] / self.l[i]
-        #print("wl:", wl, 1/wl)
-        qtf_ = -ctx.log1p(-q) * wl
-        #print("qtf:", qtf_)
-        return qtf_
+        if ctx.name == 'apm': qs = q.mid().str(radius=False)
+        else: qs = str(q)
+        q = qreal.t(q)
+        #print("qs:", qs)
+        wlist = qreal.VecParams(self.wlen)
+        llist = qreal.VecParams(self.wlen)
+        if ctx.name == 'apm':
+            for i in range(self.wlen):
+                wlist[i] = qreal.t(self.w[i].mid().str(radius=False))
+                llist[i] = qreal.t(self.l[i].mid().str(radius=False))
+        else:
+            for i in range(self.wlen):
+                wlist[i] = qreal.t(str(self.w[i]))
+                llist[i] = qreal.t(str(self.l[i]))
+
+        dist = qreal.dist_hyperexponential(wlist, llist)
+        res = dist.qtf(qs)
+        return self.ctx.t(str(res))
+
+
 
     def isf(self, q):
+        from xlcalcnet import qreal
         ctx = self.ctx
         q = ctx.t(q)
-        wl = 0
-        for i in range(self.k):
-            wl += self.w[i] / self.l[i]
-        #print("wl:", wl, 1/wl)
-        isf_ = -ctx.log(q) * wl
-        #print("isf:", isf_)
-        return isf_
+        if ctx.name == 'apm': qs = q.mid().str(radius=False)
+        else: qs = str(q)
+        q = qreal.t(q)
+        #print("qs:", qs)
+        wlist = qreal.VecParams(self.wlen)
+        llist = qreal.VecParams(self.wlen)
+        if ctx.name == 'apm':
+            for i in range(self.wlen):
+                wlist[i] = qreal.t(self.w[i].mid().str(radius=False))
+                llist[i] = qreal.t(self.l[i].mid().str(radius=False))
+        else:
+            for i in range(self.wlen):
+                wlist[i] = qreal.t(str(self.w[i]))
+                llist[i] = qreal.t(str(self.l[i]))
+
+        dist = qreal.dist_hyperexponential(wlist, llist)
+        res = dist.isf(qs)
+        return self.ctx.t(str(res))
+
+
+    def mode(self):
+        return self.ctx.t(0)
 
 
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        res = ctx.exp(self.a * ctx.j * t - self.b * ctx.abs(t))
+        s = ctx.t(0)
+        for j in range(self.wlen):
+            s += self.w[j] * self.l[j] / (self.l[j] - ctx.j * t)
+        return s
 
 
     def m_x(self, t):
         ctx = self.ctx
-        return ctx.nan
+        t = ctx.t(t)
+        if self.lmin <= t: return ctx.nan
+        s = ctx.t(0)
+        for j in range(self.wlen):
+            s += self.w[j] * self.l[j] / (self.l[j] - t)
+        return s
 
-    def k_x(self, t):
-        ctx = self.ctx
-        return ctx.nan
 
 
     def moments(self, k):
         ctx = self.ctx
         k = int(k)
-        return [ctx.nan] * (k+1)
+        raw = [ctx.t(0)] * (k+1)
+        raw[0] = ctx.t(1)
+        for r in range(1, k+1):
+            #print("r:", r)
+            s = ctx.t(0)
+            for j in range(self.wlen):
+                s += self.w[j] / (self.l[j]**r)
+                #print("s:", s)
+            #print("ctx.factorial(r):", ctx.factorial(r))
+            res = s * ctx.factorial(r)
+            #print("res:", res)
+            raw[r] = res
+        return raw
 
-    def cumulants(self, k):
-        ctx = self.ctx
-        k = int(k)
-        return [ctx.nan] * (k+1)
+
 
 
 
@@ -518,19 +555,15 @@ class ctx_kumaraswamy(ctx_rv_cont):
             ctx = self.ctx
         def f(x):
             fx = self.ctxpdf(x, ctx) * ctx.exp(ctx.j*t*x)
-            #print('x:', x, 'f(x)',  fx)
             return fx
         res1 = ctx.quad(lambda x: f(x), [0, 1])
         #print('res1:', res1)
         if self.ctx.name == "apm":
             realres = ctx.real(res1)
-            #print("realres:", realres)
             imagres = ctx.imag(res1)
-            #print("imagres:", imagres)
             areal = self.ctx.t(str(realres))
             aimag = self.ctx.t(str(imagres))
             ares = areal + aimag * self.ctx.j
-            #print("ares: ", ares)
             return ares
         else:
             return res1
@@ -553,10 +586,10 @@ class ctx_laplace(ctx_rv_cont):
     def __init__(self, ctx, a, b):
         self.set_ctx(ctx)
 
-        self.set_rangeleft(0)
+        self.set_rangeleft(-ctx.inf)
         self.set_rangeright(ctx.inf)
 
-        self.set_supportleft(0)
+        self.set_supportleft(-ctx.inf)
         self.set_supportright(ctx.inf)
 
         self.a = ctx.t(a)
@@ -612,25 +645,26 @@ class ctx_laplace(ctx_rv_cont):
 
     def c_x(self, t):
         ctx = self.ctx
-        res = ctx.exp(self.a * t * ctx.j) / (1 + b*b*t*t)
+        t = ctx.t(t)
+        res = ctx.exp(self.a * t * ctx.j) / (1 + self.b*self.b*t*t)
         return res
 
     def m_x(self, t):
         ctx = self.ctx
-        if ctx.abs(t) >= 1/self.b: return self.nan
-        res = ctx.exp(self.a * t) / (1 - b*b*t*t)
+        t = ctx.t(t)
+        if ctx.abs(t) >= 1/self.b: return ctx.nan
+        res = ctx.exp(self.a * t) / (1 - self.b*self.b*t*t)
         return res
 
 
     def cumulants(self, k):
         ctx = self.ctx
-        nu = ctx.t(self.nu)
         k = int(k)
         kappa = [0] * (k+1)
         kappa[1] = self.a
         for r in range(2, k+1, 2):
-            kappa[i] = ctx.pow(self.b, r) * 2 *ctx.factorial(r-1)
-        return raw
+            kappa[r] = ctx.pow(self.b, r) * 2 *ctx.factorial(r-1)
+        return kappa
 
 
 
@@ -639,11 +673,11 @@ class ctx_logistic(ctx_rv_cont):
     def __init__(self, ctx, a, b):
         self.set_ctx(ctx)
 
-        self.set_rangeleft(0)
+        self.set_rangeleft(-ctx.inf)
         self.set_rangeright(ctx.inf)
 
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
+        self.set_supportleft(ctx.lowestvalue())
+        self.set_supportright(ctx.maxvalue())
 
         self.a = ctx.t(a)
         self.b = ctx.t(b)
@@ -679,29 +713,42 @@ class ctx_logistic(ctx_rv_cont):
 
     def c_x(self, t):
         ctx = self.ctx
-        res = ctx.exp(ctx.j * t * a) * (ctx.pi * b * t) / ctx.sinh(ctx.pi * b * t)
+        t = ctx.t(t)
+        res = ctx.exp(ctx.j * t * self.a) * (ctx.pi * self.b * t) / ctx.sinh(ctx.pi * self.b * t)
         return res
 
     def m_x(self, t):
         ctx = self.ctx
-        if ctx.abs(t) >= b * t: return ctx.nan
-        res = ctx.exp(a*t) * ctx.beta(1 - b*t, 1 + b*t)
+        t = ctx.t(t)
+        if ctx.abs(t) >= 1 / self.b: return ctx.nan
+        res = ctx.exp(self.a*t) * ctx.beta(1 - self.b*t, 1 + self.b*t)
         return res
 
 
     def moments(self, k):
-        raw = self.momentscentral(k)
-        # add transformation to raw moments later
+        ctx = self.ctx
+        mu = self.momentscentral(k)
+        mean = self.a
+        raw = ctx.rawmoments_from_centralmoments_list(mu, mean)
+        return raw
 
     def momentscentral(self, k):
         ctx = self.ctx
-        nu = ctx.t(self.nu)
         k = int(k)
-        mu = [0] * (k+1)
+        mu = [ctx.t(0)] * (k+1)
         mu[0] = ctx.t(1)
         for n in range(2, k+1, 2):
             mu[n] = (self.b * ctx.pi)**n * (2**n -2) * ctx.abs(ctx.bernoulli(n))
         return mu
+
+    def cumulants(self, k):
+        ctx = self.ctx
+        mu = self.momentscentral(k)
+        mean = self.a
+        raw = ctx.cumulants_from_centralmoments_list(mu, mean)
+        return raw
+
+
 
 
 class ctx_pareto(ctx_rv_cont):
@@ -709,14 +756,14 @@ class ctx_pareto(ctx_rv_cont):
     def __init__(self, ctx, k, a):
         self.set_ctx(ctx)
 
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
-
         self.k = ctx.t(k)
         self.a = ctx.t(a)
+
+        self.set_rangeleft(ctx.t(0))
+        self.set_rangeright(ctx.maxvalue())
+
+        self.set_supportleft(self.k)
+        self.set_supportright(ctx.maxvalue())
 
     def pdf(self, x):
         ctx = self.ctx
@@ -747,12 +794,19 @@ class ctx_pareto(ctx_rv_cont):
         q = ctx.t(q)
         return self.k / (q ** (1 / self.a))
 
+
+    def mode(self):
+        return self.k
+
+
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
+        a = self.a
         ikt = ctx.j * self.k * t
         res = a * ctx.pow(-ikt, a) * ctx.gamma_upper(-a, -ikt)
         return res
+
 
     def m_x(self, t):
         ctx = self.ctx
@@ -768,9 +822,9 @@ class ctx_pareto(ctx_rv_cont):
         raw = [ctx.t(0)] * (k+1)
         raw[0] = ctx.t(1)
         for r in range(1, k+1):
-            if a > r:
+            if self.a <= r:
                 raw[r] = ctx.nan
-            else: raw[r] = self.a * k**r / (a - r)
+            else: raw[r] = self.a * k**r / (self.a - r)
         return raw
 
 
@@ -781,11 +835,11 @@ class ctx_rayleigh(ctx_rv_cont):
     def __init__(self, ctx, b):
         self.set_ctx(ctx)
 
-        self.set_rangeleft(0)
+        self.set_rangeleft(ctx.t(0))
         self.set_rangeright(ctx.inf)
 
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
+        self.set_supportleft(ctx.t(0))
+        self.set_supportright(ctx.maxvalue())
 
         self.b = ctx.t(b)
 
@@ -824,18 +878,20 @@ class ctx_rayleigh(ctx_rv_cont):
         ctx = self.ctx
         t = ctx.t(t)
         b = self.b
-        res = b*t*exp(b*b*t*t/2) * ctx.sqrt(ctx.pi/2) \
+        res = 1 - b * t * ctx.exp(-b*b * t*t/2) * ctx.sqrt(ctx.pi/2) \
             * (ctx.erfi(b*t/ctx.sqrt(2)) - ctx.j)
-        return 1 + res
+        return res
+
+
 
 
     def m_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
         b = self.b
-        res = b*t*exp(b*b*t*t/2) * ctx.sqrt(ctx.pi/2) \
+        res = 1 + b*t*ctx.exp(b*b*t*t/2) * ctx.sqrt(ctx.pi/2) \
             * (ctx.erf(b*t/ctx.sqrt(2)) +1)
-        return 1 + res
+        return res
 
 
 
@@ -844,7 +900,7 @@ class ctx_rayleigh(ctx_rv_cont):
         raw = [ctx.t(0)] * (k+1)
         raw[0] = ctx.t(1)
         for r in range(1, k+1):
-            raw[r] = (self.b)**r * 2**(0.5*r) * ctx.gamma(1 + r/2)
+            raw[r] = (self.b)**r * 2**(ctx.t(r)/2) * ctx.gamma(1 + r/2)
         return raw
 
 
@@ -853,18 +909,18 @@ class ctx_rayleigh(ctx_rv_cont):
 
 class ctx_triangular(ctx_rv_cont):
 
-    def __init__(self, ctx, a, b, c):
+    def __init__(self, ctx, a, c, b):
         self.set_ctx(ctx)
-
-        self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
 
         self.a = ctx.t(a)
         self.b = ctx.t(b)
         self.c = ctx.t(c)
+
+        self.set_rangeleft(ctx.lowestvalue())
+        self.set_rangeright(ctx.maxvalue())
+
+        self.set_supportleft(self.a)
+        self.set_supportright(self.b)
 
 
     def pdf(self, x):
@@ -939,7 +995,7 @@ class ctx_triangular(ctx_rv_cont):
         res1 = (b - c) * exp(it*a) - (b - a) * exp(it*c) + (c - a) * exp(it*b)
         res2 = t*t * (b - c) * (b - a) * (c - a)
         res3 = -2 * res1 / res2
-        return res
+        return res3
 
 
     def moments(self, k):
@@ -950,7 +1006,7 @@ class ctx_triangular(ctx_rv_cont):
             res1 = ((self.b**(n+2) - self.c**(n+2))) / (self.b - self.c)
             res2 = ((self.c**(n+2) - self.a**(n+2))) / (self.c - self.a)
             res3 = 2 / ((n+1) * (n+2) * (self.b - self.a))
-            raw[r] = res3 * (res1 -res2)
+            raw[n] = res3 * (res1 -res2)
         return raw
 
 
@@ -960,14 +1016,14 @@ class ctx_uniform(ctx_rv_cont):
     def __init__(self, ctx, a, b):
         self.set_ctx(ctx)
 
-        self.set_rangeleft(-ctx.inf)
-        self.set_rangeright(ctx.inf)
-
-        self.set_supportleft(a)
-        self.set_supportright(b)
-
         self.a = ctx.t(a)
         self.b = ctx.t(b)
+
+        self.set_rangeleft(ctx.lowestvalue())
+        self.set_rangeright(ctx.maxvalue())
+
+        self.set_supportleft(self.a)
+        self.set_supportright(self.b)
 
     def pdf(self, x):
         ctx = self.ctx
@@ -1022,25 +1078,25 @@ class ctx_uniform(ctx_rv_cont):
             else:
                 icdf2 = self.a
         else:
-            icdf2 = -(1 - q) * (self.b - self.a) + self.b
+            icdf2 = (1 - q) * (self.b - self.a) + self.a
         return icdf2
 
     def mode(self):
-        return self.ctx.nan
+        return self.a
 
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
         if (t==ctx.t(0)): return ctx.t(1)
         it = t * ctx.j
-        res = (ctx.exp(it*self.b - it*self.a)) / (it*(self.b - self.a))
+        res = (ctx.exp(it*self.b) - ctx.exp(it*self.a)) / (it*(self.b - self.a))
         return res
 
     def m_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
         if (t==ctx.t(0)): return ctx.t(1)
-        res = (ctx.exp(t*self.b - t*self.a)) / (t*(self.b - self.a))
+        res = (ctx.exp(t*self.b) - ctx.exp(t*self.a)) / (t*(self.b - self.a))
         return res
 
     def moments(self, k):
@@ -1048,7 +1104,7 @@ class ctx_uniform(ctx_rv_cont):
         raw = [ctx.t(0)] * (k+1)
         raw[0] = ctx.t(1)
         for n in range(1, k+1):
-            raw[r] = (self.b**(n+1) - self.a**(n+1)) / ((n+1)*(self.b-self.a))
+            raw[n] = (self.b**(n+1) - self.a**(n+1)) / ((n+1)*(self.b-self.a))
         return raw
 
 
@@ -1059,11 +1115,11 @@ class ctx_weibull(ctx_rv_cont):
     def __init__(self, ctx, a, b):
         self.set_ctx(ctx)
 
-        self.set_rangeleft(-ctx.inf)
-        self.set_rangeright(ctx.inf)
+        self.set_rangeleft(ctx.t(0))
+        self.set_rangeright(ctx.maxvalue())
 
-        self.set_supportleft(a)
-        self.set_supportright(b)
+        self.set_supportleft(ctx.minposvalue())
+        self.set_supportright(ctx.maxvalue())
 
         self.a = ctx.t(a)
         self.b = ctx.t(b)
@@ -1095,25 +1151,44 @@ class ctx_weibull(ctx_rv_cont):
         q = ctx.t(q)
         return self.b * ctx.power(-ctx.log(q), 1 / self.a)
 
+    def mode(self):
+        ctx = self.ctx
+        return self.b * pow(((self.a-1) / self.a), 1/self.a)
 
     def c_x(self, t):
+        ctx = self.ctx
+        t = ctx.t(t)
         # note: the power series in wikipedia converges absolutely only for a = k > 1
         def f(x):
             fx = self.pdf(x) * self.ctx.exp(ctx.j*t*x)
             #print('x:', x, 'f(x)',  fx)
             return fx
-        res1 = mpm.quad(lambda x: f(x), [0, ctx.inf])
-        print('res1:', res1)
+        res1 = ctx.quad(lambda x: f(x), [0, ctx.inf])
+        #print('res1:', res1)
         return res1
 
+
+    def m_x(self, t):
+        ctx = self.ctx
+        t = ctx.t(t)
+        # note: the power series in wikipedia converges absolutely only for a = k > 1
+        def f(x):
+            p = self.pdf(x)
+            if (p < 100 * ctx.minposvalue()) or (t*x > 1000): fx = ctx.t(0)
+            else: fx = p * self.ctx.exp(t*x)
+            #print('x:', x, 'f(x)',  fx)
+            return fx
+        res1 = ctx.quad(lambda x: f(x), [0, ctx.inf])
+        #print('res1:', res1)
+        return res1
 
 
     def moments(self, k):
         ctx = self.ctx
         raw = [ctx.t(0)] * (k+1)
         raw[0] = ctx.t(1)
-        for n in range(1, k+1):
-            raw[r] = (self.b)**r * ctx.gamma(1 + r/a)
+        for r in range(1, k+1):
+            raw[r] = (self.b)**r * ctx.gamma(1 + r/self.a)
         return raw
 
 

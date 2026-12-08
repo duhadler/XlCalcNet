@@ -166,6 +166,12 @@ class apm():
             s2 = str(z.imag)
             return "(" + s1 + ", " + s2 + ")"
 
+    def VecParams(self, *args):
+        plist = []
+        for i in range(len(args)):
+            plist.append(self.t(args[i]))
+        return plist
+
 
 
     @property
@@ -1488,12 +1494,12 @@ class apm():
     def stirling1(self, r, j):
         r = int(r)
         j = int(j)
-        return self.t(mpm.stirling1(r, j))
+        return self.t(str(mp.stirling1(r, j)))
 
     def stirling2(self, r, j):
         r = int(r)
         j = int(j)
-        return self.t(mpm.stirling2(r, j))
+        return self.t(str(mp.stirling2(r, j)))
 
 
 # %%% 12.3 Probability density function (pdf)
@@ -1780,6 +1786,11 @@ class apm():
         '''Calculates the raw moments from the central moments'''
         return ctxm.rawmoments_from_centralmoments(self, mu)
 
+# 12.12.4 Calculating the raw moments from the central moments
+    def rawmoments_from_centralmoments_list(self, mu, mean):
+        '''Calculates the raw moments from the central moments'''
+        return ctxm.rawmoments_from_centralmoments_list(self, mu, mean)
+
 # 12.12.5 Calculating the raw moments from the cumulants
 
     def rawmoments_from_cumulants(self, kappa):
@@ -1860,6 +1871,10 @@ class apm():
     def cumulants_from_centralmoments(self, mu):
         '''Calculates the cumulants from the central moments'''
         return ctxm.cumulants_from_centralmoments(self, mu)
+
+    def cumulants_from_centralmoments_list(self, mu, mean):
+        '''Calculates the cumulants from the central moments'''
+        return ctxm.cumulants_from_centralmoments_list(self, mu, mean)
 
 # 12.14.5 Calculating the cumulants from the cumulant-generating function
 

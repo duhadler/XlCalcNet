@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.InteropServices;
 
@@ -183,6 +184,9 @@ namespace FixedPrecNet
 
 
         #region General
+
+
+
 
         /// <include file="docs.xml" path='docs/members[@name="Contexts"]/name/*' />
         public static String name
@@ -5859,11 +5863,39 @@ namespace FixedPrecNet
         }
 
 
-        ///// <include file="docs.xml" path='docs/members[@name="Boost"]/HyperexponentialDist/*' />
-        //public static HyperexponentialDistClass dist_hyperexponential(dynamic a, dynamic b)
-        //{
-        //    return dist_hyperexponential(t(a), t(b));
-        //}
+        /// <include file="docs.xml" path='docs/members[@name="Boost"]/HyperexponentialDist/*' />
+        public static HyperexponentialDistClass dist_hyperexponential(dynamic ProbList, dynamic RateList)
+        {
+            DoubleVec Prob = DoubleVecFromPythonList(ProbList);
+            DoubleVec Rate = DoubleVecFromPythonList(RateList);
+            return dist_hyperexponential(Prob, Rate);
+        }
+
+
+        public static DoubleVec DoubleVecFromPythonList(dynamic alist)
+        {
+            dynamic x = alist.__len__();
+            string s = x.__str__();
+            int alen = int.Parse(s);
+            //Console.WriteLine("TestList s: " + s);
+            //Console.WriteLine("TestList alen: " + alen);
+
+            var matX3 = new DoubleVec(alen);
+
+            for (int i = 0; i < alen; i++)
+            {
+                dynamic item = alist.__getitem__(i);
+                string itemStr = item.__str__();
+                matX3[i] = dreal.t(itemStr);
+                //Console.WriteLine("TestList item[" + i + "]: " + itemStr);
+                //Console.WriteLine("matX3 item[" + i + "]: " + matX3[i].ToString());
+            }
+
+            return matX3;
+        }
+
+
+
 
         #endregion
 

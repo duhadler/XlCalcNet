@@ -179,7 +179,11 @@ class mpm():
             s2 = str(z.imag)
             return " " + "(" + s1 + ", " + s2 + ")"
 
-
+    def VecParams(self, *args):
+        plist = []
+        for i in range(len(args)):
+            plist.append(self.t(args[i]))
+        return plist
 
 
     @property
@@ -6152,6 +6156,11 @@ class mpm():
         '''Calculates the raw moments from the central moments'''
         return ctxm.rawmoments_from_centralmoments(self, mu)
 
+# 12.12.4 Calculating the raw moments from the central moments
+    def rawmoments_from_centralmoments_list(self, mu, mean):
+        '''Calculates the raw moments from the central moments'''
+        return ctxm.rawmoments_from_centralmoments_list(self, mu, mean)
+
 # 12.12.5 Calculating the raw moments from the cumulants
 
     def rawmoments_from_cumulants(self, kappa):
@@ -6232,6 +6241,10 @@ class mpm():
     def cumulants_from_centralmoments(self, mu):
         '''Calculates the cumulants from the central moments'''
         return ctxm.cumulants_from_centralmoments(self, mu)
+
+    def cumulants_from_centralmoments_list(self, mu, mean):
+        '''Calculates the cumulants from the central moments'''
+        return ctxm.cumulants_from_centralmoments_list(self, mu, mean)
 
 # 12.14.5 Calculating the cumulants from the cumulant-generating function
 

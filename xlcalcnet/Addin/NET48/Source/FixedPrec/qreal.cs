@@ -563,6 +563,23 @@ namespace FixedPrecNet
         }
 
 
+
+        public static QuadrupleVec VecParams(int N)
+        {
+            var matX3 = new QuadrupleVec(N);
+            return matX3;
+        }
+
+
+        public static QuadrupleVec VecParams(QuadrupleMat args)
+        {
+            int N = args.size;
+            var matX3 = new QuadrupleVec(N);
+            for (int i = 0; i < N; i++)
+                matX3[i] = t(args[i]);
+            return matX3;
+        }
+
         #endregion
 
 
@@ -7173,11 +7190,38 @@ namespace FixedPrecNet
         }
 
 
-        ///// <include file="docs.xml" path='docs/members[@name="Boost"]/HyperexponentialDist/*' />
-        //public static HyperexponentialDistClass dist_hyperexponential(dynamic a, dynamic b)
-        //{
-        //    return dist_hyperexponential(t(a), t(b));
-        //}
+        /// <include file="docs.xml" path='docs/members[@name="Boost"]/HyperexponentialDist/*' />
+        public static HyperexponentialDistClass dist_hyperexponential(dynamic ProbList, dynamic RateList)
+        {
+            QuadrupleVec Prob = QuadrupleVecFromPythonList(ProbList);
+            QuadrupleVec Rate = QuadrupleVecFromPythonList(RateList);
+            return dist_hyperexponential(Prob, Rate);
+        }
+
+
+        public static QuadrupleVec QuadrupleVecFromPythonList(dynamic alist)
+        {
+            dynamic x = alist.__len__();
+            string s = x.__str__();
+            int alen = int.Parse(s);
+            //Console.WriteLine("TestList s: " + s);
+            //Console.WriteLine("TestList alen: " + alen);
+
+            var matX3 = new QuadrupleVec(alen);
+
+            for (int i = 0; i < alen; i++)
+            {
+                dynamic item = alist.__getitem__(i);
+                string itemStr = item.__str__();
+                matX3[i] = qreal.t(itemStr);
+                //Console.WriteLine("TestList item[" + i + "]: " + itemStr);
+                //Console.WriteLine("matX3 item[" + i + "]: " + matX3[i].ToString());
+            }
+
+            return matX3;
+        }
+
+
 
         #endregion
 

@@ -673,6 +673,12 @@ class dpm():
             s2 = str(z.imag)
             return " " + "(" + s1 + ", " + s2 + ")"
 
+    def VecParams(self, *args):
+        plist = []
+        for i in range(len(args)):
+            plist.append(self.t(args[i]))
+        return plist
+
 
 
     @property
@@ -1373,7 +1379,7 @@ class dpm():
 
     def exp(self, z):
         z = self.t(z)
-        if isinstance(z, D):
+        if isinstance(z, D) and (z<1000000):
             #print("z:", z)
             return z.exp()   # use the built-in routine
         else:
@@ -1439,14 +1445,17 @@ class dpm():
 
     def log(self, z):
         z = self.t(z)
+        if self.isnan(z): return self.nan
         if isinstance(z, D):
-            if (z>=0): return z.ln()   # use the built-in routine
+            #print("z:", z)
+            if (z>=self.t(0)): return z.ln()   # use the built-in routine
             else: return self._f1(ipm.ln, z + self.t(0+0j))
         else:
             return self._f1(ipm.ln, z)
 
     def log1p(self, z):
         z = self.t(z)
+        if self.isnan(z): return self.nan
         if isinstance(z, D):
             if (z < -1):
                 z = z + self.t(0+0j)
@@ -1455,6 +1464,7 @@ class dpm():
 
     def log10(self, z):
         z = self.t(z)
+        if self.isnan(z): return self.nan
         if isinstance(z, D):
             if (z>=0): return z.log10()   # use the built-in routine
             else: return self._f1(ipm.log10, z + self.t(0+0j))
@@ -1463,6 +1473,7 @@ class dpm():
 
     def log2(self, z):
         z = self.t(z)
+        if self.isnan(z): return self.nan
         if isinstance(z, D):
             if (z < 0):
                 z = z + self.t(0+0j)
@@ -4551,6 +4562,11 @@ class dpm():
     def rawmoments_from_centralmoments(self, mu):
         return ctxm.rawmoments_from_centralmoments(self, mu)
 
+# 12.12.4 Calculating the raw moments from the central moments
+    def rawmoments_from_centralmoments_list(self, mu, mean):
+        '''Calculates the raw moments from the central moments'''
+        return ctxm.rawmoments_from_centralmoments_list(self, mu, mean)
+
 # 12.12.5 Calculating the raw moments from the cumulants
     def rawmoments_from_cumulants(self, kappa):
         return ctxm.rawmoments_from_cumulants(self, kappa)
@@ -4610,6 +4626,10 @@ class dpm():
 # 12.14.4 Calculating the cumulants from the central moments
     def cumulants_from_centralmoments(self, mu):
         return ctxm.cumulants_from_centralmoments(self, mu)
+
+    def cumulants_from_centralmoments_list(self, mu, mean):
+        '''Calculates the cumulants from the central moments'''
+        return ctxm.cumulants_from_centralmoments_list(self, mu, mean)
 
 # 12.14.5 Calculating the cumulants from the cumulant-generating function
     def cumulants_from_cgf(self, cgf):

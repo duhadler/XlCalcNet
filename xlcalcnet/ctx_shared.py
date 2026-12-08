@@ -6191,6 +6191,7 @@ class ctxUtil(object):
 
 
 # 13.13.4 Calculating the raw moments from the central moments
+# !!This is the formula for factorial moments!!
     def rawmoments_from_centralmoments(self, ctx, mu):
         rmax = mu.rows - 1
         mraw = ctx.matrix(rmax+1, 1)
@@ -6204,16 +6205,21 @@ class ctxUtil(object):
 
 
 
-# 13.13.4 Calculating the raw moments from the central moments
-    def rawmoments_from_centralmoments_list(self, ctx, mu):
-        rmax = mu.rows - 1
-        mraw = ctx.matrix(rmax+1, 1)
-        for r in range(0, rmax+1):
+# 13.13.4 Calculating the raw moments from the central moments list
+    def rawmoments_from_centralmoments_list(self, ctx, mu, mean):
+        #print("mean: ", mean)
+        mean = ctx.t(mean)
+        rmax = len(mu) -1
+        mraw = [0] * (rmax+1)
+        mraw[0] = ctx.t(1)
+        mraw[1] = mean
+        for r in range(2, rmax+1):
             sum1 = 0
             for j in range(0, r+1):
-                S = ctx.stirling2(r, j)
-                sum1 = sum1 + S * mu[j]
+                S = ctx.binomial(r, j)
+                sum1 = sum1 + S * mu[j] * ctx.pow(mean,r-j)
             mraw[r] = sum1
+            #print("r:", r, "sum1:", sum1)
         return mraw
 
 
@@ -6349,6 +6355,19 @@ class ctxUtil(object):
 
 
 
+# 13.14.3 Calculating the cumulants from the raw moments
+    def cumulants_from_centralmoments_list(self, ctx, mu, mean):
+        k = len(mu)
+        kappa = [ctx.t(0), ctx.t(mean)]
+        for r in range(2, k+0):
+            sum1 = ctx.t(0)
+            for j in range(2, r-1):
+                S = ctx.binomial(r-1, j-1)
+                sum1 = sum1 + S * mu[r - j] * kappa[j]
+            kappa.append(mu[r] - sum1)
+        return kappa
+
+
 
 
 
@@ -6412,15 +6431,3 @@ class ctxUtil(object):
         return omega
 
 
-# %% Matrices as dictionaries
-
-
-# %% Statistical data analysis
-
-
-# %% Lerch’s transcendent and related functions
-
-# %%%  16.3 Polylogarithms and related functions
-
-    def debye(self, ctx, n, x):
-        raise Exception("NOT IMPLEMENTED")

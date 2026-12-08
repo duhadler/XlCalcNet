@@ -313,18 +313,18 @@ if (platform.system()=='Windows'):
 
 
 
-    ctxlist_boost2_real = []
+    ctxlist_dist = []
     try:
-        ctxlist_boost2_real = [fpm, mpm, dpm]
-        if use_gpm: ctxlist_boost2_real.append(gpm)
-        if use_apm: ctxlist_boost2_real.append(apm)
+        ctxlist_dist = [fpm, mpm, dpm]
+        if use_gpm: ctxlist_dist.append(gpm)
+        if use_apm: ctxlist_dist.append(apm)
 
-        ctxlist_boost2_real += [sreal, dreal, ereal, qreal, oreal]
-        if use_xlcalcnet2: ctxlist_boost2_real += [mreal]
+        ctxlist_dist += [sreal, dreal, ereal, qreal, oreal]
+        if use_xlcalcnet2: ctxlist_dist += [mreal]
     except:
-        print("ctxlist_boost2_real is not available")
+        print("ctxlist_dist is not available")
 
-    gui._set_ctxlist_boost2_real(ctxlist_boost2_real)
+    gui._set_ctxlist_dist(ctxlist_dist)
 
 
     ctxlist_noipm_real = []

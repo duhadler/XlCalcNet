@@ -211,6 +211,12 @@ class gpm():
             s2 = str(z.imag)
             return " " + "(" + s1 + ", " + s2 + ")"
 
+    def VecParams(self, *args):
+        plist = []
+        for i in range(len(args)):
+            plist.append(self.t(args[i]))
+        return plist
+
 
     @property
     def realtype(self):
@@ -1586,7 +1592,7 @@ class gpm():
 
     def dist_hyperexponential(self, w, l):
         '''Hyperexponential Distribution'''
-        return ctx_hyperexponential(self, k, w, l)
+        return ctx_hyperexponential(self, w, l)
 
 
 
@@ -4140,6 +4146,11 @@ class gpm():
     def rawmoments_from_centralmoments(self, mu):
         return ctxm.rawmoments_from_centralmoments(self, mu)
 
+# 12.12.4 Calculating the raw moments from the central moments
+    def rawmoments_from_centralmoments_list(self, mu, mean):
+        '''Calculates the raw moments from the central moments'''
+        return ctxm.rawmoments_from_centralmoments_list(self, mu, mean)
+
 # 13.13.5 Calculating the raw moments from the cumulants
     def rawmoments_from_cumulants(self, kappa):
         return ctxm.rawmoments_from_cumulants(self, kappa)
@@ -4199,6 +4210,10 @@ class gpm():
 # 13.14.4 Calculating the cumulants from the central moments
     def cumulants_from_centralmoments(self, mu):
         return ctxm.cumulants_from_centralmoments(self, mu)
+
+    def cumulants_from_centralmoments_list(self, mu, mean):
+        '''Calculates the cumulants from the central moments'''
+        return ctxm.cumulants_from_centralmoments_list(self, mu, mean)
 
 # 13.14.5 Calculating the cumulants from the cumulant-generating function
     def cumulants_from_cgf(self, cgf):

@@ -34,7 +34,6 @@ namespace FixedPrecNet
     {
 
 
-
         public delegate Double cb1SRet1S(Double x); // cb1SRet1S
 
 
@@ -2180,9 +2179,25 @@ namespace FixedPrecNet
         /// <include file="docs.xml" path='docs/members[@name="ScalarFunctions"]/hyperexponential_qtf/*' />
         public static Double hyperexponential_qtf(DoubleVec Prob, DoubleVec Rate, Double q)
         {
-            return dreal.dist_hyperexponential(Prob, Rate).cdf(q);
+            return dreal.dist_hyperexponential(Prob, Rate).qtf(q);
         }
 
+        public static Double hyperexponential_pdf(dynamic ProbList, dynamic RateList, Double x)
+        {
+            return dreal.dist_hyperexponential(ProbList, RateList).pdf(x);
+        }
+
+        /// <include file="docs.xml" path='docs/members[@name="ScalarFunctions"]/hyperexponential_cdf/*' />
+        public static Double hyperexponential_cdf(dynamic ProbList, dynamic RateList, Double x)
+        {
+            return dreal.dist_hyperexponential(ProbList, RateList).cdf(x);
+        }
+
+        /// <include file="docs.xml" path='docs/members[@name="ScalarFunctions"]/hyperexponential_qtf/*' />
+        public static Double hyperexponential_qtf(dynamic ProbList, dynamic RateList, Double q)
+        {
+            return dreal.dist_hyperexponential(ProbList, RateList).qtf(q);
+        }
 
 
 

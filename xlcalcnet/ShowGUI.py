@@ -124,12 +124,12 @@ class gui():
 
 
 
-    def _set_ctxlist_boost2_real(self, ctxlist_boost2_real):
-        self._ctxlist_boost2_real = ctxlist_boost2_real
+    def _set_ctxlist_dist(self, ctxlist_dist):
+        self._ctxlist_dist = ctxlist_dist
 
     @property
-    def ctxlist_boost2_real(self):
-        return self._ctxlist_boost2_real
+    def ctxlist_dist(self):
+        return self._ctxlist_dist
 
 
 
