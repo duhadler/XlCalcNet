@@ -7482,6 +7482,16 @@ namespace FixedPrecNet
                 Extended res = t(0);
                 Extended pdf = t(0);
                 Extended sf = t(0);
+                Extended mu1 = nan;
+                Extended mu2 = nan;
+                Extended mu3 = nan;
+                Extended mu4 = nan;
+                Extended variance = nan;
+                Extended stdev = nan;
+                Extended skewness = nan;
+                Extended kurtosis = nan;
+                Extended kurtosis_excess = nan;
+
                 if ((target == 1) || (target == 4))
                 {
                     Extended s = sqrt(b / (2 * pi));
@@ -7518,18 +7528,24 @@ namespace FixedPrecNet
                             s1 = 2 * s1 * s1;
                             res = a + b / s1; break;
                         } // isf, Qinv
-                    case 8: { res = t(8); break; } // Mean
-                    case 9: { res = t(9); break; } // Median
-                    case 10: { res = t(10); break; } // Mode
-                    case 11: { res = t(11); break; } // Variance
-                    case 12: { res = t(12); break; } // Stdev
-                    case 13: { res = t(13); break; } // Skewness
-                    case 14: { res = t(14); break; } // Kurtosis
-                    case 15: { res = t(15); break; } // KurtosisExcess
-                    case 16: { res = t(16); break; } // support_left
-                    case 17: { res = t(17); break; } // support_right
-                    case 18: { res = t(18); break; } // range_left
-                    case 19: { res = t(19); break; } // range_right
+                    case 8: { res = mu1; break; } // Mean
+                    case 9:
+                        {
+                            Extended s1 = erfc_inv(0.5);
+                            s1 = 2 * s1 * s1;
+                            res = a + b / s1; break;
+                        } // Median
+
+                    case 10: { res = a + b / 3; break; } // Mode
+                    case 11: { res = variance; break; } // Variance
+                    case 12: { res = stdev; break; } // Stdev
+                    case 13: { res = skewness; break; } // Skewness
+                    case 14: { res = kurtosis; break; } // Kurtosis
+                    case 15: { res = kurtosis_excess; break; } // KurtosisExcess
+                    case 16: { res = a; break; } // support_left
+                    case 17: { res = inf; break; } // support_right
+                    case 18: { res = -inf; break; } // range_left
+                    case 19: { res = inf; break; } // range_right
                     default: break;
                 }
                 return res;
@@ -7648,18 +7664,23 @@ namespace FixedPrecNet
                             s1 = 2 * s1 * s1;
                             res = a - b * log(s1); break;
                         } // isf, Qinv
-                    case 8: { res = t(8); break; } // Mean
-                    case 9: { res = t(9); break; } // Median
-                    case 10: { res = t(10); break; } // Mode
-                    case 11: { res = t(11); break; } // Variance
-                    case 12: { res = t(12); break; } // Stdev
-                    case 13: { res = t(13); break; } // Skewness
-                    case 14: { res = t(14); break; } // Kurtosis
-                    case 15: { res = t(15); break; } // KurtosisExcess
-                    case 16: { res = t(16); break; } // support_left
-                    case 17: { res = t(17); break; } // support_right
-                    case 18: { res = t(18); break; } // range_left
-                    case 19: { res = t(19); break; } // range_right
+                    case 8: { res = a + b * (log(2) + egamma); break; } // Mean
+                    case 9:
+                        {
+                            Extended s1 = erfc_inv(0.5);
+                            s1 = 2 * s1 * s1;
+                            res = a - b * log(s1); break;
+                        } // Median
+                    case 10: { res = a; break; } // Mode
+                    case 11: { res = pi * pi * b * b / 2; break; } // Variance
+                    case 12: { res = sqrt(pi * pi * b * b / 2); break; } // Stdev
+                    case 13: { res = 28 * sqrt(2) * zeta(3) / (pi * pi * pi); break; } // Skewness
+                    case 14: { res = t(7); break; } // Kurtosis
+                    case 15: { res = t(4); break; } // KurtosisExcess
+                    case 16: { res = t(lowestvalue()); break; } // support_left
+                    case 17: { res = t(maxvalue()); break; } // support_right
+                    case 18: { res = t(-inf); break; } // range_left
+                    case 19: { res = t(inf); break; } // range_right
                     default: break;
                 }
                 return res;
@@ -7785,7 +7806,8 @@ namespace FixedPrecNet
             {
                 var res = new Extended();
                 Lib_XReal_WaldDist(target, res.mpPtr, xqp.mpPtr, mu.mpPtr, b.mpPtr);
-                return res;
+                if (target == 14) return res + 6; // Kurtosis, corrects an eror in Boost Math
+                else { return res; }
             }
             [DllImport(xcn.mpNum, EntryPoint = "Lib_XReal_WaldDist", CallingConvention = CallingConvention.Cdecl)]
             internal static extern void Lib_XReal_WaldDist(int target, IntPtr res, IntPtr xqp, IntPtr mu, IntPtr b);

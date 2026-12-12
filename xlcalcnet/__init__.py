@@ -283,6 +283,18 @@ if (platform.system()=='Windows'):
     gui._set_has_userarblib(use_userarblib)
 
 
+    ctxlist_pm = []
+    try:
+        ctxlist_pm = [fpm, mpm, dpm]
+        if use_gpm: ctxlist_pm.append(gpm)
+        if use_apm: ctxlist_pm.append(apm)
+
+    except:
+        print("ctxlist_pm is not available")
+
+    gui._set_ctxlist_pm(ctxlist_pm)
+
+
     ctxlist_real = []
     try:
         ctxlist_real = [fpm, mpm, dpm, ipm]

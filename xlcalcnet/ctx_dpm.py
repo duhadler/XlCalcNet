@@ -27,7 +27,7 @@ from xlcalcnet.dist_elementary import \
 
 from xlcalcnet.dist_errorfunction import \
     ctx_levy, ctx_lognormal, ctx_moyal, \
-    ctx_normal, ctx_normal_max, ctx_normal_maxmod,   \
+    ctx_normal,   \
     ctx_skewnormal,  ctx_wald
 
 ##from xlcalcnet.dist_gammafunction import \
@@ -179,6 +179,12 @@ class dpm():
                 x = str(x.real)
                 return DecCplx(x, y)
             elif mpm.ismpf(x):
+                #print("x:", x)
+                if mpm.abs(x) < mpm.t("1E-1000000"):
+                    return D(str(0))
+                if mpm.abs(x) > mpm.t("1E+1000000"):
+                    if x>0: return D(str("inf"))
+                    else: return D(str("-inf"))
                 return D(str(x))
             elif mpm.ismpc(x):
                 y = D(str(mpm.imag(x)))
@@ -1379,7 +1385,10 @@ class dpm():
 
     def exp(self, z):
         z = self.t(z)
-        if isinstance(z, D) and (z<1000000):
+        if self.isnan(z): return self.nan
+        if self.isinf(z): return self.inf
+
+        if isinstance(z, D) and self.isnumber(z) and (z < self.t(1000000)):
             #print("z:", z)
             return z.exp()   # use the built-in routine
         else:
@@ -1507,6 +1516,12 @@ class dpm():
         z = self.t(z)
         return self._f1(ipm.logit, z)
 
+
+
+        m = self.t(m)
+        z = self.t(z)
+        return self._fm2(mpm.polygamma, m, z)
+
     def lambertw(self, z, k=0):
         return self.nan
 
@@ -1515,7 +1530,9 @@ class dpm():
 
     def lambert_w0(self, z, k=0):
         '''Returns lambertw(z), the Lambert W function z.'''
-        return self.nan
+        z = self.t(z)
+        k = self.t(k)
+        return self._fm2(mpm.lambert_w0, z, k)
 
     def lambert_wm1(self, z, k=0):
         '''Returns lambertw(z), the Lambert W function z.'''
@@ -2068,9 +2085,9 @@ class dpm():
 
 # 4.6.4 Normal (Johnson SN) distribution
 
-    def dist_normal(self, a, b):
+    def dist_normal(self, mu, sigma):
         '''Normal (Johnson SN) distribution'''
-        return ctx_normal(self, a, b)
+        return ctx_normal(self, mu, sigma)
 
 
 # 4.6.5 Skew normal Distribution
@@ -6219,13 +6236,29 @@ class dpm():
         '''Returns the Standard normal density function.'''
         z = self.t(z)
         return self._fm1(mpm.ndens, z)
-
+##        print("z:",z)
+##        if self.isfinite(z):
+##            return self._fm1(mpm.ndens, z)
+##        if self.isinf(z):
+##            return self.t(0)
+##        else:
+##            return self.nan
 
 # 11.4.6 Standard normal cumulative distribution function
 
     def ndis(self, z):
         '''Returns the Standard normal cumulative distribution function.'''
         z = self.t(z)
+        return self._fm1(mpm.ndis, z)
+##        if self.isfinite(z):
+##            return self._fm1(mpm.ndis, z)
+##        if self.isinf(z):
+##            return self.t(0)
+##        else:
+##            return self.nan
+
+
+
         return self._fm1(mpm.ndis, z)
 
 

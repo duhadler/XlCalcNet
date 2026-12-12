@@ -25,7 +25,7 @@ from xlcalcnet.dist_elementary import \
 
 from xlcalcnet.dist_errorfunction import \
     ctx_levy, ctx_lognormal, ctx_moyal, \
-    ctx_normal, ctx_normal_max, ctx_normal_maxmod,   \
+    ctx_normal,  \
     ctx_skewnormal,  ctx_wald
 
 ##from xlcalcnet.dist_gammafunction import \
@@ -2034,9 +2034,9 @@ class apm():
 
 # 4.6.4 Normal (Johnson SN) distribution
 
-    def dist_normal(self, a, b):
+    def dist_normal(self, mu, sigma):
         '''Normal (Johnson SN) distribution'''
-        return ctx_normal(self, a, b)
+        return ctx_normal(self, mu, sigma)
 
 
 # 4.6.5 Skew normal Distribution

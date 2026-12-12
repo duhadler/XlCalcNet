@@ -97,7 +97,6 @@ class ctx_arcsine(ctx_rv_cont):
         return mu
 
 
-
 class ctx_cauchy(ctx_rv_cont):
 
     def __init__(self, ctx, a, b):
@@ -186,7 +185,6 @@ class ctx_cauchy(ctx_rv_cont):
         return [ctx.nan] * (k+1)
 
 
-
 class ctx_exponential(ctx_rv_cont):
 
     def __init__(self, ctx, lambda1):
@@ -254,8 +252,6 @@ class ctx_exponential(ctx_rv_cont):
         for n in range(1, k+1):
             raw[n] = ctx.factorial(n) / (self.lambda1**n)
         return raw
-
-
 
 
 class ctx_gumbel(ctx_rv_cont):
@@ -331,7 +327,6 @@ class ctx_gumbel(ctx_rv_cont):
         for n in range(2, k+1):
             kappa[n] = ctx.factorial(n-1) * ctx.zeta(n)
         return kappa
-
 
 
 class ctx_hyperexponential(ctx_rv_cont):
@@ -469,19 +464,12 @@ class ctx_hyperexponential(ctx_rv_cont):
         raw = [ctx.t(0)] * (k+1)
         raw[0] = ctx.t(1)
         for r in range(1, k+1):
-            #print("r:", r)
             s = ctx.t(0)
             for j in range(self.wlen):
                 s += self.w[j] / (self.l[j]**r)
-                #print("s:", s)
-            #print("ctx.factorial(r):", ctx.factorial(r))
             res = s * ctx.factorial(r)
-            #print("res:", res)
             raw[r] = res
         return raw
-
-
-
 
 
 class ctx_kumaraswamy(ctx_rv_cont):
@@ -579,8 +567,6 @@ class ctx_kumaraswamy(ctx_rv_cont):
         return raw
 
 
-
-
 class ctx_laplace(ctx_rv_cont):
 
     def __init__(self, ctx, a, b):
@@ -667,7 +653,6 @@ class ctx_laplace(ctx_rv_cont):
         return kappa
 
 
-
 class ctx_logistic(ctx_rv_cont):
 
     def __init__(self, ctx, a, b):
@@ -749,8 +734,6 @@ class ctx_logistic(ctx_rv_cont):
         return raw
 
 
-
-
 class ctx_pareto(ctx_rv_cont):
 
     def __init__(self, ctx, k, a):
@@ -828,8 +811,6 @@ class ctx_pareto(ctx_rv_cont):
         return raw
 
 
-
-
 class ctx_rayleigh(ctx_rv_cont):
 
     def __init__(self, ctx, b):
@@ -902,9 +883,6 @@ class ctx_rayleigh(ctx_rv_cont):
         for r in range(1, k+1):
             raw[r] = (self.b)**r * 2**(ctx.t(r)/2) * ctx.gamma(1 + r/2)
         return raw
-
-
-
 
 
 class ctx_triangular(ctx_rv_cont):
@@ -1010,7 +988,6 @@ class ctx_triangular(ctx_rv_cont):
         return raw
 
 
-
 class ctx_uniform(ctx_rv_cont):
 
     def __init__(self, ctx, a, b):
@@ -1108,8 +1085,6 @@ class ctx_uniform(ctx_rv_cont):
         return raw
 
 
-
-
 class ctx_weibull(ctx_rv_cont):
 
     def __init__(self, ctx, a, b):
@@ -1121,6 +1096,9 @@ class ctx_weibull(ctx_rv_cont):
         self.set_supportleft(ctx.minposvalue())
         self.set_supportright(ctx.maxvalue())
 
+        self._a = a
+        self._b = b
+
         self.a = ctx.t(a)
         self.b = ctx.t(b)
 
@@ -1130,6 +1108,16 @@ class ctx_weibull(ctx_rv_cont):
         result = ctx.exp(-ctx.power(x / self.b, self.a))
         result *= ctx.power(x / self.b, self.a - 1) * self.a / self.b
         return result
+
+
+    def ctxpdf(self, x, ctx):
+        x = ctx.t(x)
+        a = ctx.t(self._a)
+        b = ctx.t(self._b)
+        result = ctx.exp(-ctx.power(x / b, a))
+        result *= ctx.power(x / b, a - 1) * a / b
+        return result
+
 
     def cdf(self, x):
         ctx = self.ctx
@@ -1155,32 +1143,53 @@ class ctx_weibull(ctx_rv_cont):
         ctx = self.ctx
         return self.b * pow(((self.a-1) / self.a), 1/self.a)
 
+
     def c_x(self, t):
-        ctx = self.ctx
+        if self.ctx.name == "apm":
+            from xlcalcnet import mpm
+            ctx = mpm
+        else:
+            ctx = self.ctx
         t = ctx.t(t)
-        # note: the power series in wikipedia converges absolutely only for a = k > 1
+        # note: the power series given in wikipedia converges absolutely only for a = k > 1
         def f(x):
-            fx = self.pdf(x) * self.ctx.exp(ctx.j*t*x)
-            #print('x:', x, 'f(x)',  fx)
+            fx = self.ctxpdf(x, ctx) * ctx.exp(ctx.j*t*x)
             return fx
         res1 = ctx.quad(lambda x: f(x), [0, ctx.inf])
         #print('res1:', res1)
-        return res1
+        if self.ctx.name == "apm":
+            realres = ctx.real(res1)
+            imagres = ctx.imag(res1)
+            areal = self.ctx.t(str(realres))
+            aimag = self.ctx.t(str(imagres))
+            ares = areal + aimag * self.ctx.j
+            return ares
+        else:
+            return res1
 
 
     def m_x(self, t):
-        ctx = self.ctx
+        if self.ctx.name == "apm":
+            from xlcalcnet import mpm
+            ctx = mpm
+        else:
+            ctx = self.ctx
         t = ctx.t(t)
-        # note: the power series in wikipedia converges absolutely only for a = k > 1
+        # note: the power series given in wikipedia converges absolutely only for a = k > 1
         def f(x):
-            p = self.pdf(x)
+            p = self.ctxpdf(x, ctx)
             if (p < 100 * ctx.minposvalue()) or (t*x > 1000): fx = ctx.t(0)
-            else: fx = p * self.ctx.exp(t*x)
+            else: fx = p * ctx.exp(t*x)
             #print('x:', x, 'f(x)',  fx)
             return fx
         res1 = ctx.quad(lambda x: f(x), [0, ctx.inf])
         #print('res1:', res1)
-        return res1
+        if self.ctx.name == "apm":
+            realres = ctx.real(res1)
+            areal = self.ctx.t(str(realres))
+            return areal
+        else:
+            return res1
 
 
     def moments(self, k):

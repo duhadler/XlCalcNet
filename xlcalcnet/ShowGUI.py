@@ -93,6 +93,15 @@ class gui():
 
 
 
+    def _set_ctxlist_pm(self, ctxlist_pm):
+        self._ctxlist_pm = ctxlist_pm
+
+    @property
+    def ctxlist_pm(self):
+        return self._ctxlist_pm
+
+
+
     def _set_ctxlist_real(self, ctxlist_real):
         self._ctxlist_real = ctxlist_real
 
