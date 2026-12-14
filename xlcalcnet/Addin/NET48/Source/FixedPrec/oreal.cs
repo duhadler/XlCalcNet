@@ -8035,48 +8035,48 @@ namespace FixedPrecNet
             Octuple n;
             internal override Octuple BaseDist(Octuple xqp)
             {
+                int old_target = target;
                 Octuple res = t(0);
                 Octuple pdf = t(0);
                 Octuple sf = t(0);
+                Octuple mu1 = sqrt(2) * gamma((n + 1) / 2) / gamma(n / 2); // Mean
+                Octuple s2 = n - mu1 * mu1; // Variance
+                Octuple s = sqrt(s2); // Stdev
+                Octuple g1 = (1 - 2 * s2) * mu1 / (s2 * s); // Skewness
+                Octuple g2 = 2 * (1 - mu1 * s * g1 - s2) / s2; // Kurtosis Excess
                 if ((target == 1) || (target == 4))
-                {
-                    pdf = 2 * xqp * dist_chi2(n).pdf(xqp * xqp);
-                }
+                { pdf = 2 * xqp * dist_chi2(n).pdf(xqp * xqp); }
+                target = old_target;
                 if ((target == 3) || (target == 4) || (target == 5))
-                {
-                    sf = dist_chi2(n).sf(xqp * xqp);
-                }
+                { sf = dist_chi2(n).sf(xqp * xqp); }
+                target = old_target;
 
                 switch (target)
                 {
                     case 1: { res = pdf; break; } // pdf
-                    case 2:
-                        {
-                            res = dist_chi2(n).cdf(xqp * xqp); break;
-                        } // cdf_P
+                    case 2: { res = dist_chi2(n).cdf(xqp * xqp); break; } // cdf_P
                     case 3: { res = sf; break; } // sf, cdf_Q
                     case 4: { res = pdf / sf; break; } // Hazard
                     case 5: { res = -log(sf); break; } // CHF
-                    case 6:
+                    case 6: { res = sqrt(dist_chi2(n).qtf(xqp)); break; } // qtf, Pinv
+                    case 7: { res = sqrt(dist_chi2(n).isf(xqp)); break; } // isf, Qinv
+                    case 8: { res = mu1; break; } // Mean
+                    case 9: { res = sqrt(dist_chi2(n).qtf(0.5)); break; } // Median
+                    case 10:
                         {
-                            res = sqrt(dist_chi2(n).qtf(xqp)); break;
-                        } // qtf, Pinv
-                    case 7:
-                        {
-                            res = sqrt(dist_chi2(n).isf(xqp)); break;
-                        } // isf, Qinv
-                    case 8: { res = t(8); break; } // Mean
-                    case 9: { res = t(9); break; } // Median
-                    case 10: { res = t(10); break; } // Mode
-                    case 11: { res = t(11); break; } // Variance
-                    case 12: { res = t(12); break; } // Stdev
-                    case 13: { res = t(13); break; } // Skewness
-                    case 14: { res = t(14); break; } // Kurtosis
-                    case 15: { res = t(15); break; } // KurtosisExcess
-                    case 16: { res = t(16); break; } // support_left
-                    case 17: { res = t(17); break; } // support_right
-                    case 18: { res = t(18); break; } // range_left
-                    case 19: { res = t(19); break; } // range_right
+                            if (n >= 1) { res = sqrt(n - 1); }
+                            else { res = nan; }
+                            break;
+                        } // Mode
+                    case 11: { res = s2; break; } // Variance
+                    case 12: { res = s; break; } // Stdev
+                    case 13: { res = g1; break; } // Skewness
+                    case 14: { res = g2 + 3; break; } // Kurtosis
+                    case 15: { res = g2; break; } // KurtosisExcess
+                    case 16: { res = t(0); break; } // support_left
+                    case 17: { res = t(maxvalue()); break; } // support_right
+                    case 18: { res = t(0); break; } // range_left
+                    case 19: { res = t(inf); break; } // range_right
                     default: break;
                 }
                 return res;
@@ -8273,87 +8273,70 @@ namespace FixedPrecNet
 
         public class MaxwellDistClass : BaseDistContClass
         {
-            Octuple b;
-
+            Octuple a;
             internal override Octuple BaseDist(Octuple xqp)
             {
+                int old_target = target;
                 Octuple res = t(0);
                 Octuple pdf = t(0);
                 Octuple sf = t(0);
+                Octuple mu1 = 2 * a * sqrt(2 / pi); // Mean
+                Octuple s2 = a * a * (3 * pi - 8) / pi; // Variance
+                Octuple s1 = sqrt(s2); // Stdev
+                Octuple g1 = 2 * sqrt(2) * (16 - 5 * pi) / pow(3 * pi - 8, 1.5); // Skewness
+                Octuple g2 = 4 * (-96 + 40 * pi - 3 * pi * pi) / pow(3 * pi - 8, 2); // Kurtosis Excess
                 if ((target == 1) || (target == 4))
                 {
-                    Octuple s = sqrt(2 / pi);
-                    Octuple t = (xqp * xqp) / (b * b * b);
-                    Octuple u = exp(-(xqp * xqp) / (2 * b * b));
+                    Octuple s = sqrt(2 / pi); Octuple t = (xqp * xqp) / (a * a * a); Octuple u = exp(-(xqp * xqp) / (2 * a * a));
                     pdf = s * t * u;
                 }
+                target = old_target;
                 if ((target == 3) || (target == 4) || (target == 5))
-                {
-                    Octuple n = t(1.5);
-                    Octuple t2 = (xqp * xqp) / (2 * b * b);
-                    sf = gamma_q(n, t2);
-                }
+                { Octuple n = t(1.5); Octuple t2 = (xqp * xqp) / (2 * a * a); sf = gamma_q(n, t2); }
+                target = old_target;
 
                 switch (target)
                 {
                     case 1: { res = pdf; break; } // pdf
-                    case 2:
-                        {
-                            Octuple n = t(1.5);
-                            Octuple t2 = (xqp * xqp) / (2 * b * b);
-                            res = gamma_p(n, t2);
-                            break;
-                        } // cdf_P
+                    case 2: { Octuple n = t(1.5); Octuple t2 = (xqp * xqp) / (2 * a * a); res = gamma_p(n, t2); break; } // cdf_P
                     case 3: { res = sf; break; } // sf, cdf_Q
                     case 4: { res = pdf / sf; break; } // Hazard
                     case 5: { res = -log(sf); break; } // CHF
-                    case 6:
-                        {
-                            Octuple n = t(1.5);
-                            Octuple t2 = (xqp * xqp) / (2 * b * b);
-                            res = b * sqrt(2 * gamma_p_inv(n, xqp));
-                            break;
-                        } // qtf, Pinv
-                    case 7:
-                        {
-                            Octuple n = t(1.5);
-                            Octuple t2 = (xqp * xqp) / (2 * b * b);
-                            res = b * sqrt(2 * gamma_q_inv(n, xqp));
-                            break;
-                        } // isf, Qinv
-                    case 8: { res = t(8); break; } // Mean
-                    case 9: { res = t(9); break; } // Median
-                    case 10: { res = t(10); break; } // Mode
-                    case 11: { res = t(11); break; } // Variance
-                    case 12: { res = t(12); break; } // Stdev
-                    case 13: { res = t(13); break; } // Skewness
-                    case 14: { res = t(14); break; } // Kurtosis
-                    case 15: { res = t(15); break; } // KurtosisExcess
-                    case 16: { res = t(16); break; } // support_left
-                    case 17: { res = t(17); break; } // support_right
-                    case 18: { res = t(18); break; } // range_left
-                    case 19: { res = t(19); break; } // range_right
+                    case 6: { Octuple n = t(1.5); res = a * sqrt(2 * gamma_p_inv(n, xqp)); break; } // qtf, Pinv
+                    case 7: { Octuple n = t(1.5); res = a * sqrt(2 * gamma_q_inv(n, xqp)); break; } // isf, Qinv
+                    case 8: { res = mu1; break; } // Mean
+                    case 9: { Octuple n = t(1.5); res = a * sqrt(2 * gamma_p_inv(n, 0.5)); break; } // Median
+                    case 10: { res = sqrt(2) * a; break; } // Mode
+                    case 11: { res = s2; break; } // Variance
+                    case 12: { res = s1; break; } // Stdev
+                    case 13: { res = g1; break; } // Skewness
+                    case 14: { res = g2 + 3; break; } // Kurtosis
+                    case 15: { res = g2; break; } // KurtosisExcess
+                    case 16: { res = t(0); break; } // support_left
+                    case 17: { res = t(maxvalue()); break; } // support_right
+                    case 18: { res = t(0); break; } // range_left
+                    case 19: { res = t(inf); break; } // range_right
                     default: break;
                 }
                 return res;
             }
 
-            public MaxwellDistClass(Octuple _b)
+            public MaxwellDistClass(Octuple _a)
             {
-                b = _b;
+                a = _a;
             }
         }
 
         /// <include file="docs.xml" path='docs/members[@name="Boost"]/dist_maxwell/*' />
-        public static MaxwellDistClass dist_maxwell(Octuple b)
+        public static MaxwellDistClass dist_maxwell(Octuple a)
         {
-            return new MaxwellDistClass(b);
+            return new MaxwellDistClass(a);
         }
 
         /// <include file="docs.xml" path='docs/members[@name="Boost"]/dist_maxwell/*' />
-        public static MaxwellDistClass dist_maxwell(dynamic b)
+        public static MaxwellDistClass dist_maxwell(dynamic a)
         {
-            return dist_maxwell(t(b));
+            return dist_maxwell(t(a));
         }
 
         #endregion
@@ -8369,53 +8352,47 @@ namespace FixedPrecNet
             Octuple w;
             internal override Octuple BaseDist(Octuple xqp)
             {
+                int old_target = target;
                 Octuple res = t(0);
                 Octuple pdf = t(0);
                 Octuple sf = t(0);
+                Octuple Rm = gamma(m + 0.5) / gamma(m);
+                Octuple mu1 = sqrt(w / m) * Rm; // Mean
+                Octuple s2 = w * (1 - Rm * Rm / m); // Variance
+                Octuple s1 = sqrt(s2); // Stdev
+                Octuple g1 = Rm * (0.5 - 2 * (m - Rm * Rm)) / pow(m - Rm * Rm, 1.5);
+                Octuple g2 = -6 + (m * (1 + 4 * m) - 2 * (1 + 2 * m) * Rm * Rm) / pow(m - Rm * Rm, 2);
+
                 if ((target == 1) || (target == 4))
                 {
                     Octuple s = exp(-m * xqp * xqp / w) * 2 * pow(m / w, m) * pow(xqp, 2 * m - 1);
-                    Octuple t = gamma(m);
-                    pdf = s / t;
+                    Octuple t = gamma(m); pdf = s / t;
                 }
-                if ((target == 3) || (target == 4) || (target == 5))
-                {
-                    sf = gamma_q(m, m * xqp * xqp / w);
-                }
+                target = old_target;
+                if ((target == 3) || (target == 4) || (target == 5)) { sf = gamma_q(m, m * xqp * xqp / w); }
+                target = old_target;
 
                 switch (target)
                 {
                     case 1: { res = pdf; break; } // pdf
-                    case 2:
-                        {
-                            res = gamma_p(m, m * xqp * xqp / w);
-                            break;
-                        } // cdf_P
+                    case 2: { res = gamma_p(m, m * xqp * xqp / w); break; } // cdf_P
                     case 3: { res = sf; break; } // sf, cdf_Q
                     case 4: { res = pdf / sf; break; } // Hazard
                     case 5: { res = -log(sf); break; } // CHF
-                    case 6:
-                        {
-                            res = sqrt((w / m) * gamma_p_inv(m, xqp));
-                            break;
-                        } // qtf, Pinv
-                    case 7:
-                        {
-                            res = sqrt((w / m) * gamma_q_inv(m, xqp));
-                            break;
-                        } // isf, Qinv
-                    case 8: { res = t(8); break; } // Mean
-                    case 9: { res = t(9); break; } // Median
-                    case 10: { res = t(10); break; } // Mode
-                    case 11: { res = t(11); break; } // Variance
-                    case 12: { res = t(12); break; } // Stdev
-                    case 13: { res = t(13); break; } // Skewness
-                    case 14: { res = t(14); break; } // Kurtosis
-                    case 15: { res = t(15); break; } // KurtosisExcess
-                    case 16: { res = t(16); break; } // support_left
-                    case 17: { res = t(17); break; } // support_right
-                    case 18: { res = t(18); break; } // range_left
-                    case 19: { res = t(19); break; } // range_right
+                    case 6: { res = sqrt((w / m) * gamma_p_inv(m, xqp)); break; } // qtf, Pinv
+                    case 7: { res = sqrt((w / m) * gamma_q_inv(m, xqp)); break; } // isf, Qinv
+                    case 8: { res = mu1; break; } // Mean
+                    case 9: { res = sqrt((w / m) * gamma_p_inv(m, 0.5)); break; } // Median
+                    case 10: { res = sqrt(((2 * m - 1) * w) / (2 * m)); break; } // Mode
+                    case 11: { res = s2; break; } // Variance
+                    case 12: { res = s1; break; } // Stdev
+                    case 13: { res = g1; break; } // Skewness
+                    case 14: { res = g2 + 3; break; } // Kurtosis
+                    case 15: { res = g2; break; } // KurtosisExcess
+                    case 16: { res = minposvalue(); break; } // support_left
+                    case 17: { res = maxvalue(); break; } // support_right
+                    case 18: { res = minposvalue(); break; } // range_left
+                    case 19: { res = inf; break; } // range_right
                     default: break;
                 }
                 return res;

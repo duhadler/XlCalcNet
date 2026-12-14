@@ -96,7 +96,7 @@ namespace TestXlCalcNetPrecCS
 
             //Tests.CplxElementaryFunctions();  // B03
 
-            //Tests.Distributions();  // B04
+            Tests.Distributions();  // B04
 
             //Tests.NumericalCalculus();  // B05
 
@@ -127,7 +127,7 @@ namespace TestXlCalcNetPrecCS
 
             //Tests.CplxHypergeometric_1F1();  // B11
 
-            Tests.RealHypergeometric_pFq();  // B12
+            //Tests.RealHypergeometric_pFq();  // B12
 
             //Tests.CplxHypergeometric_pFq();  // B12
 

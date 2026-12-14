@@ -159,14 +159,16 @@ class ctx_cauchy(ctx_rv_cont):
         t = self.b / ctx.tan(pi * p1)
         return self.a + t
 
+
+    def mode(self):
+        return self.a
+
+
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
         return ctx.exp(self.a*t*ctx.j - self.b*ctx.fabs(t))
 
-
-    def mode(self):
-        return self.a
 
     def m_x(self, t):
         ctx = self.ctx

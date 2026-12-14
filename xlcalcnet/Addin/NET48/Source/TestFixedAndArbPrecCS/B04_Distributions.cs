@@ -38,13 +38,13 @@ namespace TestXlCalcNetPrecCS
             //string[] NumTypeArray = new[] { " sreal"};
 
             //string[] DistArray = new[] { "all", "dist_bernoulli", "dist_geometric", "dist_poisson", "dist_binomial", "dist_negbinomial", "dist_hypergeometric", "dist_logseries", "dist_zeta"  "dist_arcsine", "dist_cauchy", "dist_exponential", "dist_gumbel", "dist_hyperexponential", "dist_kumaraswamy", "dist_laplace", "dist_logistic", "dist_pareto", "dist_rayleigh", "dist_triangular", "dist_uniform", "dist_weibull", "dist_levy", "dist_lognormal", "dist_moyal", "dist_normal", "dist_skewnormal", "dist_wald", "dist_chi", "dist_chi2", "dist_gamma", "dist_inverse_chi2", "dist_inverse_gamma", "dist_maxwell", "dist_nakagami", "dist_beta", "dist_fisher_f", "dist_student_t", "dist_chi2_nc", "dist_Student_t_nc", "dist_fisher_f_nc", "dist_beta_nc", "dist_kolmogorov_smirnov", "dist_holtsmark",  "dist_landau", "dist_mapairy", "dist_saspoint5", };
-            string[] DistArray = new[] { "dist_beta_nc" };
+            string[] DistArray = new[] { "dist_chi" };
             //string[] DistArray = new[] { "dist_wald" };
 
             //string[] FunctionArray = new[] { "all" };
             //string[] FunctionArray = new[] { "pdf", "pmf", "cdf", "sf", "hf", "chf", "qtf", "isf", "mean", "median", "mode", "variance", "stdev", "skewness", "kurtosis", "kurtosis_excess", "support_lower_endpoint", "support_upper_endpoint", "range_lower_endpoint", "range_upper_endpoint"};
 
-            string[] FunctionArray = new[] { "all" };
+            string[] FunctionArray = new[] { "hf" };
 
             ShowDist(NumTypeArray, DistArray, FunctionArray);
         }

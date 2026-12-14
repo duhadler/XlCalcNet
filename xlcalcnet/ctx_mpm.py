@@ -37,7 +37,7 @@ from xlcalcnet.dist_errorfunction import \
 
 from xlcalcnet.dist_gammafunction import \
     ctx_chi, ctx_chi2, ctx_gamma,  \
-    ctx_invchi2, ctx_invgamma, ctx_maxwell, ctx_nakagami
+    ctx_inverse_chi2, ctx_inverse_gamma, ctx_maxwell, ctx_nakagami
 
 ##from xlcalcnet.dist_betafunction import \
 ##    ctx_beta, ctx_logrv_beta, ctx_beta_prime, ctx_genbeta1, ctx_genbeta2, \
@@ -2273,16 +2273,16 @@ class mpm():
 
 # 4.7.4 Inverse chisquared distribution
 
-    def dist_invchi2(self, a, b):
+    def dist_inverse_chi2(self, a, b):
         '''Inverse chisquared distribution'''
-        return ctx_invchi2(self, a, b)
+        return ctx_inverse_chi2(self, a, b)
 
 
 # 4.7.5 Inverse Gamma (Pearson Type V) distribution
 
-    def dist_invgamma(self, a, b):
+    def dist_inverse_gamma(self, a, b):
         '''Inverse Gamma (Pearson Type V) distribution'''
-        return ctx_invgamma(self, a, b)
+        return ctx_inverse_gamma(self, a, b)
 
 
 # 4.7.6 Maxwell Distribution
