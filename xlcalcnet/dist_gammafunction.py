@@ -14,59 +14,59 @@ from xlcalcnet.dist_base import ctx_rv_cont
 
 class ctx_chi(ctx_rv_cont):
 
-    def __init__(self, ctx, nu):
+    def __init__(self, ctx, n):
         self.set_ctx(ctx)
 
         self.set_rangeleft(0)
         self.set_rangeright(ctx.inf)
 
         self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
+        self.set_supportright(ctx.maxvalue())
 
-        self.nu = ctx.t(nu)
+        self.n = ctx.t(n)
 
     def pdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return 2*x*ctx_chi2(ctx, self.nu).pdf(x*x)
+        return 2*x*ctx_chi2(ctx, self.n).pdf(x*x)
 
 
     def cdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return ctx_chi2(ctx, self.nu).cdf(x*x)
+        return ctx_chi2(ctx, self.n).cdf(x*x)
 
 
 
     def sf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return ctx_chi2(ctx, self.nu).sf(x*x)
+        return ctx_chi2(ctx, self.n).sf(x*x)
 
 
 
     def qtf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        return ctx.sqrt(ctx_chi2(ctx, self.nu).qtf(q))
+        return ctx.sqrt(ctx_chi2(ctx, self.n).qtf(q))
 
 
 
     def isf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        return ctx.sqrt(ctx_chi2(ctx, self.nu).isf(q))
+        return ctx.sqrt(ctx_chi2(ctx, self.n).isf(q))
 
     def mode(self):
         ctx = self.ctx
-        nu = ctx.t(self.nu)
-        if nu>=1: return ctx.sqrt(nu-1)
+        n = ctx.t(self.n)
+        if n>=1: return ctx.sqrt(n-1)
         else: return ctx.nan
 
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        k = self.nu
+        k = self.n
         res1 = ctx.hyperg_1f1(k/2, ctx.t(0.5), -t*t/2)
         res2 = ctx.j*t * ctx.sqrt(2) * ctx.gamma((k+1)/2) / ctx.gamma(k/2)
         res3 = ctx.hyperg_1f1((k+1)/2, ctx.t(1.5), -t*t/2)
@@ -77,7 +77,7 @@ class ctx_chi(ctx_rv_cont):
     def m_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        k = self.nu
+        k = self.n
         res1 = ctx.hyperg_1f1(k/2, ctx.t(0.5), t*t/2)
         res2 = t * ctx.sqrt(2) * ctx.gamma((k+1)/2) / ctx.gamma(k/2)
         res3 = ctx.hyperg_1f1((k+1)/2, ctx.t(1.5), t*t/2)
@@ -87,13 +87,13 @@ class ctx_chi(ctx_rv_cont):
 
     def moments(self, k):
         ctx = self.ctx
-        nu = ctx.t(self.nu)
+        n = ctx.t(self.n)
         k = int(k)
         raw = [0] * (k+1)
         raw[0] = ctx.t(1)
         for i in range(1, k+1):
             j = ctx.t(i)
-            raw[i] = (2**(j/2)) * ctx.gamma((nu+j)/2) / ctx.gamma(nu/2)
+            raw[i] = (2**(j/2)) * ctx.gamma((n+j)/2) / ctx.gamma(n/2)
         return raw
 
 
@@ -103,10 +103,10 @@ class ctx_chi(ctx_rv_cont):
 
 #  Central 𝜒2 distribution, cdf (integer degrees of freedom)
 
-def chi2_cohen_cdf(self, ctx, x, nu):
+def chi2_cohen_cdf(self, ctx, x, n):
     # Algorithm by Cohen
-    k = int(nu) % 2
-    nu = ctx.t(nu)
+    k = int(n) % 2
+    n = ctx.t(n)
     x = ctx.t(x)
     c = -ctx.exp(-x / 2)
     f = ctx.t(1)
@@ -115,7 +115,7 @@ def chi2_cohen_cdf(self, ctx, x, nu):
         f = 1 - 2 * ctx.ndis(-ctx.sqrt(x))
     k = k + 2
     i = k
-    while i <= nu:
+    while i <= n:
         f = f + c
         c = c * x / i
         i = i + 2
@@ -125,12 +125,12 @@ def chi2_cohen_cdf(self, ctx, x, nu):
 class ctx_chi2(ctx_rv_cont):
     r"""
     The **ctx_chisquare** class implements a central chi-square distribution with
-    **nu** degrees of freedom.
+    **n** degrees of freedom.
     """
 
-    def __init__(self, ctx, nu):
+    def __init__(self, ctx, n):
         self.set_ctx(ctx)
-        self.nu = ctx.t(nu)
+        self.n = ctx.t(n)
 
         self.set_rangeleft(0)
         self.set_rangeright(ctx.inf)
@@ -141,7 +141,7 @@ class ctx_chi2(ctx_rv_cont):
     def pdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        b = self.nu/2
+        b = self.n/2
         m = x/2
         if (m <= 0): return ctx.t(0)
         else: return ctx.exp(ctx.log(m) * (b-1) - ctx.loggamma(b)-m)/2
@@ -149,33 +149,33 @@ class ctx_chi2(ctx_rv_cont):
     def cdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        b = self.nu/2
+        b = self.n/2
         m = x/2
         return ctx.gamma_p(b, m)
 
     def sf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        b = self.nu/2
+        b = self.n/2
         m = x/2
         return ctx.gamma_q(b, m)
 
     def qtf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        b = self.nu/2
+        b = self.n/2
         return 2*ctx.gamma_p_inv(b, q)
 
     def isf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        b = self.nu/2
+        b = self.n/2
         return 2*ctx.gamma_q_inv(b, q)
 
 
     def mode(self):
         ctx = self.ctx
-        if self.nu > 2: return self.nu-2
+        if self.n > 2: return self.n-2
         else: return 0
 
 
@@ -186,12 +186,12 @@ class ctx_chi2(ctx_rv_cont):
 
     def mean(self):
         ctx = self.ctx
-        return self.nu
+        return self.n
 
 
     def variance(self):
         ctx = self.ctx
-        return 2 * self.nu
+        return 2 * self.n
 
 
     def stdev(self):
@@ -201,7 +201,7 @@ class ctx_chi2(ctx_rv_cont):
 
     def skewness(self):
         ctx = self.ctx
-        return ctx.sqrt(8 / self.nu)
+        return ctx.sqrt(8 / self.n)
 
 
     def kurtosis(self):
@@ -211,55 +211,55 @@ class ctx_chi2(ctx_rv_cont):
 
     def kurtosis_excess(self):
         ctx = self.ctx
-        return 12 / self.nu
+        return 12 / self.n
 
 
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return (1 - 2*ctx.j*t)**(-self.nu/2)
+        return (1 - 2*ctx.j*t)**(-self.n/2)
 
 
     def m_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return (1 - 2*t)**(-self.nu/2)
+        return (1 - 2*t)**(-self.n/2)
 
 
     def k_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return -self.nu/2 * ctx.log(1-2*t)
+        return -self.n/2 * ctx.log(1-2*t)
 
 
     def moments(self, k):
         ctx = self.ctx
-        nu = ctx.t(self.nu)
+        n = ctx.t(self.n)
         k = int(k)
         raw = [0] * (k+1)
         raw[0] = ctx.t(1)
         for i in range(1, k+1):
             m = ctx.t(i)
-            raw[i] = (2**m) * ctx.gamma(m+nu/2) / ctx.gamma(nu/2)
+            raw[i] = (2**m) * ctx.gamma(m+n/2) / ctx.gamma(n/2)
         return raw
 
 
     def cumulants(self, k):
         ctx = self.ctx
-        nu = ctx.t(self.nu)
+        n = ctx.t(self.n)
         k = int(k)
         kappa = [0] * (k+1)
         kappa[0] = ctx.t(0)
-        kappa[1] = nu
+        kappa[1] = n
         for r in range(2, k+1):
-            kappa[r] = 2**(r-1) * ctx.factorial(r-1) * nu
+            kappa[r] = 2**(r-1) * ctx.factorial(r-1) * n
         return kappa
 
 
     def saddleppoint(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return 1 - self.nu/x
+        return 1 - self.n/x
 
 
 
@@ -420,7 +420,7 @@ class ctx_inverse_chi2(ctx_rv_cont):
         raw[0] = ctx.t(1)
         for i in range(1, k+1):
             n = ctx.t(i)
-            if self.a > n:
+            if self.a > 2*n:
                 raw[i] = (a*b/2)**n * ctx.gamma(a/2-n) / ctx.gamma(a/2)
             else: raw[i] = ctx.nan
         return raw

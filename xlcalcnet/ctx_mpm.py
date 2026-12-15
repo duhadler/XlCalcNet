@@ -2252,16 +2252,16 @@ class mpm():
 
 # 4.7.1 Chi Distribution
 
-    def dist_chi(self, nu):
+    def dist_chi(self, n):
         '''Chi Distribution'''
-        return ctx_chi(self, nu)
+        return ctx_chi(self, n)
 
 
 # 4.7.2 Chi-Squared distribution
 
-    def dist_chi2(self, nu):
+    def dist_chi2(self, n):
         '''Chi-Squared distribution'''
-        return ctx_chi2(self, nu)
+        return ctx_chi2(self, n)
 
 
 # 4.7.3 Gamma (Pearson Type III) distribution
