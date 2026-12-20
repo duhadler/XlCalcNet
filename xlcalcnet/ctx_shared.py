@@ -152,26 +152,52 @@ class ctxUtil(object):
             return ctx.t(res)
 
     def real_ibeta_inv(self, ctx, a, b, LeftTail, **kwargs):
+        from xlcalcnet import qreal
+        guess = qreal.ibeta_inv(qreal.t(a), qreal.t(b), qreal.t(LeftTail));
+        guess = ctx.t(str(guess))
+        #print("guess:", guess)
+        if guess >= 1: return ctx.t(1)
+        if guess <= 0: return ctx.t(0)
+        f = 1 + 1000 * qreal.epsilon()
+        f = ctx.t(str(f))
+        gu = ctx.t(guess * f)
+        if gu > 1: gu = ctx.t(1)
+        gl = ctx.t(guess / f)
+        if gl < 0: gl = ctx.t(0)
+        X0 = [gu, gl]
+        #print("X0:", X0)
         a = ctx.t(a)
         b = ctx.t(b)
         LeftTail = ctx.t(LeftTail)
-        RightTail = 1-LeftTail
-        #X0, Y0 = self.betadisx_approx(mp_, LeftTail, RightTail, a, b)
-        X0, Y0 = self.beta_davis_qtf(ctx, LeftTail, RightTail, a, b)
-        #print("X0, Y0: ", X0, Y0)
-        return ctx.findroot(lambda x: self.real_ibeta(ctx, a, b, x, **kwargs) - LeftTail, X0)
-        # return mp_.findroot(lambda x: self.real_ibeta(mp_, a, b, x, **kwargs) - LeftTail, X0, verbose=True)
+        res = ctx.findroot(lambda x: self.real_ibeta(ctx, a, b, x, **kwargs) - LeftTail,
+            X0, solver='anderson',  verbose=False)
+        #print("res:    ", res)
+        return res
+
 
     def real_ibetac_inv(self, ctx, a, b, RightTail, **kwargs):
+        from xlcalcnet import qreal
+        guess = qreal.ibetac_inv(qreal.t(a), qreal.t(b), qreal.t(RightTail));
+        guess = ctx.t(str(guess))
+        #print("guess:", guess)
+        if guess >= 1: return ctx.t(1)
+        if guess <= 0: return ctx.t(0)
+        f = 1 + 1000 * qreal.epsilon()
+        f = ctx.t(str(f))
+        gu = ctx.t(guess * f)
+        if gu > 1: gu = ctx.t(1)
+        gl = ctx.t(guess / f)
+        if gl < 0: gl = ctx.t(0)
+        X0 = [gu, gl]
+        #print("X0:", X0)
         a = ctx.t(a)
         b = ctx.t(b)
         RightTail = ctx.t(RightTail)
-        LeftTail = 1-RightTail
-        #X0, Y0 = self.betadisx_approx(mp_, LeftTail, RightTail, a, b)
-        X0, Y0 = self.beta_davis_qtf(ctx, LeftTail, RightTail, a, b)
-        #print("X0, Y0: ", X0, Y0)
-        return ctx.findroot(lambda x: self.real_ibetac(ctx, a, b, x, **kwargs) - RightTail, X0)
-        # return mp_.findroot(lambda x: self.real_ibetac(mp_, a, b, x, **kwargs) - RightTail, X0, verbose=True)
+        res = ctx.findroot(lambda x: self.real_ibetac(ctx, a, b, x, **kwargs) - RightTail,
+            X0, solver='anderson',  verbose=False)
+        #print("res:    ", res)
+        return res
+
 
 
 

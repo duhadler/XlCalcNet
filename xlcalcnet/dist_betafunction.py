@@ -27,47 +27,57 @@ class ctx_beta(ctx_rv_cont):
     def pdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return ctx.real_ibeta_derivative(self.a, self.b, x)
+        return ctx.ibeta_prime(self.a, self.b, x)
+
+
+
 
     def cdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return ctx.real_ibeta(self.a, self.b, x)
+        return ctx.ibeta(self.a, self.b, x)
 
     def sf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return ctx.real_ibetac(self.a, self.b, x)
+        return ctx.ibetac(self.a, self.b, x)
 
     def qtf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        return ctx.real_ibeta_inv(self.a, self.b, q)
+        return ctx.ibeta_inv(self.a, self.b, q)
 
     def isf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        return ctx.real_ibetac_inv(self.a, self.b, q)
+        return ctx.ibetac_inv(self.a, self.b, q)
+
+    def mode(self):
+        ctx = self.ctx
+        if (self.a > 1) and (self.b > 1):
+            return (self.a-1)/(self.a+self.b-2)
+        else: return ctx.nan
 
     def c_x(self, t):
         ctx = self.ctx
-        return ctx.hyp1f1(self.a, self.a+self.b, 1j*t)
+        return ctx.hyperg_1f1(self.a, self.a+self.b, ctx.j*t)
 
     def m_x(self, t):
         ctx = self.ctx
-        return ctx.hyp1f1(self.a, self.a+self.b, t)
-
-    def k_x(self, t):
-        ctx = self.ctx
-        return ctx.ln(self.m_x(t))
+        return ctx.hyperg_1f1(self.a, self.a+self.b, t)
 
     def moments(self, k):
+        ctx = self.ctx
         k = int(k)
-        return "Todo"
+        a = self.a
+        b = self.b
+        raw = [0] * (k+1)
+        raw[0] = ctx.t(1)
+        for i in range(1, k+1):
+            h = ctx.t(i)
+            raw[i] = (ctx.gamma(a+h) * ctx.gamma(a+b)) / (ctx.gamma(a) * ctx.gamma(a+b+h))
+        return raw
 
-    def cumulants(self, k):
-        k = int(k)
-        return "Todo"
 
 
 
@@ -79,10 +89,10 @@ class ctx_fisher_f(ctx_rv_cont):
         self.n = ctx.t(n)
 
         self.set_rangeleft(0)
-        self.set_rangeright(ctx.inf)
+        self.set_rangeright(ctx.maxvalue())
 
         self.set_supportleft(0)
-        self.set_supportright(ctx.inf)
+        self.set_supportright(ctx.maxvalue())
 
     def pdf(self, x):
         ctx = self.ctx
@@ -95,58 +105,84 @@ class ctx_fisher_f(ctx_rv_cont):
     def cdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        v1x = self.m * x
-        if (v1x > self.n):
-            return ctx.real_ibetac(self.n/2, self.m/2, self.n / (self.n + v1x))
+        m = self.m
+        n = self.n
+        mx = m * x
+        if (mx > n):
+            return ctx.ibetac(n/2, m/2, n / (n + mx))
         else:
-            return ctx.real_ibeta(self.n/2, self.m/2, self.n / (self.n + v1x))
+            return ctx.ibeta (m/2, n/2, mx / (n + mx))
 
     def sf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        v1x = self.m * x
-        if (v1x > self.n):
-            return ctx.real_ibeta(self.n/2, self.m/2, self.n / (self.n + v1x))
+        m = self.m
+        n = self.n
+        mx = m * x
+        if (mx > n):
+            return ctx.ibeta (n/2, m/2, n / (n + mx))
         else:
-            return ctx.real_ibetac(self.n/2, self.m/2, self.n / (self.n + v1x))
+            return ctx.ibetac(m/2, n/2, mx / (n + mx))
+
+
+
+
 
     def qtf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        x = ctx.real_ibeta_inv(self.m/2, self.n/2, q)
+        x = ctx.ibeta_inv(self.m/2, self.n/2, q)
         return self.n * x / (self.m * (1-x))
 
     def isf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        x = ctx.real_ibetac_inv(self.m/2, self.n/2, q)
+        x = ctx.ibetac_inv(self.m/2, self.n/2, q)
         return self.n * x / (self.m * (1-x))
+
+    def mode(self):
+        ctx = self.ctx
+        m = self.m
+        n = self.n
+        if (m > 2):
+            return ((m-2) * n) / (m * (n+2))
+        else: return ctx.nan
 
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        m = self.m
+        n = self.n
+        res1 = ctx.gamma(m/2 + n/2) / ctx.gamma(n/2)
+        res2 = ctx.hyperg_u(m/2, 1-n/2, -n/m * ctx.j * t )
+        res = res1 * res2
+        return res
 
     def m_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        return ctx.nan
 
     def k_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        return ctx.nan
 
-    def saddleppoint(self, x):
-        return "Todo"
 
     def moments(self, k):
+        ctx = self.ctx
         k = int(k)
-        return "Todo"
-
-    def cumulants(self, k):
-        k = int(k)
-        return "Todo"
+        m = self.m
+        n = self.n
+        raw = [0] * (k+1)
+        raw[0] = ctx.t(1)
+        for i in range(1, k+1):
+            r = ctx.t(i)
+            if (n > 2*r):
+                raw[i] = ctx.pow(n/m, r)  * (ctx.gamma(r+m/2) * ctx.gamma(-r+n/2)) \
+                    / (ctx.gamma(m/2) * ctx.gamma(n/2))
+            else: raw[i] = ctx.nan
+        return raw
 
 
 
@@ -180,10 +216,10 @@ class ctx_student_t(ctx_rv_cont):
         x2 = x * x
         if (self.n > 2 * x2):
             z = x2 / (self.n + x2)
-            p = ctx.real_ibetac(half, self.n / 2, z) / 2
+            p = ctx.ibetac(half, self.n / 2, z) / 2
         else:
             z = self.n / (self.n + x2)
-            p = ctx.real_ibeta(self.n / 2, half, z) / 2
+            p = ctx.ibeta(self.n / 2, half, z) / 2
         if (x > 0):
             return 1 - p
         else:
@@ -196,10 +232,10 @@ class ctx_student_t(ctx_rv_cont):
         x2 = x * x
         if (self.n > 2 * x2):
             z = x2 / (self.n + x2)
-            p = ctx.real_ibetac(half, self.n / 2, z) / 2
+            p = ctx.ibetac(half, self.n / 2, z) / 2
         else:
             z = self.n / (self.n + x2)
-            p = ctx.real_ibeta(self.n / 2, half, z) / 2
+            p = ctx.ibeta(self.n / 2, half, z) / 2
         if (x > 0):
             return p
         else:
@@ -208,58 +244,60 @@ class ctx_student_t(ctx_rv_cont):
     def qtf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        half = ctx.convert("0.5")
+        half = ctx.t(0.5)
         sign = 1
         if q < half:
             sign = -1
         pq = q
         if q > half:
             pq = 1-q
-        x = ctx.real_ibeta_inv(self.n / 2, half, 2*pq)
+        x = ctx.ibeta_inv(self.n / 2, half, 2*pq)
         y = 1 - x
         t = sign * ctx.sqrt(self.n * y/x)
         return t
 
     def isf(self, q):
-        ctx = self.ctx
-        q = ctx.t(q)
-        half = ctx.convert("0.5")
-        sign = 1
-        if q < half:
-            sign = -1
-        pq = q
-        if q > half:
-            pq = 1-q
-        x = ctx.real_ibeta_inv(self.n / 2, half, 2*pq)
-        y = 1 - x
-        t = sign * ctx.sqrt(self.n * y/x)
-        return -t
+        return -self.qtf(q)
+
+    def mode(self):
+        return self.ctx.t(0)
 
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        n = self.n
+        res1 = ctx.pow(ctx.sqrt(n) * ctx.abs(t), n/2)
+        res2 = ctx.bessel_kv(n/2, ctx.sqrt(n) * ctx.abs(t))
+        res3 = ctx.gamma(n/2) * ctx.pow(2, n/2 - 1)
+        res = res1 *res2 / res3
+        return res
 
     def m_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        return ctx.nan
 
     def k_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        return ctx.nan
 
-    def saddleppoint(self, x):
-        return "Todo"
 
     def moments(self, k):
+        ctx = self.ctx
         k = int(k)
-        return "Todo"
-
-    def cumulants(self, k):
-        k = int(k)
-        return "Todo"
+        n = self.n
+        raw = [0] * (k+1)
+        raw[0] = ctx.t(1)
+        for i in range(1, k+1):
+            r = ctx.t(i)
+            if (n > r):
+                if (i%2 == 0):
+                    raw[i] = ctx.gamma((r+1)/2) * ctx.gamma((n-r)/2) * n**(r/2) / \
+                        (ctx.sqrt(ctx.pi) * ctx.gamma(n/2))
+                else: raw[i] = ctx.t(0)
+            else: raw[i] = ctx.nan
+        return raw
 
 
 

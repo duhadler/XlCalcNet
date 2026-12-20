@@ -5220,9 +5220,14 @@ class apm():
         '''Returns the Inverse of the real normalised incomplete beta
         function.'''
         from xlcalcnet import mpm
-        a = mp.convert(str(a))
-        b = mp.convert(str(b))
-        prob = mp.convert(str(prob))
+##        a = mpm.t(str(a))
+##        b = mpm.t(str(b))
+##        prob = mpm.t(str(prob))
+
+        a = self.t(a)
+        b = self.t(b)
+        prob = self.t(prob)
+
         res = mpm.ibeta_inv(a, b, prob)
         return self.t(str(res))
 
@@ -5233,9 +5238,15 @@ class apm():
         '''Returns the Inverse of the real normalised complementary incomplete
         beta function.'''
         from xlcalcnet import mpm
-        a = mp.convert(str(a))
-        b = mp.convert(str(b))
-        prob = mp.convert(str(prob))
+##        a = mpm.t(str(a))
+##        b = mpm.t(str(b))
+##        prob = mpm.t(str(prob))
+
+        a = self.t(a)
+        b = self.t(b)
+        prob = self.t(prob)
+
+
         res = mpm.ibetac_inv(a, b, prob)
         return self.t(str(res))
 

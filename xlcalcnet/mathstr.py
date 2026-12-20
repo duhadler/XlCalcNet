@@ -258,6 +258,7 @@ def t_mpm(x, y=None):
 ##    print(y)
     if y is None:
         s = str(type(x))
+        #print("type:", s)
         if (isinstance(x, mp.mpc)) or (isinstance(x, mp.mpf)):
             return x
         elif isinstance(x, float):
