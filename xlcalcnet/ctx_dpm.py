@@ -85,7 +85,7 @@ from xlcalcnet.dist_misc_cont import \
 ##    ctx_genhypergeo, ctx_hypergeo_nc_fisher, ctx_zeta
 
 from xlcalcnet.dist_elementary_discrete import \
-    ctx_geometric, ctx_poisson,  ctx_binomial, \
+    ctx_bernoulli, ctx_geometric, ctx_poisson,  ctx_binomial, \
     ctx_negative_binomial, \
     ctx_hypergeometric
 
@@ -1310,6 +1310,10 @@ class dpm():
 # %%%  2.11 Utility functions
 
 
+    def matrix(self, n, m):
+        return dp.matrix(n,m)
+
+
     def convert(self, z):
         return self.t(z)
 
@@ -2221,23 +2225,23 @@ class dpm():
 
 # 4.9.2 Noncentral Student t distribution
 
-    def dist_student_t_nc(self, a, b):
+    def dist_student_t_nc(self, n, delta):
         '''Noncentral Student t distribution'''
-        return ctx_student_t_nc(self, a, b)
+        return ctx_student_t_nc(self, n, delta)
 
 
 # 4.9.3 Noncentral Fisher F distribution
 
-    def dist_fisher_f_nc(self, a, b):
+    def dist_fisher_f_nc(self, m, n, lambda1):
         '''Noncentral Fisher F distribution'''
-        return ctx_fisher_f_nc(self, a, b)
+        return ctx_fisher_f_nc(self, m, n, lambda1)
 
 
 # 4.9.4 Noncentral Beta Type I distribution
 
-    def dist_beta_nc_type_I(self, a, b):
+    def dist_beta_nc(self, a, b, lambda1):
         '''Noncentral Beta Type I distribution'''
-        return ctx_beta_nc_type_I(self, a, b)
+        return ctx_beta_nc_type_I(self, a, b, lambda1)
 
 
 
@@ -2577,7 +2581,7 @@ class dpm():
 
     def dist_bernoulli(self, p):
         '''Bernoulli distribution'''
-        return ctx_geometric(self, p)
+        return ctx_bernoulli(self, p)
 
 
 # 4.13.2 Geometric distribution
@@ -2603,7 +2607,7 @@ class dpm():
 
 # 4.13.5 Negative binomial distribution
 
-    def dist_negative_binomial(self, r, p):
+    def dist_negbinomial(self, r, p):
         '''Negative binomial distribution'''
         return ctx_negative_binomial(self, r, p)
 

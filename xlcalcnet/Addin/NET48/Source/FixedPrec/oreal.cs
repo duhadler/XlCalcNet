@@ -8969,6 +8969,8 @@ namespace FixedPrecNet
             {
                 var res = new Octuple();
                 Lib_OReal_HypergeometricDist(target, res.mpPtr, xqp.mpPtr, r__, n__, NN__);
+                // Kurtosis and Excess Kurtosis: corrects an error in Boost Math
+                if ((target == 14) || (target == 15)) return res - 3;
                 return res;
             }
             [DllImport(xcn.mpNum, EntryPoint = "Lib_OReal_HypergeometricDist", CallingConvention = CallingConvention.Cdecl)]

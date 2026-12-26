@@ -8507,6 +8507,8 @@ namespace FixedPrecNet
             {
                 Single res = 0.0F;
                 Lib_SReal_HypergeometricDist(target, ref res, ref xqp, r__, n__, NN__);
+                // Kurtosis and Excess Kurtosis: corrects an error in Boost Math
+                if ((target == 14) || (target == 15)) return res - 3;
                 return res;
             }
             [DllImport(xcn.mpNum, EntryPoint = "Lib_SReal_HypergeometricDist", CallingConvention = CallingConvention.Cdecl)]

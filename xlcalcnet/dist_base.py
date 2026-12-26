@@ -446,6 +446,20 @@ class ctx_rv_discrete(ctx_rv_base):
         return None
 
 
+    def hf(self, x):
+        r"""
+        Returns the hazard function.
+        """
+        if self.sf(x)==0: return self.ctx.nan
+        return self.pmf(x) / self.sf(x)
+
+    def chf(self, x):
+        r"""
+        Returns the cumulative hazard function.
+        """
+        if self.sf(x)==0: return self.ctx.nan
+        return self.ctx.log(1 / self.sf(x))
+
 
 
 

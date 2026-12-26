@@ -3,6 +3,10 @@
 @author: DH
 """
 
+try:
+    import flint
+except:
+    has_flint = False
 
 
 from xlcalcnet.dist_base import ctx_rv_cont
@@ -31,7 +35,7 @@ class ctx_chi2_nc(ctx_rv_cont):
         ctx = self.ctx
         x = ctx.t(x)
         if method == 'default':
-            return chi2_nc_pdf_hyper(ctx, self.n, x, self.lambda1)
+            return chi2_nc_pdf_bessel(ctx, self.n, x, self.lambda1)
         if method == 'bessel':
             return chi2_nc_pdf_bessel(ctx, self.n, x, self.lambda1)
         if method == 'hyper':
@@ -111,17 +115,20 @@ class ctx_chi2_nc(ctx_rv_cont):
         q = ctx.t(q)
         if (method == 'default') or (method == 'patnaik'):
             return chi2_nc_qtf_patnaik(self.n, self.lambda1, 1-q, q)
-        if (method == 'default') or (method == 'ecf'):
+        if (method == 'ecf'):
             order = 10
             kappa = self.cumulants(order+3)
             L1, R1 = ctx.edgeworth(q, order, kappa)
             return R1
 
+    def mode(self):
+        return self.n + self.lambda1 -3
+
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return ctx.exp((self.lambda1 * t *1j) / \
-                (1-2*t*1j))*(1-2*t*1j)**(-self.n/2)
+        return ctx.exp((self.lambda1 * t *ctx.j) / \
+                (1-2*t*ctx.j))*(1-2*t*ctx.j)**(-self.n/2)
 
     def m_x(self, t):
         ctx = self.ctx
@@ -130,7 +137,19 @@ class ctx_chi2_nc(ctx_rv_cont):
         return ctx.exp((self.lambda1 * t) / \
                 (1-2*t))*(1-2*t)**(-self.n/2)
 
-    def k_x(self, t, order):
+    def cumulants(self, k):
+        ctx = self.ctx
+        k = int(k)
+        kappa = [0] * (k+1)
+        kappa[0] = 1
+        kappa[1] = self.n + self.lambda1
+        for i in range(2, k+1):
+            kappa[i] = kappa[i - 1] * 2 * (i-1) * \
+                (1 + self.lambda1 / (self.n + (i-1) * self.lambda1))
+        return kappa
+
+
+    def kderiv_x(self, t, order):
         ctx = self.ctx
         t = ctx.t(t)
         # note: t < 0.5 required
@@ -149,16 +168,8 @@ class ctx_chi2_nc(ctx_rv_cont):
         return s
 
 
-    def cumulants(self, k):
-        ctx = self.ctx
-        k = int(k)
-        kappa = ctx.matrix(k+1, 1)
-        kappa[0] = 1
-        kappa[1] = self.n + self.lambda1
-        for i in range(2, k+1):
-            kappa[i] = kappa[i - 1] * 2 * (i-1) * \
-                (1 + self.lambda1 / (self.n + (i-1) * self.lambda1))
-        return kappa
+
+
 
     def chi2_nc_cl(self, alpha, beta):
         ctx = self.ctx
@@ -174,8 +185,9 @@ class ctx_chi2_nc(ctx_rv_cont):
 # Noncentral chi^2-distribution, pdf
 def chi2_nc_pdf_bessel(ctx, k, x, l):
     t1 = ctx.exp(-(x+l)/2)
-    t2 = (x/l)**(k/4-1/2)
-    t3 = ctx.besseli(k/2-1, ctx.sqrt(l*x))
+    t2 = (x/l)**(k/4-ctx.t(1)/2)
+##    t2 = (x/l)**(k/4-1/2)
+    t3 = ctx.bessel_iv(k/2-1, ctx.sqrt(l*x))
     return t1 * t2 * t3 / 2
 
 def chi2_nc_pdf_hyper(ctx, nu, x, l):
@@ -229,15 +241,18 @@ def chi2_nc_q(ctx, x, f, theta, init_sum):
     return sum
 
 def chi2_nc_p(ctx, y, n, lambda1, init_sum):
+    init_sum = ctx.t(init_sum)
     if (y == 0):
-        return 0.0
+        return ctx.t(0)
     max_iter = 1000000
     errtol = ctx.epsilon() * 100
-    errorf = 0.0
-    errorb = 0.0
+    errorf = ctx.t(0)
+    errorb = ctx.t(0)
     x = y / 2
     del1 = lambda1 / 2
-    k = int(lambda1)
+    if isinstance(lambda1, flint.types.arb.arb): k = int(float(lambda1.mid()))
+    else: k = int(lambda1)
+
     a = n / 2 + k
     gamkf = ctx.gamma_p(a, x)
     if (lambda1 == 0):
@@ -247,9 +262,9 @@ def chi2_nc_p(ctx, y, n, lambda1, init_sum):
     poiskb = poiskf
     xtermf = ctx.gamma_p_prime(a, x)
     xtermb = xtermf * x / a
-    sum = init_sum + poiskf * gamkf
-    if (sum == 0):
-        return sum
+    sum1 = init_sum + poiskf * gamkf
+    if (sum1 == 0):
+        return sum1
     i = 1
     while (i <= k):
         xtermb *= (a - i + 1) / x
@@ -257,8 +272,8 @@ def chi2_nc_p(ctx, y, n, lambda1, init_sum):
         poiskb = poiskb * (k - i + 1) / del1
         errorf = errorb
         errorb = gamkb * poiskb
-        sum += errorb
-        if ((ctx.fabs(errorb / sum) < errtol) and (errorb <= errorf)):
+        sum1 += errorb
+        if ((ctx.fabs(errorb / sum1) < errtol) and (errorb <= errorf)):
             break
         i = i + 1
     i = 1
@@ -267,15 +282,15 @@ def chi2_nc_p(ctx, y, n, lambda1, init_sum):
         gamkf = gamkf - xtermf
         poiskf = poiskf * del1 / (k + i)
         errorf = poiskf * gamkf
-        sum += errorf
+        sum1 += errorf
         i = i + 1
-        if not ((ctx.fabs(errorf / sum) > errtol) and ((i) < max_iter)):
+        if not ((ctx.fabs(errorf / sum1) > errtol) and ((i) < max_iter)):
             break
     if ((i) >= max_iter):
         print("non_central_chi_squared_distribution series did not " +
-                "converge, closest value was", sum)
-        return sum
-    return sum
+                "converge, closest value was", sum1)
+        return sum1
+    return sum1
 
 
 def chi2_nc_cdf_benton(ctx, x, k, l):
@@ -390,7 +405,9 @@ def chi2_nc_cdf_penev(ctx, x, n, l):
 def chi2_nc_qtf_patnaik(ctx, n, lambda1, LeftTail, RightTail):
     n1 = (n + lambda1) ** 2 / (n + 2 * lambda1)
     b = lambda1 / (n + lambda1)
-    x = ctx.cdisx(LeftTail, RightTail, n1)
+    dist_chi2 = ctx.dist_chi2(n1)
+    x = dist_chi2.qtf(LeftTail)
+    #x = ctx.cdisx(LeftTail, RightTail, n1)
     return (1 + b) * x
 
 
@@ -580,9 +597,10 @@ class ctx_rice(ctx_rv_cont):
 
 class ctx_student_t_nc(ctx_rv_cont):
 
-    def __init__(self, ctx, n, lambda1_):
+    def __init__(self, ctx, n, delta):
         self.set_ctx(ctx)
         self.n = ctx.t(n)
+        self.delta = ctx.t(delta)
 
         self.set_rangeleft(0)
         self.set_rangeright(ctx.inf)
@@ -593,53 +611,56 @@ class ctx_student_t_nc(ctx_rv_cont):
     def pdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return "Todo"
+        return ctx.nan
 
     def cdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return "Todo"
+        return ctx.nan
 
     def sf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return "Todo"
+        return ctx.nan
 
     def qtf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        return "Todo"
+        return ctx.nan
 
     def isf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        return "Todo"
+        return ctx.nan
+
+    def mode(self):
+        ctx = self.ctx
+        return ctx.nan
+
 
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        return ctx.nan
 
     def m_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        return ctx.nan
 
     def k_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        return ctx.nan
 
-    def saddleppoint(self, x):
-        return "Todo"
 
     def moments(self, k):
-        k = int(k)
-        return "Todo"
+        ctx = self.ctx
+        return [ctx.nan] * (k+1)
 
     def cumulants(self, k):
-        k = int(k)
-        return "Todo"
+        ctx = self.ctx
+        return [ctx.nan] * (k+1)
 
 
 
@@ -1342,9 +1363,11 @@ def pearson_rho_wb_cl(ctx, LeftTail, RightTail, N, r):
 
 class ctx_fisher_f_nc(ctx_rv_cont):
 
-    def __init__(self, ctx, n, lambda1_):
+    def __init__(self, ctx, m, n, lambda1):
         self.set_ctx(ctx)
         self.n = ctx.t(n)
+        self.m = ctx.t(m)
+        self.lambda1 = ctx.t(lambda1)
 
         self.set_rangeleft(0)
         self.set_rangeright(ctx.inf)
@@ -1355,53 +1378,53 @@ class ctx_fisher_f_nc(ctx_rv_cont):
     def pdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return "Todo"
+        return ctx.nan
 
     def cdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return "Todo"
+        return ctx.nan
 
     def sf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return "Todo"
+        return ctx.nan
 
     def qtf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        return "Todo"
+        return ctx.nan
 
     def isf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        return "Todo"
+        return ctx.nan
+
+    def mode(self):
+        return self.ctx.nan
 
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        return ctx.nan
 
     def m_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        return ctx.nan
 
     def k_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
-
-    def saddleppoint(self, x):
-        return "Todo"
+        return ctx.nan
 
     def moments(self, k):
-        k = int(k)
-        return "Todo"
+        ctx = self.ctx
+        return [ctx.nan] * (k+1)
 
     def cumulants(self, k):
-        k = int(k)
-        return "Todo"
+        ctx = self.ctx
+        return [ctx.nan] * (k+1)
 
 
 
@@ -1458,9 +1481,11 @@ def fisher_f_nc_seber_cdf(ctx, x, nu1, nu2, nc):
 
 class ctx_beta_nc_type_I(ctx_rv_cont):
 
-    def __init__(self, ctx, n, lambda1_):
+    def __init__(self, ctx, a, b, lambda1):
         self.set_ctx(ctx)
-        self.n = ctx.t(n)
+        self.a = ctx.t(a)
+        self.b = ctx.t(b)
+        self.lambda1 = ctx.t(lambda1)
 
         self.set_rangeleft(0)
         self.set_rangeright(ctx.inf)
@@ -1471,53 +1496,53 @@ class ctx_beta_nc_type_I(ctx_rv_cont):
     def pdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return "Todo"
+        return ctx.nan
 
     def cdf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return "Todo"
+        return ctx.nan
 
     def sf(self, x):
         ctx = self.ctx
         x = ctx.t(x)
-        return "Todo"
+        return ctx.nan
 
     def qtf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        return "Todo"
+        return ctx.nan
 
     def isf(self, q):
         ctx = self.ctx
         q = ctx.t(q)
-        return "Todo"
+        return ctx.nan
+
+    def mode(self):
+        return self.ctx.nan
 
     def c_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        return ctx.nan
 
     def m_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
+        return ctx.nan
 
     def k_x(self, t):
         ctx = self.ctx
         t = ctx.t(t)
-        return "Todo"
-
-    def saddleppoint(self, x):
-        return "Todo"
+        return ctx.nan
 
     def moments(self, k):
-        k = int(k)
-        return "Todo"
+        ctx = self.ctx
+        return [ctx.nan] * (k+1)
 
     def cumulants(self, k):
-        k = int(k)
-        return "Todo"
+        ctx = self.ctx
+        return [ctx.nan] * (k+1)
 
 
 

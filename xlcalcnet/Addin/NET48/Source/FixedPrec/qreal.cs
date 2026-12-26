@@ -9101,6 +9101,8 @@ namespace FixedPrecNet
             {
                 var res = new Quadruple();
                 Lib_QReal_HypergeometricDist(target, res.mpPtr, xqp.mpPtr, r__, n__, NN__);
+                // Kurtosis and Excess Kurtosis: corrects an error in Boost Math
+                if ((target == 14) || (target == 15)) return res - 3;
                 return res;
             }
             [DllImport(xcn.mpNum, EntryPoint = "Lib_QReal_HypergeometricDist", CallingConvention = CallingConvention.Cdecl)]

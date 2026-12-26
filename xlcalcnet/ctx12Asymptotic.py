@@ -1279,7 +1279,8 @@ class ctxAsymptotic(object):
         raise Exception("NOT IMPLEMENTED")
 
     def hypergeo_cgf(self, ctx, t, a, b, c, T):
-        res = ctx.ln(T * ctx.hyp2f1(a, b, c, ctx.exp(t)))
+##        res = ctx.ln(T * ctx.hyp2f1(a, b, c, ctx.exp(t)))
+        res = ctx.ln(T * ctx.hyperg_2f1(a, b, c, ctx.exp(t)))
         return res
 
     def hypergeo_cgf_diff(self, ctx, t, n, K, N, d):
@@ -1302,8 +1303,12 @@ class ctxAsymptotic(object):
         print("a:", a, "b:", b, "c:", c, "T:", T)
         z = ctx.exp(t)
         H = ctx.matrix(9, 1)
-        H[0] = ctx.hyp2f1(a, b, c, z)
-        H[1] = ctx.hyp2f1(a+1, b+1, c+1, z)*a*b/c
+
+##        H[0] = ctx.hyp2f1(a, b, c, z)
+##        H[1] = ctx.hyp2f1(a+1, b+1, c+1, z)*a*b/c
+
+        H[0] = ctx.hyperg_2f1(a, b, c, z)
+        H[1] = ctx.hyperg_2f1(a+1, b+1, c+1, z)*a*b/c
 
         for i in range(0, 7):
             H[i+2] = ((a+i)*(b+i)*H[i] -
